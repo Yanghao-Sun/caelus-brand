@@ -1,14 +1,15 @@
 import test from "node:test";
 import assert from "node:assert/strict";
+import { existsSync, readFileSync } from "node:fs";
 import { handleRpc } from "./server.mjs";
-import { auditStatic } from "./audit.mjs";
+import { auditStatic, auditVisibleCopy } from "./audit.mjs";
 
 const CANONICAL_B01_7 = `<svg viewBox="90 58 495 80"><path fill="currentColor" d="M162.86 124.87 M202.95 62 M568.12 127.87"/></svg>`;
 
-test("MCP initialize + tools/list exposes all 7 deterministic brand tools at v1.0.0", async () => {
+test("MCP initialize + tools/list exposes all 7 deterministic brand tools at v1.1.0", async () => {
   const init = await handleRpc({ jsonrpc: "2.0", id: 1, method: "initialize", params: { protocolVersion: "2025-06-18" } });
   assert.equal(init.result.serverInfo.name, "caelus-brand");
-  assert.equal(init.result.serverInfo.version, "1.0.0");
+  assert.equal(init.result.serverInfo.version, "1.1.0");
 
   const list = await handleRpc({ jsonrpc: "2.0", id: 2, method: "tools/list" });
   const names = list.result.tools.map((t) => t.name);
@@ -16,7 +17,8 @@ test("MCP initialize + tools/list exposes all 7 deterministic brand tools at v1.
     assert.ok(names.includes(req), `Missing MCP tool ${req}`);
   }
   const patTool = list.result.tools.find((t) => t.name === "brand_get_pattern");
-  assert.ok(patTool.description.includes("a4-swiss-spec-sheet"), "brand_get_pattern description should list a4-swiss-spec-sheet");
+  assert.ok(patTool.description.includes("react-hub-console"), "brand_get_pattern should list react-hub-console");
+  assert.ok(patTool.description.includes("react-mobile-companion"), "brand_get_pattern should list react-mobile-companion");
 });
 
 test("MCP brand_get_logo returns canonical B01 SVG with exact path", async () => {
@@ -32,7 +34,7 @@ test("MCP brand_get_logo returns canonical B01 SVG with exact path", async () =>
   assert.ok(payload.usage.includes("B01"));
 });
 
-test("MCP brand_get_tokens returns CSS, Tailwind, JSON, CMYK, and embedded offline fonts with unified CMYK & v1.0.0", async () => {
+test("MCP brand_get_tokens returns unified v1.1.0 CSS, Tailwind preset, JSON, CMYK, and offline fonts", async () => {
   const payloads = {};
   for (const format of ["css", "tailwind", "json", "print_cmyk", "fonts_embedded_css"]) {
     const res = await handleRpc({
@@ -46,13 +48,25 @@ test("MCP brand_get_tokens returns CSS, Tailwind, JSON, CMYK, and embedded offli
   }
   const tokens = JSON.parse(payloads.json);
   const cmyk = JSON.parse(payloads.print_cmyk);
-  assert.equal(tokens.version, "1.0.0");
-  assert.equal(cmyk.version, "1.0.0");
+  assert.equal(tokens.version, "1.1.0");
+  assert.equal(cmyk.version, "1.1.0");
   assert.equal(tokens.color.circadian.dawn.cmyk, cmyk.swatches.dawn_tint.cmyk);
   assert.equal(tokens.color.circadian.stone.cmyk, cmyk.swatches.warm_stone.cmyk);
   assert.equal(tokens.color.circadian.oled.$value, "#101824");
+  assert.ok(payloads.css.includes(".caelus-scrubber-wrap"), "tokens.css should include volumetric tactile scrubber");
   assert.ok(payloads.css.includes("code, pre, kbd, samp"), "tokens.css should apply mono font to code/pre");
-  assert.ok(payloads.tailwind.includes("data-secondary"), "tailwind preset should include data-secondary");
+  assert.ok(payloads.tailwind.includes("borderColor"), "tailwind preset should override default borderColor");
+  assert.ok(payloads.tailwind.includes("ink-muted"), "tailwind preset should expose ink hierarchy");
+});
+
+test("Zero-build React primitives ship standard ESM .js + .d.ts declarations with 'use client'", () => {
+  assert.ok(existsSync(new URL("../react/index.js", import.meta.url)));
+  assert.ok(existsSync(new URL("../react/index.d.ts", import.meta.url)));
+  for (const name of ["CaelusWordmark", "CaelusSwitch", "CaelusSlider", "CaelusStatusPill", "CaelusDrawer", "CaelusModal", "CaelusToast"]) {
+    const src = readFileSync(new URL(`../react/${name}.js`, import.meta.url), "utf8");
+    assert.ok(src.startsWith('"use client";'), `${name}.js should start with "use client"`);
+    assert.ok(!src.includes("<svg") && !src.includes("<div"), `${name}.js must ship standard ESM JS (no raw JSX syntax)`);
+  }
 });
 
 test("Layer-0 brand_audit catches corner-horn, transition:all, vignette mask, sandbox prices, and HUB-P5 leaks", () => {
@@ -86,7 +100,7 @@ test("Layer-0 brand_audit catches corner-horn, transition:all, vignette mask, sa
   assert.ok(rules.has("PRICE-01"), "should catch sandbox $149 price");
 });
 
-test("Layer-0 brand_audit v1.0 catches R2 blind spots: hard consumer jargon, single $59 price, truncated B01 SVG, and distinguishes CNY holiday vs currency", () => {
+test("Layer-0 brand_audit v1.1 catches R2/R3 blind spots: SPA copy checks, product_ui demo leaks & jargon, WeChat on product_ui, and CNY holiday vs currency", () => {
   const mixed = `
     <!doctype html><html lang="en"><head><style>
       :root { --caelus-ivory: #F9F7F4; --caelus-ink: #1F3056; --caelus-focus: #3E629C; --caelus-font-sans: "Plus Jakarta Sans", sans-serif; }
@@ -103,18 +117,31 @@ test("Layer-0 brand_audit v1.0 catches R2 blind spots: hard consumer jargon, sin
   `;
   const res = auditStatic({ html: mixed, surface: "website", external: true });
   const rules = new Set(res.findings.map((f) => f.rule));
-  assert.ok(rules.has("ENG-07"), "should catch layout-reflow left/width transition");
-  assert.ok(rules.has("COPY-02"), "should catch Fits Single Screen prompt leak");
-  assert.ok(rules.has("TRUTH-02"), "should catch fabricated press@caelus.ai");
-  assert.ok(rules.has("WEB-01"), "should catch dead Warranty link pointing to #waitlist");
-  assert.ok(rules.has("COPY-01"), "should fail on hard internal jargon (ID Freeze / 170gsm)");
-  assert.ok(rules.has("PRICE-01"), "should catch individual sandbox $59 price");
-  assert.ok(rules.has("VI-08"), "should catch truncated B01 SVG missing glyphs");
-  assert.ok(!rules.has("TRUTH-01"), "should allow explicit negation 'Zero cloud scene backup'");
-  assert.ok(!rules.has("TRUTH-03"), "should NOT false-positive on 'Feb 6 CNY' holiday");
+  assert.ok(rules.has("ENG-07"));
+  assert.ok(rules.has("COPY-02"));
+  assert.ok(rules.has("TRUTH-02"));
+  assert.ok(rules.has("WEB-01"));
+  assert.ok(rules.has("COPY-01"));
+  assert.ok(rules.has("PRICE-01"));
+  assert.ok(rules.has("VI-08"));
+  assert.ok(!rules.has("TRUTH-01"));
+  assert.ok(!rules.has("TRUTH-03"));
+
+  // Hydrated product_ui checks catch demo leaks, EE jargon, invented wake phrase, and WeChat
+  const uiFindings = [];
+  auditVisibleCopy({
+    visibleText: "Simulate Mic Mute. Relay state: Open. Hey Caelus. Connect WeChat.",
+    surface: "product_ui",
+    external: true,
+    add: (severity, rule, message) => uiFindings.push({ severity, rule, message }),
+  });
+  const uiRules = new Set(uiFindings.map((f) => f.rule));
+  assert.ok(uiRules.has("UX-01"), "should catch Simulate Mic Mute inside product UI");
+  assert.ok(uiRules.has("UX-02"), "should catch Relay state / Hey Caelus inside product UI");
+  assert.ok(uiRules.has("TRUTH-03"), "should catch WeChat leak on external Global EN product_ui");
 });
 
-test("Layer-0 brand_audit catches CNY/RMB currency leak while passing clean Caelus HTML", () => {
+test("Layer-0 brand_audit catches CNY currency leak while passing clean Caelus HTML", () => {
   const cnyLeak = `<!doctype html><html><head><style>:root{--caelus-ivory:#F9F7F4;} html,body{overflow-x:clip;} :focus-visible{outline:2px solid var(--caelus-ivory);} @media (prefers-reduced-motion:reduce){*{transition:none;}}</style></head><body>${CANONICAL_B01_7}<p>Retail price CNY 999.</p></body></html>`;
   const badRes = auditStatic({ html: cnyLeak, surface: "website", external: true });
   assert.ok(badRes.findings.some((f) => f.rule === "TRUTH-03"), "should catch CNY 999 currency leak");

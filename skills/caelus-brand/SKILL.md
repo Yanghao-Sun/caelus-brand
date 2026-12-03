@@ -1,7 +1,7 @@
 ---
 name: caelus-brand
 description: Official Caelus Brand & Visual Identity skill (replaces Hallmark for all Caelus work). Use whenever creating, redesigning, or auditing any Caelus web page, Product UI (Local Web UI, onboarding, account portal), executive report/brief, marketing collateral, print manual, or packaging. Queries the caelus-brand MCP for canonical tokens, B01 SVG wordmark, surface guidelines, starter patterns, art-direction specs, and runs deterministic brand_audit --render before delivery.
-version: 1.0.0
+version: 1.1.0
 ---
 
 # Caelus Brand — Visual Identity & Multi-Surface Design Execution

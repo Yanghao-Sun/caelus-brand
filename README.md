@@ -1,11 +1,12 @@
-# Caelus Brand & Visual Identity System (`@caelus/brand` · v1.0.0)
+# Caelus Brand & Visual Identity System (`@caelus/brand` · v1.1.0)
 
-> **Single source of truth** for Caelus visual identity across websites, offline Local Web UI, executive briefs, Swiss print collaterals, retail packaging, and the Caelus Lamp (`Tribe A`) workbench dialect.
+> **Single source of truth** for Caelus visual identity across websites, offline Local Web UI, React Software UI/UX (`@caelus/brand/react` consoles & mobile companions), executive briefs, Swiss print collaterals, retail packaging, and the Caelus Lamp (`Tribe A`) workbench dialect.
 
 - **Live Visual Guide:** Open [`docs/index.html`](./docs/index.html) locally or via GitHub Pages (`https://yanghao-sun.github.io/caelus-brand/`) — 100% self-contained, zero external CDNs.
 - **Locked Master Wordmark:** **`B01 · Flagship Balanced`** (`logos/caelus-b01-master.svg`, `6.1875:1`, crossbar-less sky-arch `Λ` + orbital period `.`).
 - **Offline Typography:** Self-hosted `Plus Jakarta Sans` (`300–700`, SIL OFL 1.1) + `IBM Plex Mono` (`400/500`) + native CJK stack.
-- **Zero External npm Dependencies:** MCP server and Layer-0 Chromium CDP auditor run natively on **Node.js `>= 22.0.0`**.
+- **Zero-Build React Primitives:** Standard ESM `.js` + TypeScript `index.d.ts` + `"use client"` under `@caelus/brand/react` (no JSX transpilation required in `node_modules`).
+- **Zero External npm Dependencies:** MCP server and SPA-aware Layer-0 Chromium CDP auditor run natively on **Node.js `>= 22.0.0`**.
 
 ---
 
@@ -23,10 +24,20 @@ caelus-brand/
 │   ├── caelus-b01-monogram.svg     # 128×128 square monogram for favicons & <88px targets
 │   └── usage.md                    # Clear-space (0.5× H), min sizes (88px / 18mm), color locks
 ├── tokens/
-│   ├── tokens.css                  # Canonical :root CSS custom properties (Hex + OKLCH) + .caelus-range
+│   ├── tokens.css                  # Canonical :root CSS vars (Hex + OKLCH), --caelus-scrim, .caelus-range & .caelus-scrubber-wrap
 │   ├── tokens.json                 # W3C Design Tokens JSON (Circadian Sky, Ink, Semantic, CMF, Scale)
 │   ├── tailwind.preset.js          # Drop-in Tailwind CSS preset mapped to --caelus-* vars
 │   └── print-cmyk.json             # Uncoated FOGRA39/GRACoL CMYK values, paper stocks & trim geometry
+├── react/                          # Zero-build ESM React primitives ("use client" + index.d.ts)
+│   ├── index.js                    # Barrel export for @caelus/brand/react
+│   ├── index.d.ts                  # Full TypeScript declarations
+│   ├── CaelusWordmark.js           # Canonical B01 inline SVG wordmark
+│   ├── CaelusSwitch.js             # Accessible >=44px tactile switch
+│   ├── CaelusSlider.js             # Precision range & volumetric scrubber slider
+│   ├── CaelusStatusPill.js         # Scoped connectivity & telemetry status pill
+│   ├── CaelusDrawer.js             # Accessible right inspector / bottom sheet drawer
+│   ├── CaelusModal.js              # Destructive confirmation modal (focus trap + safe default)
+│   └── CaelusToast.js              # Calm live-region toast notification
 ├── fonts/
 │   ├── fonts-embedded.css          # Base64 WOFF2 @font-face bundle for offline single-file HTML/PDF
 │   ├── PlusJakartaSans-Variable-Latin.woff2
@@ -36,7 +47,10 @@ caelus-brand/
 │   └── hub-two-piece-anatomy.svg   # Canonical Dusk (#1F3056) orthographic 2-piece line art
 ├── assets-spec/                    # Art direction for photography, technical line art & iconography
 ├── guidelines/                     # 00-core-identity through 08-dialect-lamp-maker
-├── patterns/                       # Starter HTML/CSS shells indexed by patterns/index.json
+├── patterns/                       # 8 starter HTML/JSX shells indexed by patterns/index.json
+│   ├── react-hub-console.jsx       # React + Tailwind desktop Agent Hub console shell
+│   ├── react-mobile-companion.jsx  # React + Tailwind phone-first mobile companion / PWA shell
+│   └── *.html                      # Website, Local Web UI, Brief, Pocket Booklet, A4 Swiss, Lamp Maker shells
 ├── skills/caelus-brand/SKILL.md    # Agent skill instructions (replaces third-party design skills)
 ├── mcp/
 │   ├── server.mjs                  # Read-only JSON-RPC 2.0 MCP server (stdio + optional HTTP)
@@ -50,7 +64,7 @@ caelus-brand/
 
 ## 1-Minute Setup
 
-### 1. Frontend Engineers (CSS / Tailwind / Offline Fonts)
+### 1. Frontend Engineers (CSS / Tailwind / React Primitives)
 
 Install `@caelus/brand` directly from GitHub (or via a local workspace path such as `npm install file:../caelus-brand`):
 
@@ -76,7 +90,65 @@ export default {
 };
 ```
 
+#### React Primitives (`@caelus/brand/react`)
+
+Zero-build ESM `.js` components with TypeScript declarations (`index.d.ts`) and `"use client"` directives (works natively in Vite, Next.js App Router, and Node SSR):
+
+```tsx
+import { useRef, useState } from "react";
+import {
+  CaelusWordmark,
+  CaelusSwitch,
+  CaelusSlider,
+  CaelusStatusPill,
+  CaelusDrawer,
+  CaelusModal,
+  CaelusToast,
+} from "@caelus/brand/react";
+
+export function RoomPanel() {
+  const [on, setOn] = useState(true);
+  const [level, setLevel] = useState(72);
+  const [drawerOpen, setDrawerOpen] = useState(false);
+  const [resetOpen, setResetOpen] = useState(false);
+  const [toast, setToast] = useState<string | null>(null);
+  const cancelRef = useRef<HTMLButtonElement>(null);
+
+  return (
+    <section>
+      <header>
+        <CaelusWordmark height={18} />
+        <CaelusStatusPill tone="hardware_live">Hub · Local LAN</CaelusStatusPill>
+        <CaelusStatusPill tone="cloud">WhatsApp Bridge · Connected</CaelusStatusPill>
+      </header>
+
+      <CaelusSwitch checked={on} onChange={setOn} label="Living Room Lamp" />
+      <CaelusSlider
+        label="Brightness"
+        value={level}
+        unit="%"
+        variant="scrubber"
+        active={on}
+        onChange={setLevel}
+        onChangeCommitted={(v) => setToast(`Brightness set to ${v}%`)}
+      />
+
+      <CaelusDrawer open={drawerOpen} onClose={() => setDrawerOpen(false)} title="Living Room Lamp" side="right">
+        <p>Zigbee 3.0 · Local LAN control</p>
+      </CaelusDrawer>
+
+      <CaelusModal open={resetOpen} onClose={() => setResetOpen(false)} title="Factory Reset Hub?" initialFocusRef={cancelRef}>
+        <button ref={cancelRef} type="button" onClick={() => setResetOpen(false)}>Keep Settings</button>
+      </CaelusModal>
+
+      <CaelusToast message={toast} position="bottom-right" />
+    </section>
+  );
+}
+```
+
 Available package exports (`package.json`):
+- `@caelus/brand/react` (7 zero-build ESM primitives + `index.d.ts`)
 - `@caelus/brand/tokens.css`, `@caelus/brand/tokens.json`, `@caelus/brand/tailwind.preset.js`, `@caelus/brand/print-cmyk.json`
 - `@caelus/brand/fonts-embedded.css`
 - `@caelus/brand/logos/b01-master.svg`, `b01-dusk.svg`, `b01-ivory.svg`, `b01-monogram.svg`
@@ -109,7 +181,7 @@ npm run mcp:http
 2. `brand_get_tokens` — Fetch `css`, `tailwind`, `json`, `print_cmyk`, or `fonts_embedded_css`.
 3. `brand_get_logo` — Fetch `master`, `dusk`, `ivory`, `black`, or `monogram` SVG + optional usage rules.
 4. `brand_get_guidelines` — Read guidelines (`core`, `color`, `typography`, `website`, `product_ui`, `brief_report`, `collateral_print`, `packaging`, `lamp_maker`).
-5. `brand_get_pattern` — List or fetch canonical HTML/CSS starter shells (`daylight-envelope-page`, `local-web-ui-dashboard`, `ceo-chapter-brief`, `pocket-booklet-print`, `a4-swiss-spec-sheet`, `lamp-maker-sheet`).
+5. `brand_get_pattern` — List or fetch canonical HTML/JSX starter shells (`daylight-envelope-page`, `local-web-ui-dashboard`, `react-hub-console`, `react-mobile-companion`, `ceo-chapter-brief`, `pocket-booklet-print`, `a4-swiss-spec-sheet`, `lamp-maker-sheet`).
 6. `brand_get_asset_spec` — Art-direction rules (`photography`, `technical_line_art`, `iconography`, `logo_usage`, `anatomy_svg`).
 7. `brand_audit` — Run Layer-0 static + optional headless Chrome CDP visual verification.
 
@@ -136,10 +208,10 @@ node ./mcp/audit.mjs ./page.html --surface product_ui --render --json
 
 **Supported `--surface` targets:** `website` · `product_ui` · `brief_report` · `collateral_print` · `packaging` · `lamp_maker`.
 
-**What Layer-0 (`v1.0.0`) catches automatically:**
+**What Layer-0 (`v1.1.0`) catches automatically:**
 - **Engineering floor:** `transition: all`, layout-reflow transitions (`left/top/width/height/margin/padding`), `overflow-x: hidden`, `100vw`, missing `:focus-visible` or `prefers-reduced-motion`, and external CDN links.
 - **VI & token hygiene:** Raw hex leaks outside `:root`, corner-horn thick top borders on rounded cards, forbidden fonts (`Inter`/`Roboto`/`Arial`), light body weights (`< 400`), Hardware Aqua (`#3BE5DC`) misuse outside hardware telemetry, plain-text `CAELUS` wordmarks, emoji UI icons, and non-`1.5px` 24×24 SVG icon strokes.
-- **Headless Chrome CDP render checks (`v1.0.0`):** True sRGB/OKLCH WCAG AA contrast verification, `B01` rendered aspect-ratio & min-width lock (`RENDER-12`), `Plus Jakarta Sans` + `IBM Plex Mono` `<code>` font verification (`RENDER-13`), horizontal overflow, clipped button/bar text, sub-`10.5px` desktop micro-text, sub-`44px` mobile touch targets (`RENDER-10`), chapter bleed, `@media print` emulation + `1280px` booklet spread clipping guard (`PRINT-06` / `RENDER-11`), and A4 `<= 220` words/side editorial budget (`COPY-03`).
+- **Headless Chrome CDP render & SPA-hydrated auditing (`v1.1.0`):** True React/SPA post-hydration auditing over live `document.body.innerText` & rendered DOM (closing `<div id="root"></div>` blind spots), sRGB/OKLCH WCAG AA contrast verification, `B01` rendered aspect-ratio & min-width lock (`RENDER-12`), `Plus Jakarta Sans` + `IBM Plex Mono` `<code>` font verification (`RENDER-13`), horizontal overflow across desktop/tablet (`768px`)/mobile (`375px`), clipped button/bar text, sub-`10.5px` desktop micro-text, sub-`44×44px` mobile touch targets (`RENDER-10`), duplicate `.status-live` connectivity pills, sticky-header heading occlusion, missing mobile `<h1>`, `product_ui` demo-harness leak & EE-jargon guards, chapter bleed, `@media print` emulation + `1280px` booklet spread clipping guard (`PRINT-06` / `RENDER-11`), and A4 `<= 220` words/side editorial budget (`COPY-03`).
 - **Public truth guardrails (default external mode):** Sandbox placeholder prices, forbidden `HUB-P5` / `LAMP-P5` claims (negation-aware), unapproved contact domains, dead legal anchors, and consumer jargon leaks.
 
 Run the built-in unit test suite:

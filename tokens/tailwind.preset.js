@@ -1,4 +1,7 @@
 /** @type {import('tailwindcss').Config} */
+// Caelus Brand Canonical Tailwind Preset (v1.1.0)
+// Maps colors, ink hierarchy, semantic statuses, Dusk-tinted shadows, borders, and rings
+// strictly to --caelus-* CSS custom properties (zero default Tailwind black shadows or cool-gray leaks).
 export default {
   theme: {
     extend: {
@@ -23,9 +26,26 @@ export default {
           "data-secondary": "var(--caelus-data-secondary)",
           "data-signal": "var(--caelus-data-signal)",
           "risk-wash": "var(--caelus-risk-wash)",
+          scrim: "var(--caelus-scrim)",
           "cmf-pebble-ivory": "var(--caelus-cmf-pebble-ivory)",
           "cmf-dusk-navy": "var(--caelus-cmf-dusk-navy)",
-          "cmf-warm-mist": "var(--caelus-cmf-warm-mist)"
+          "cmf-warm-mist": "var(--caelus-cmf-warm-mist)",
+          ink: "var(--caelus-ink)",
+          "ink-2": "var(--caelus-ink-2)",
+          "ink-muted": "var(--caelus-ink-muted)",
+          "ink-on-dark": "var(--caelus-ink-on-dark)",
+          "ink-on-dark-2": "var(--caelus-ink-on-dark-2)",
+          "ink-on-dark-muted": "var(--caelus-ink-on-dark-muted)",
+          "ok-bg": "var(--caelus-ok-bg)",
+          "ok-ink": "var(--caelus-ok-ink)",
+          "warn-bg": "var(--caelus-warn-bg)",
+          "warn-ink": "var(--caelus-warn-ink)",
+          "danger-bg": "var(--caelus-danger-bg)",
+          "danger-ink": "var(--caelus-danger-ink)",
+          "border-subtle": "var(--caelus-border-subtle)",
+          border: "var(--caelus-border)",
+          "border-strong": "var(--caelus-border-strong)",
+          "border-on-dark": "var(--caelus-border-on-dark)"
         },
         background: "var(--caelus-ivory)",
         foreground: "var(--caelus-ink)",
@@ -56,6 +76,15 @@ export default {
         border: "var(--caelus-border)",
         ring: "var(--caelus-focus)"
       },
+      borderColor: {
+        DEFAULT: "var(--caelus-border)",
+        subtle: "var(--caelus-border-subtle)",
+        strong: "var(--caelus-border-strong)",
+        "on-dark": "var(--caelus-border-on-dark)"
+      },
+      ringColor: {
+        DEFAULT: "var(--caelus-focus)"
+      },
       fontFamily: {
         sans: ["var(--caelus-font-sans)"],
         heading: ["var(--caelus-font-sans)"],
@@ -71,6 +100,11 @@ export default {
         pill: "var(--caelus-radius-pill)"
       },
       boxShadow: {
+        sm: "var(--caelus-shadow-subtle)",
+        DEFAULT: "var(--caelus-shadow-subtle)",
+        md: "var(--caelus-shadow-card)",
+        lg: "var(--caelus-shadow-lift)",
+        xl: "var(--caelus-shadow-popover)",
         "caelus-subtle": "var(--caelus-shadow-subtle)",
         "caelus-card": "var(--caelus-shadow-card)",
         "caelus-lift": "var(--caelus-shadow-lift)",

@@ -121,7 +121,7 @@ const TOOLS = [
   },
   {
     name: "brand_get_pattern",
-    description: "List or retrieve canonical Caelus starter HTML/CSS patterns (daylight-envelope-page, ceo-chapter-brief, local-web-ui-dashboard, pocket-booklet-print, a4-swiss-spec-sheet, lamp-maker-sheet).",
+    description: "List or retrieve canonical Caelus starter HTML/CSS or React patterns (daylight-envelope-page, ceo-chapter-brief, local-web-ui-dashboard, react-hub-console, react-mobile-companion, pocket-booklet-print, a4-swiss-spec-sheet, lamp-maker-sheet).",
     inputSchema: {
       type: "object",
       properties: {

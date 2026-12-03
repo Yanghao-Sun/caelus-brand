@@ -1,5 +1,5 @@
 {
-  "version": "1.0.0",
+  "version": "1.1.0",
   "patterns": [
     {
       "id": "daylight-envelope-page",
@@ -21,6 +21,20 @@
       "title": "Offline $0/mo Local Web UI Room Control Cards",
       "file": "patterns/local-web-ui-dashboard.html",
       "description": "100% offline LAN-safe room dashboard: warm Ivory canvas, subtle Dawn wash, tactile 44px+ room & lamp controls, honest Local LAN / Cloud AI status pill, pure-local JSON export."
+    },
+    {
+      "id": "react-hub-console",
+      "surface": "product_ui",
+      "title": "React + Tailwind Agent Hub Hosted Backend & Local Console Shell",
+      "file": "patterns/react-hub-console.jsx",
+      "description": "Desktop multi-view React operational shell using @caelus/brand/react primitives: calm Stone left nav rail, restrained Dawn wash, hairline density, slide-over inspector drawer, and live Local LAN / Cloud AI outage resilience."
+    },
+    {
+      "id": "react-mobile-companion",
+      "surface": "product_ui",
+      "title": "React + Tailwind Phone-First Mobile Companion / PWA Shell",
+      "file": "patterns/react-mobile-companion.jsx",
+      "description": "Thumb-zone mobile app React shell (390x844 primary canvas): safe-area Dawn header, 4-tab frosted bottom navigation bar (>=52px), tactile 2-col device tiles, and native-feeling Bottom Sheet controls."
     },
     {
       "id": "pocket-booklet-print",

@@ -1,4 +1,4 @@
-/* Caelus Brand Canonical Design Tokens (v1.0.0)
+/* Caelus Brand Canonical Design Tokens (v1.1.0)
  * Source of truth: tokens/tokens.json · Zero external CDNs.
  * Pair with fonts/fonts-embedded.css (standalone offline HTML) or local @font-face links.
  */
@@ -51,11 +51,12 @@
   --caelus-data-signal: #A1462A;
   --caelus-risk-wash: rgba(143, 45, 36, 0.09);
 
-  /* Hairlines & Borders */
+  /* Hairlines, Borders & Scrim */
   --caelus-border-subtle: rgba(31, 48, 86, 0.11);
   --caelus-border: rgba(31, 48, 86, 0.18);
   --caelus-border-strong: rgba(31, 48, 86, 0.34);
   --caelus-border-on-dark: rgba(249, 247, 244, 0.22);
+  --caelus-scrim: rgba(22, 35, 68, 0.28);
 
   /* Atmospheric Gradients */
   --caelus-grad-envelope: linear-gradient(180deg, var(--caelus-dawn) 0%, var(--caelus-dawn-soft) 190px, var(--caelus-ivory) 460px);
@@ -136,7 +137,12 @@
 }
 
 /* Caelus Engineering Floor Defaults */
-*, *::before, *::after { box-sizing: border-box; }
+*, *::before, *::after {
+  box-sizing: border-box;
+  /* Prevent Tailwind v3 empty ring-shadow slots (#0000) from injecting rgba(0,0,0,0) into computed Dusk shadows */
+  --tw-ring-offset-shadow: 0 0 rgba(31, 48, 86, 0);
+  --tw-ring-shadow: 0 0 rgba(31, 48, 86, 0);
+}
 html, body { overflow-x: clip; }
 body {
   margin: 0;
@@ -169,12 +175,11 @@ h1, h2, h3 {
   height: 18px;
   width: auto;
   flex-shrink: 0;
-  align-self: flex-start;
   color: currentColor;
   vertical-align: middle;
 }
 
-/* Custom Tactile Range Slider (Replaces stock browser sliders in Product UI & Sandboxes)
+/* Custom Tactile Range Slider (Precision controls & sandboxes)
  * Set inline style="--range-pct: 64%" to render an active Dusk fill left of the thumb.
  * Track uses rgba(31,48,86,0.16) so it remains crisp on Ivory, Surface, Stone, AND Dawn-Soft cards.
  */
@@ -185,6 +190,10 @@ input[type="range"].caelus-range {
   height: 44px;
   background: transparent;
   cursor: pointer;
+}
+input[type="range"].caelus-range:disabled {
+  cursor: not-allowed;
+  opacity: 0.45;
 }
 input[type="range"].caelus-range::-webkit-slider-runnable-track {
   height: 6px;
@@ -198,6 +207,9 @@ input[type="range"].caelus-range::-webkit-slider-runnable-track {
   );
   border: 1px solid rgba(31, 48, 86, 0.14);
 }
+input[type="range"].caelus-range:disabled::-webkit-slider-runnable-track {
+  background: rgba(31, 48, 86, 0.12);
+}
 input[type="range"].caelus-range::-webkit-slider-thumb {
   -webkit-appearance: none;
   appearance: none;
@@ -210,7 +222,12 @@ input[type="range"].caelus-range::-webkit-slider-thumb {
   box-shadow: var(--caelus-shadow-subtle);
   transition: transform var(--caelus-dur-micro) var(--caelus-ease), background-color var(--caelus-dur-micro) var(--caelus-ease);
 }
-input[type="range"].caelus-range:hover::-webkit-slider-thumb {
+input[type="range"].caelus-range:disabled::-webkit-slider-thumb {
+  border-color: var(--caelus-ink-muted);
+  background: var(--caelus-stone);
+  box-shadow: none;
+}
+input[type="range"].caelus-range:not(:disabled):hover::-webkit-slider-thumb {
   transform: scale(1.08);
   background: var(--caelus-dawn);
 }
@@ -231,6 +248,78 @@ input[type="range"].caelus-range::-moz-range-thumb {
   border-radius: 50%;
   background: var(--caelus-surface);
   border: 2px solid var(--caelus-dusk);
+  box-shadow: var(--caelus-shadow-subtle);
+}
+
+/* Volumetric Tactile Scrubber Bar (Sonos / Apple Home-caliber dimmer & curtain slider) */
+.caelus-scrubber-wrap {
+  position: relative;
+  width: 100%;
+  height: 44px;
+  border-radius: 14px;
+  background: rgba(31, 48, 86, 0.08);
+  border: 1px solid var(--caelus-border-subtle);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+}
+.caelus-scrubber-fill {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: var(--range-pct, 0%);
+  background: var(--caelus-dusk);
+  opacity: 0.16;
+  pointer-events: none;
+}
+.caelus-scrubber-wrap[data-active="true"] .caelus-scrubber-fill {
+  background: linear-gradient(90deg, rgba(31, 48, 86, 0.22) 0%, rgba(31, 48, 86, 0.34) 100%);
+  opacity: 1;
+}
+.caelus-scrubber-wrap[data-disabled="true"] {
+  opacity: 0.52;
+}
+input[type="range"].caelus-scrubber-input {
+  -webkit-appearance: none;
+  appearance: none;
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  height: 44px;
+  margin: 0;
+  padding: 0 8px;
+  background: transparent;
+  cursor: pointer;
+}
+input[type="range"].caelus-scrubber-input:disabled { cursor: not-allowed; }
+input[type="range"].caelus-scrubber-input::-webkit-slider-runnable-track {
+  height: 44px;
+  background: transparent;
+}
+input[type="range"].caelus-scrubber-input::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 8px;
+  height: 24px;
+  margin-top: 10px;
+  border-radius: 999px;
+  background: var(--caelus-dusk);
+  box-shadow: var(--caelus-shadow-subtle);
+  transition: transform var(--caelus-dur-micro) var(--caelus-ease);
+}
+input[type="range"].caelus-scrubber-input:disabled::-webkit-slider-thumb {
+  background: var(--caelus-ink-muted);
+  box-shadow: none;
+}
+input[type="range"].caelus-scrubber-input::-moz-range-track {
+  height: 44px;
+  background: transparent;
+}
+input[type="range"].caelus-scrubber-input::-moz-range-thumb {
+  width: 8px;
+  height: 24px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--caelus-dusk);
   box-shadow: var(--caelus-shadow-subtle);
 }
 
