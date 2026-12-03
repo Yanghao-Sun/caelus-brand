@@ -1,0 +1,35 @@
+{
+  "name": "@caelus/brand",
+  "version": "1.0.0",
+  "description": "Caelus Official Brand & Visual Identity System — canonical tokens, B01 master logo kit, multi-surface guidelines, deterministic brand auditor, and MCP server.",
+  "type": "module",
+  "license": "UNLICENSED",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Yanghao-Sun/caelus-brand.git"
+  },
+  "bin": {
+    "caelus-brand-mcp": "./mcp/server.mjs",
+    "caelus-brand-audit": "./mcp/audit.mjs"
+  },
+  "exports": {
+    "./tokens.json": "./tokens/tokens.json",
+    "./tokens.css": "./tokens/tokens.css",
+    "./tailwind.preset.js": "./tokens/tailwind.preset.js",
+    "./print-cmyk.json": "./tokens/print-cmyk.json",
+    "./fonts-embedded.css": "./fonts/fonts-embedded.css",
+    "./logos/b01-master.svg": "./logos/caelus-b01-master.svg",
+    "./logos/b01-dusk.svg": "./logos/caelus-b01-dusk.svg",
+    "./logos/b01-ivory.svg": "./logos/caelus-b01-ivory.svg",
+    "./logos/b01-monogram.svg": "./logos/caelus-b01-monogram.svg"
+  },
+  "scripts": {
+    "mcp": "node ./mcp/server.mjs",
+    "mcp:http": "node ./mcp/server.mjs --http",
+    "audit": "node ./mcp/audit.mjs",
+    "test": "node --test ./mcp/audit.test.mjs"
+  },
+  "engines": {
+    "node": ">=22.0.0"
+  }
+}

@@ -1,0 +1,99 @@
+<!-- Caelus Pattern: ceo-chapter-brief (Surface: brief_report)
+     Key upgrades over legacy v5 playbook:
+     1. Subtle Dawn atmospheric opening wash + canonical B01 SVG wordmark
+     2. Right-edge chapter rail visible >= 75rem (1200px, works on 1280px laptops)
+     3. Filled Dusk active pills (no hollow heavy wireframes)
+     4. Fluid zero-scrollbar pinned waterfall tracks (minmax(0, 1fr))
+     5. Progression rail with circular nodes (ZERO border-top corner horns!) -->
+<style>
+@media (min-width: 64rem) and (prefers-reduced-motion: no-preference) {
+  html { scroll-snap-type: y proximity; }
+}
+.brief-hero {
+  background: linear-gradient(180deg, rgba(255, 227, 204, 0.50) 0%, var(--caelus-ivory) 340px);
+  min-height: calc(100svh - var(--caelus-nav-h));
+  display: flex; flex-direction: column; justify-content: space-between;
+  padding-block: var(--caelus-space-xl) var(--caelus-space-lg);
+}
+.brief-chapter {
+  padding-block: var(--caelus-space-2xl);
+  display: flex; flex-direction: column; justify-content: center;
+}
+@media (min-width: 64rem) {
+  .brief-chapter { min-height: calc(100svh - var(--caelus-nav-h)); scroll-snap-align: start; }
+}
+.brief-band-ivory { --caelus-band-bg: var(--caelus-ivory); background: var(--caelus-ivory); }
+.brief-band-stone { --caelus-band-bg: var(--caelus-stone); background: var(--caelus-stone); }
+
+/* Seamless sticky header: transparent over Dawn at scrollY=0, frosted Ivory on scroll */
+.brief-nav {
+  position: sticky; top: 0; z-index: 300; background: transparent; border-bottom: 1px solid transparent;
+  transition: background-color var(--caelus-dur-short) var(--caelus-ease), border-color var(--caelus-dur-short) var(--caelus-ease);
+}
+.brief-nav.is-scrolled {
+  background: color-mix(in srgb, var(--caelus-ivory) 94%, transparent);
+  backdrop-filter: blur(12px);
+  border-bottom-color: var(--caelus-border-subtle);
+}
+
+/* Right-Edge Chapter Rail (Visible >= 1200px so 1280px laptops stay oriented) */
+.brief-rail {
+  position: fixed; top: 50%; right: 14px; transform: translateY(-50%); z-index: 200;
+  display: none; flex-direction: column; gap: 10px;
+}
+@media (min-width: 75rem) { .brief-rail { display: flex; } }
+.brief-rail a { width: 22px; height: 22px; display: grid; place-items: center; }
+.brief-rail i {
+  width: 7px; height: 7px; border-radius: var(--caelus-radius-pill);
+  border: 1.5px solid var(--caelus-ink-muted); background: transparent;
+  transition: transform var(--caelus-dur-short) var(--caelus-ease), background-color var(--caelus-dur-short) var(--caelus-ease);
+}
+.brief-rail a[aria-current="true"] i { background: var(--caelus-dusk); border-color: var(--caelus-dusk); transform: scale(1.3); }
+
+/* Active Control Pills: Filled Dusk (Caelus Signature, never hollow wireframes) */
+.brief-pill {
+  min-height: 44px; padding: 0 16px; border-radius: var(--caelus-radius-pill);
+  border: 1px solid var(--caelus-border); background: var(--caelus-surface); color: var(--caelus-ink-2);
+  font-size: var(--caelus-text-sm); font-weight: 500; cursor: pointer;
+  transition: background-color var(--caelus-dur-short) var(--caelus-ease), color var(--caelus-dur-short) var(--caelus-ease), border-color var(--caelus-dur-short) var(--caelus-ease);
+}
+.brief-pill:hover { border-color: var(--caelus-dusk); color: var(--caelus-ink); }
+.brief-pill[aria-pressed="true"] { background: var(--caelus-dusk); border-color: var(--caelus-dusk); color: var(--caelus-ivory); }
+
+/* Progression Rail for Sequential Gates / Waves (Centered nodes + band-aware halo + aligned subgrid headers) */
+.brief-timeline-row {
+  position: relative; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--caelus-space-lg);
+  padding-top: 28px;
+}
+.brief-timeline-row::before {
+  content: ""; position: absolute; top: 10px; left: calc((100% - 48px) / 6); right: calc((100% - 48px) / 6);
+  height: 1px; background: var(--caelus-border-strong);
+}
+.brief-node-card {
+  position: relative; background: var(--caelus-surface); border-radius: var(--caelus-radius-md);
+  padding: var(--caelus-space-lg); border: 1px solid var(--caelus-border-subtle); box-shadow: var(--caelus-shadow-subtle);
+  display: flex; flex-direction: column;
+}
+.brief-node-card h3 { min-height: 2.6em; }
+.brief-node-card.is-hero { background: var(--caelus-dawn-soft); border-color: rgba(161, 70, 42, 0.24); }
+.brief-node-dot {
+  position: absolute; top: -25px; left: 50%; transform: translateX(-50%); width: 14px; height: 14px; border-radius: var(--caelus-radius-pill);
+  background: var(--caelus-dusk); border: 3px solid var(--caelus-band-bg, var(--caelus-ivory));
+}
+.brief-node-card.is-hero .brief-node-dot { background: var(--caelus-data-signal); }
+
+/* Fluid Zero-Scrollbar Waterfall Board — Animate via transform ONLY; place short bar labels outside */
+.brief-wf-row { display: grid; grid-template-columns: 124px minmax(0, 1fr); align-items: center; gap: 12px; min-height: 40px; }
+.brief-wf-track { position: relative; height: 36px; background: var(--caelus-ivory); border-radius: var(--caelus-radius-xs); }
+.brief-wf-bar {
+  position: absolute; top: 3px; height: 30px; border-radius: var(--caelus-radius-xs); padding: 0 10px;
+  display: flex; align-items: center; font-size: var(--caelus-text-xs); font-weight: 500; white-space: nowrap;
+  background: var(--caelus-data-primary); color: var(--caelus-ivory);
+  transition: transform var(--caelus-dur-medium) var(--caelus-ease-out), opacity var(--caelus-dur-short) var(--caelus-ease);
+}
+.brief-wf-bar.is-narrow .brief-wf-ext-label {
+  position: absolute; left: calc(100% + 8px); color: var(--caelus-ink); font-weight: 500;
+}
+.brief-wf-bar.is-parallel { background: var(--caelus-data-secondary); color: var(--caelus-ink); border: 1px solid var(--caelus-border); }
+.brief-wf-bar.is-signal { background: var(--caelus-data-signal); color: var(--caelus-ivory); }
+</style>

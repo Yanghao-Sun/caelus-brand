@@ -1,0 +1,47 @@
+{
+  "version": "1.0.0",
+  "patterns": [
+    {
+      "id": "daylight-envelope-page",
+      "surface": "website",
+      "title": "Daylight Envelope Web Page Shell",
+      "file": "patterns/daylight-envelope-page.html",
+      "description": "Dawn-to-Ivory top atmospheric wash, transparent-to-frosted Dawn sticky header with B01 SVG wordmark, alternating editorial hairlines & Dusk-shadowed cards, and WCAG-verified Night footer."
+    },
+    {
+      "id": "ceo-chapter-brief",
+      "surface": "brief_report",
+      "title": "100svh One-Frame-One-Thought Caelus Brief & Scrollytelling Shell",
+      "file": "patterns/ceo-chapter-brief.html",
+      "description": "Elevated Caelus VI executive brief: Dawn opening wash, B01 header, 100svh chapters, >=1200px chapter rail, fluid zero-overflow waterfall, filled Dusk active pills, timeline progression rail (zero corner horns), and clickable jargon popovers."
+    },
+    {
+      "id": "local-web-ui-dashboard",
+      "surface": "product_ui",
+      "title": "Offline $0/mo Local Web UI Room Control Cards",
+      "file": "patterns/local-web-ui-dashboard.html",
+      "description": "100% offline LAN-safe room dashboard: warm Ivory canvas, subtle Dawn wash, tactile 44px+ room & lamp controls, honest Local LAN / Cloud AI status pill, pure-local JSON export."
+    },
+    {
+      "id": "pocket-booklet-print",
+      "surface": "collateral_print",
+      "title": "Locked-Ratio Pocket Collateral & Saddle-Stitch Print Shell",
+      "file": "patterns/pocket-booklet-print.html",
+      "description": "Strict 135x178mm locked aspect-ratio pages (zero height drift), Dawn cover wash with B01 SVG, Ivory interior with Dusk technical line art slot, Single Page + A4 Print Ready dual mode."
+    },
+    {
+      "id": "a4-swiss-spec-sheet",
+      "surface": "collateral_print",
+      "title": "Swiss-Grid A4 Fact Sheet & Specification Print Pattern",
+      "file": "patterns/a4-swiss-spec-sheet.html",
+      "description": "True uncoated-paper Swiss editorial A4 layout (zero rounded web cards, zero pill buttons on paper, >=14mm margins, max 2 columns, tabular hardware spec grid, legible 1-up default + Side-by-Side Spread view)."
+    },
+    {
+      "id": "lamp-maker-sheet",
+      "surface": "lamp_maker",
+      "title": "Caelus Lamp (Tribe A) Maker Bench Spec Card",
+      "file": "patterns/lamp-maker-sheet.html",
+      "description": "Shared B01/Ivory/Dusk family in architectural workbench dialect with subtle blueprint grid, IBM Plex Mono tabular telemetry, and mandatory demo_only proof-tier banner."
+    }
+  ]
+}

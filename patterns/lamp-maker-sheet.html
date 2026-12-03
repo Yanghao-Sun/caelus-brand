@@ -1,0 +1,41 @@
+<!-- Caelus Pattern: lamp-maker-sheet (Surface: lamp_maker · Tribe A)
+     Shared B01 / Ivory / Dusk house DNA in architectural workbench dialect + mandatory proof-tier disclosure -->
+<article class="lamp-sheet">
+  <header class="lamp-head">
+    <!-- Inline logos/caelus-b01-master.svg (height: 16px) -->
+    <span class="lamp-proof-badge">DEMO ONLY · MOTION STUDIO &amp; PROTOTYPE</span>
+  </header>
+  <h1 class="lamp-title">Caelus Lamp — 5-Axis Desk Companion Bench Notes</h1>
+  <p class="lamp-sub">Articulated desktop embodiment study for robotics makers. Prototype build only; no open retail pre-order or public firmware/SDK commitment.</p>
+  <dl class="lamp-spec-grid">
+    <div><dt>Degrees of Freedom</dt><dd class="caelus-num">5-Axis Articulated</dd></div>
+    <div><dt>Proof Tier</dt><dd class="caelus-num">LAMP-P1 / LAMP-P2</dd></div>
+    <div><dt>Commercial Status</dt><dd class="caelus-num">Demo Only (No SKU)</dd></div>
+  </dl>
+</article>
+
+<style>
+.lamp-sheet {
+  background-color: var(--caelus-ivory);
+  background-image: linear-gradient(var(--caelus-border-subtle) 1px, transparent 1px),
+    linear-gradient(90deg, var(--caelus-border-subtle) 1px, transparent 1px);
+  background-size: 24px 24px;
+  border: 1px solid var(--caelus-border);
+  border-radius: var(--caelus-radius-md);
+  padding: var(--caelus-space-xl);
+}
+.lamp-head { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 24px; }
+.lamp-proof-badge {
+  font-family: var(--caelus-font-mono); font-size: 11px; font-weight: 500; letter-spacing: 0.06em;
+  padding: 5px 10px; border-radius: var(--caelus-radius-xs);
+  background: var(--caelus-warn-bg); color: var(--caelus-warn-ink); border: 1px solid rgba(125, 74, 23, 0.25);
+}
+.lamp-title { font-size: var(--caelus-text-section); font-weight: 400; letter-spacing: -0.015em; }
+.lamp-sub { font-size: var(--caelus-text-body); color: var(--caelus-ink-2); max-width: 58ch; margin-top: 12px; }
+.lamp-spec-grid {
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px;
+  margin-top: 28px; padding-top: 20px; border-top: 1px solid var(--caelus-border);
+}
+.lamp-spec-grid dt { font-family: var(--caelus-font-mono); font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--caelus-ink-muted); }
+.lamp-spec-grid dd { margin: 6px 0 0; font-family: var(--caelus-font-mono); font-size: 0.9375rem; font-weight: 500; color: var(--caelus-ink); }
+</style>

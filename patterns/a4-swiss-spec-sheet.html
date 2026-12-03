@@ -1,0 +1,87 @@
+<!-- Caelus Pattern: a4-swiss-spec-sheet (Surface: collateral_print, v1.0.0)
+     Swiss editorial A4 specification sheet (Muji / Vitsoe / Braun discipline):
+     ZERO rounded web cards, ZERO clickable-looking pill buttons, ZERO boxed display headlines,
+     >=14mm margins, max 2 columns, readable >=13px desktop 1-up default + Side-by-Side Spread
+     strictly enabled at >=1400px (preventing vertical clipping or <13px shrink on 1280px laptops),
+     explicit mobile reading mode banner, honest hairline QR placeholder when pre-launch,
+     and genuine structured hardware specification table (<=220 words/side). -->
+<style>
+.spec-desk { background: var(--caelus-desk); min-height: 100svh; padding: 24px 20px 64px; }
+.spec-bar {
+  max-width: 1120px; margin: 0 auto 24px; padding: 12px 18px; border-radius: var(--caelus-radius-md);
+  background: var(--caelus-surface); border: 1px solid var(--caelus-border-subtle);
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+}
+.spec-toggle-btn {
+  min-height: 44px; padding: 0 14px; border-radius: var(--caelus-radius-pill);
+  border: 1px solid var(--caelus-border); background: transparent; color: var(--caelus-ink-2);
+  font-size: 0.875rem; font-weight: 500; cursor: pointer;
+}
+.spec-toggle-btn[aria-pressed="true"] { background: var(--caelus-dusk); border-color: var(--caelus-dusk); color: var(--caelus-ivory); }
+/* Spread mode requires >=1400px viewport so two true A4 sheets never clip or drop below 13px */
+@media (max-width: 1399px) {
+  .spec-toggle-spread { display: none !important; }
+}
+
+/* True A4 Sheet (210x297mm) — natural warm uncoated Ivory on BOTH sides, Swiss hairlines only */
+.a4-stack { display: flex; flex-direction: column; gap: 32px; align-items: center; }
+@media (min-width: 1400px) {
+  .a4-stack[data-view="spread"] { flex-direction: row; justify-content: center; align-items: flex-start; gap: 24px; }
+  .a4-stack[data-view="spread"] .a4-page { width: min(680px, 47vw); padding: 44px 46px 40px; }
+}
+.a4-page {
+  width: min(794px, 100%);
+  aspect-ratio: 210 / 297;
+  overflow: hidden;
+  background: var(--caelus-ivory);
+  color: var(--caelus-ink);
+  padding: 52px 54px 48px; /* Matches >=14mm safe margins at 96dpi */
+  box-shadow: var(--caelus-shadow-card);
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+.a4-head {
+  display: flex; justify-content: space-between; align-items: baseline;
+  padding-bottom: 14px; border-bottom: 1px solid var(--caelus-border-strong);
+}
+.a4-meta { font-family: var(--caelus-font-mono); font-size: 11px; color: var(--caelus-ink-muted); letter-spacing: 0.04em; }
+/* Bare display typography on uncoated paper between Swiss rules — NEVER a 4-sided web box */
+.a4-hero-band {
+  padding: 16px 0 18px;
+  border-bottom: 1px solid var(--caelus-border);
+}
+.a4-two-col { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px; }
+.a4-rule-block { padding-top: 14px; border-top: 1px solid var(--caelus-border); }
+.a4-spec-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+.a4-spec-table th, .a4-spec-table td {
+  text-align: left; padding: 7px 0; border-bottom: 1px solid var(--caelus-border-subtle); vertical-align: top;
+}
+.a4-spec-table th { width: 36%; font-weight: 500; color: var(--caelus-ink-muted); padding-right: 16px; }
+.a4-spec-table td { color: var(--caelus-ink); font-family: var(--caelus-font-mono); font-size: 12px; }
+/* Honest hairline placeholder frame whenever final press/retail QR URL is pre-launch */
+.a4-qr-tbd {
+  width: 72px; height: 72px; flex-shrink: 0;
+  border: 1px dashed var(--caelus-border-strong);
+  display: grid; place-items: center; text-align: center;
+  font-family: var(--caelus-font-mono); font-size: 10px; line-height: 1.3; color: var(--caelus-ink-muted);
+}
+.a4-foot {
+  margin-top: auto; padding-top: 12px; border-top: 1px solid var(--caelus-border);
+  display: flex; justify-content: space-between; align-items: center;
+  font-family: var(--caelus-font-mono); font-size: 11px; color: var(--caelus-ink-muted);
+}
+
+@media (max-width: 720px) {
+  .a4-page { aspect-ratio: auto; padding: 28px 20px; }
+  .a4-two-col { grid-template-columns: minmax(0, 1fr); }
+}
+@media print {
+  @page { size: A4 portrait; margin: 0; }
+  .spec-desk { background: var(--caelus-ivory); padding: 0; }
+  .spec-bar { display: none !important; }
+  .a4-stack { display: block; gap: 0; }
+  .a4-page { width: 210mm; height: 297mm; aspect-ratio: auto; padding: 15mm 15mm 14mm; box-shadow: none; break-after: page; }
+  .a4-page:last-child { break-after: auto; }
+}
+</style>

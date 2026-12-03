@@ -1,0 +1,8 @@
+# Local audit & TRAIN scratch outputs (keep train/TRAIN-LOG.md tracked; never commit internal baseline screenshots)
+.caelus-audit-shots/
+train/r1/
+train/r2/
+train/baseline-*/
+node_modules/
+.DS_Store
+*.log

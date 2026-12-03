@@ -1,0 +1,172 @@
+# Caelus Brand & Visual Identity System (`@caelus/brand` · v1.0.0)
+
+> **Single source of truth** for Caelus visual identity across websites, offline Local Web UI, executive briefs, Swiss print collaterals, retail packaging, and the Caelus Lamp (`Tribe A`) workbench dialect.
+
+- **Live Visual Guide:** Open [`docs/index.html`](./docs/index.html) locally or via GitHub Pages (`https://yanghao-sun.github.io/caelus-brand/`) — 100% self-contained, zero external CDNs.
+- **Locked Master Wordmark:** **`B01 · Flagship Balanced`** (`logos/caelus-b01-master.svg`, `6.1875:1`, crossbar-less sky-arch `Λ` + orbital period `.`).
+- **Offline Typography:** Self-hosted `Plus Jakarta Sans` (`300–700`, SIL OFL 1.1) + `IBM Plex Mono` (`400/500`) + native CJK stack.
+- **Zero External npm Dependencies:** MCP server and Layer-0 Chromium CDP auditor run natively on **Node.js `>= 22.0.0`**.
+
+---
+
+## Repository Layout
+
+```text
+caelus-brand/
+├── docs/
+│   └── index.html                  # Permanent single-file interactive Brand & VI Guide (GitHub Pages)
+├── logos/
+│   ├── caelus-b01-master.svg       # Canonical B01 wordmark (fill="currentColor")
+│   ├── caelus-b01-dusk.svg         # Positive Dusk (#1F3056) for light surfaces & print
+│   ├── caelus-b01-ivory.svg        # Reversed Ivory (#F9F7F4) for Night & dark photography
+│   ├── caelus-b01-black.svg        # Monochrome (#111111) for laser-etch / regulatory marks
+│   ├── caelus-b01-monogram.svg     # 128×128 square monogram for favicons & <88px targets
+│   └── usage.md                    # Clear-space (0.5× H), min sizes (88px / 18mm), color locks
+├── tokens/
+│   ├── tokens.css                  # Canonical :root CSS custom properties (Hex + OKLCH) + .caelus-range
+│   ├── tokens.json                 # W3C Design Tokens JSON (Circadian Sky, Ink, Semantic, CMF, Scale)
+│   ├── tailwind.preset.js          # Drop-in Tailwind CSS preset mapped to --caelus-* vars
+│   └── print-cmyk.json             # Uncoated FOGRA39/GRACoL CMYK values, paper stocks & trim geometry
+├── fonts/
+│   ├── fonts-embedded.css          # Base64 WOFF2 @font-face bundle for offline single-file HTML/PDF
+│   ├── PlusJakartaSans-Variable-Latin.woff2
+│   ├── IBMPlexMono-400-Latin.woff2
+│   └── IBMPlexMono-500-Latin.woff2
+├── assets/
+│   └── hub-two-piece-anatomy.svg   # Canonical Dusk (#1F3056) orthographic 2-piece line art
+├── assets-spec/                    # Art direction for photography, technical line art & iconography
+├── guidelines/                     # 00-core-identity through 08-dialect-lamp-maker
+├── patterns/                       # Starter HTML/CSS shells indexed by patterns/index.json
+├── skills/caelus-brand/SKILL.md    # Agent skill instructions (replaces third-party design skills)
+├── mcp/
+│   ├── server.mjs                  # Read-only JSON-RPC 2.0 MCP server (stdio + optional HTTP)
+│   ├── audit.mjs                   # Layer-0 deterministic static + headless Chrome CDP auditor
+│   └── audit.test.mjs              # Node built-in test suite
+├── manifest.json                   # Machine-readable brand manifest & evaluator roster
+└── package.json                    # Package exports & CLI binaries
+```
+
+---
+
+## 1-Minute Setup
+
+### 1. Frontend Engineers (CSS / Tailwind / Offline Fonts)
+
+Install `@caelus/brand` directly from GitHub (or via a local workspace path such as `npm install file:../caelus-brand`):
+
+```bash
+npm install github:Yanghao-Sun/caelus-brand
+```
+
+Import the canonical offline fonts and design tokens in your app entrypoint:
+
+```js
+import "@caelus/brand/fonts-embedded.css";
+import "@caelus/brand/tokens.css";
+```
+
+Extend Tailwind with the official preset (`tailwind.config.js`):
+
+```js
+import caelusPreset from "@caelus/brand/tailwind.preset.js";
+
+export default {
+  presets: [caelusPreset],
+  content: ["./src/**/*.{html,js,ts,jsx,tsx}"],
+};
+```
+
+Available package exports (`package.json`):
+- `@caelus/brand/tokens.css`, `@caelus/brand/tokens.json`, `@caelus/brand/tailwind.preset.js`, `@caelus/brand/print-cmyk.json`
+- `@caelus/brand/fonts-embedded.css`
+- `@caelus/brand/logos/b01-master.svg`, `b01-dusk.svg`, `b01-ivory.svg`, `b01-monogram.svg`
+
+### 2. AI Agents & Marketing Colleagues (MCP Server)
+
+`caelus-brand` ships a strictly **read-only, contractor-safe MCP server** over `stdio` (default) or Streamable HTTP (`--http`).
+
+Add to your **Antigravity**, **Cursor** (`~/.cursor/mcp.json`), **Claude Code**, or **Codex** MCP config:
+
+```json
+{
+  "mcpServers": {
+    "caelus-brand": {
+      "command": "node",
+      "args": ["/absolute/path/to/caelus-brand/mcp/server.mjs"]
+    }
+  }
+}
+```
+
+Or run the local HTTP endpoint (`POST http://127.0.0.1:8791/mcp`, `GET /health`):
+
+```bash
+npm run mcp:http
+```
+
+**Exposed MCP Tools (7 read-only tools):**
+1. `brand_status` — Version, locked B01 geometry, typography stack, surfaces, and evaluator roster.
+2. `brand_get_tokens` — Fetch `css`, `tailwind`, `json`, `print_cmyk`, or `fonts_embedded_css`.
+3. `brand_get_logo` — Fetch `master`, `dusk`, `ivory`, `black`, or `monogram` SVG + optional usage rules.
+4. `brand_get_guidelines` — Read guidelines (`core`, `color`, `typography`, `website`, `product_ui`, `brief_report`, `collateral_print`, `packaging`, `lamp_maker`).
+5. `brand_get_pattern` — List or fetch canonical HTML/CSS starter shells (`daylight-envelope-page`, `local-web-ui-dashboard`, `ceo-chapter-brief`, `pocket-booklet-print`, `a4-swiss-spec-sheet`, `lamp-maker-sheet`).
+6. `brand_get_asset_spec` — Art-direction rules (`photography`, `technical_line_art`, `iconography`, `logo_usage`, `anatomy_svg`).
+7. `brand_audit` — Run Layer-0 static + optional headless Chrome CDP visual verification.
+
+---
+
+## Layer-0 Deterministic Auditor (`caelus-brand-audit`)
+
+Run mechanical token, accessibility, copy-truth, and multi-viewport Chrome render checks from the CLI (or via `brand_audit` MCP):
+
+```bash
+# Public webpage (static + 1440×900 / 1280×800 / 375×812 render & screenshots)
+node ./mcp/audit.mjs ./path/to/page.html --surface website --render --shots ./audit-shots
+
+# Internal guide or executive brief (disables external public-price/domain wall)
+node ./mcp/audit.mjs ./docs/index.html --surface website --internal --render --shots ./shots
+node ./mcp/audit.mjs ./brief.html --surface brief_report --internal --render
+
+# Print collateral (enforces @media print, locked aspect ratio, zero vignette halos)
+node ./mcp/audit.mjs ./sheet.html --surface collateral_print --render
+
+# Machine-readable JSON report
+node ./mcp/audit.mjs ./page.html --surface product_ui --render --json
+```
+
+**Supported `--surface` targets:** `website` · `product_ui` · `brief_report` · `collateral_print` · `packaging` · `lamp_maker`.
+
+**What Layer-0 (`v1.0.0`) catches automatically:**
+- **Engineering floor:** `transition: all`, layout-reflow transitions (`left/top/width/height/margin/padding`), `overflow-x: hidden`, `100vw`, missing `:focus-visible` or `prefers-reduced-motion`, and external CDN links.
+- **VI & token hygiene:** Raw hex leaks outside `:root`, corner-horn thick top borders on rounded cards, forbidden fonts (`Inter`/`Roboto`/`Arial`), light body weights (`< 400`), Hardware Aqua (`#3BE5DC`) misuse outside hardware telemetry, plain-text `CAELUS` wordmarks, emoji UI icons, and non-`1.5px` 24×24 SVG icon strokes.
+- **Headless Chrome CDP render checks (`v1.0.0`):** True sRGB/OKLCH WCAG AA contrast verification, `B01` rendered aspect-ratio & min-width lock (`RENDER-12`), `Plus Jakarta Sans` + `IBM Plex Mono` `<code>` font verification (`RENDER-13`), horizontal overflow, clipped button/bar text, sub-`10.5px` desktop micro-text, sub-`44px` mobile touch targets (`RENDER-10`), chapter bleed, `@media print` emulation + `1280px` booklet spread clipping guard (`PRINT-06` / `RENDER-11`), and A4 `<= 220` words/side editorial budget (`COPY-03`).
+- **Public truth guardrails (default external mode):** Sandbox placeholder prices, forbidden `HUB-P5` / `LAMP-P5` claims (negation-aware), unapproved contact domains, dead legal anchors, and consumer jargon leaks.
+
+Run the built-in unit test suite:
+
+```bash
+npm test
+```
+
+---
+
+## 3-Seat Evaluator Architecture
+
+For flagship launches, packaging/QSG freezes, executive decks, and `caelus-brand` iteration rounds, Layer-0 deterministic verification is paired with a clean-room (`fork=None`) **3-Seat Evaluator Panel**:
+
+| Layer / Seat | Role | Model Allocation | Focus |
+| :--- | :--- | :--- | :--- |
+| **Layer 0** | `brand_audit` | Deterministic Node + Chrome CDP | Zero-tolerance floor: tokens, WCAG AA+, layout geometry, public truth, screenshots |
+| **Seat 1** | `evaluator-brand` | Gemini 4 Neon | Caelus VI fidelity, surface craft, Circadian atmosphere, asset seams, `B01` discipline |
+| **Seat 2** | `evaluator-writer` | Gemini 4 Neon (unified with Studio critic) | Plain-first clarity, voice (`Brand != Frank`), progressive disclosure, `L3` product truth |
+| **Seat 3** | `evaluator-outsider` | Claude Opus 5.5 High (clean-room) | Zero-dogma 5-second stranger test & external world-class studio taste ceiling |
+
+---
+
+## Non-Negotiable House Guardrails
+
+1. **Always inline the `B01` SVG** — never typeset `CAELUS` as plain text. Minimum `88px` digital / `18mm` print; use `caelus-b01-monogram.svg` below `88px`.
+2. **Zero external CDNs** — self-host `Plus Jakarta Sans` + `IBM Plex Mono` (`fonts/fonts-embedded.css`) so offline Local Web UI and standalone HTML/PDF deliverables render identically everywhere.
+3. **Hardware Aqua (`#3BE5DC`) is hardware-only** — strictly physical Hub LED rings, Voice Module OLED expressions (`#101824`), and `<= 12px` live hardware status dots.
+4. **Medium-native craft** — zero corner-horn top borders on rounded cards, zero fuzzy radial vignette masks or grey studio boxes on Dawn, and zero rounded SaaS UI cards on uncoated A4 print paper.
+5. **Product & public truth separation** — keep Caelus Hub (`Tribe B` domestic) distinct from Caelus Lamp (`Tribe A` maker, `demo_only`); never expose staging sandbox prices or unapproved public contact domains.

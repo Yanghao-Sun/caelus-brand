@@ -1,0 +1,37 @@
+{
+  "name": "caelus-brand",
+  "version": "1.0.0",
+  "status": "production",
+  "updated_at": "2026-12-03T19:00:00+08:00",
+  "owner": "frank",
+  "repository": "https://github.com/Yanghao-Sun/caelus-brand",
+  "brand_mark": {
+    "id": "B01",
+    "name": "B01 Flagship Balanced",
+    "master_svg": "logos/caelus-b01-master.svg",
+    "monogram_svg": "logos/caelus-b01-monogram.svg",
+    "viewBox": "90 58 495 80",
+    "aspect_ratio": 6.1875
+  },
+  "typography": {
+    "latin_primary": "Plus Jakarta Sans",
+    "latin_fallback": ["Avenir Next", "Segoe UI", "Helvetica Neue", "sans-serif"],
+    "cjk_stack": ["PingFang SC", "Noto Sans CJK SC", "Hiragino Sans GB", "Microsoft YaHei", "sans-serif"],
+    "mono": "IBM Plex Mono",
+    "license": "SIL OFL 1.1 (self-hosted offline WOFF2)"
+  },
+  "surfaces": [
+    "website",
+    "product_ui",
+    "brief_report",
+    "collateral_print",
+    "packaging",
+    "lamp_maker"
+  ],
+  "evaluators": {
+    "layer_0": "brand_audit (deterministic static + Chromium CDP render)",
+    "seat_1": "evaluator-brand (Gemini 4 Neon)",
+    "seat_2": "evaluator-writer (Gemini 4 Neon, unified with Studio critic)",
+    "seat_3": "evaluator-outsider (Claude Opus 5.5 High, clean-room zero-dogma)"
+  }
+}

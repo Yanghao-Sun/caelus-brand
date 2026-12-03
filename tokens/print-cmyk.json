@@ -1,0 +1,27 @@
+{
+  "version": "1.0.0",
+  "color_profile": "FOGRA39 / GRACoL Uncoated (verify proof drawdowns on warm uncoated stock)",
+  "swatches": {
+    "dusk_ink": { "hex": "#1F3056", "cmyk": "C88 M72 Y24 K34", "pantone_approx": "PMS 534 U / 2955 U", "role": "Primary text, B01 wordmark, technical line art, QR codes" },
+    "slate_accent": { "hex": "#3E629C", "cmyk": "C78 M52 Y10 K2", "pantone_approx": "PMS 7684 U", "role": "Step kickers, line-art active cues, callout rules" },
+    "dawn_tint": { "hex": "#FFE3CC", "cmyk": "C0 M12 Y20 K0", "pantone_approx": "PMS 7506 U (tint)", "role": "Cover top wash, interior unboxing tray reveal" },
+    "ivory_paper": { "hex": "#F9F7F4", "cmyk": "C0 M1 Y3 K0 (prefer natural warm stock)", "paper": "Uncoated warm natural white", "role": "Interior manual pages, exterior packaging wrap" },
+    "warm_stone": { "hex": "#EFECE6", "cmyk": "C4 M4 Y9 K0", "pantone_approx": "Warm Gray 1 U", "role": "Rigid sleeve, divider panels, spec table tint" },
+    "launch_brick": { "hex": "#A1462A", "cmyk": "C18 M78 Y88 K12", "pantone_approx": "PMS 7522 U", "role": "Caution icons, redline callouts ONLY" }
+  },
+  "paper_stocks": {
+    "pocket_qsg_cover": "250gsm warm natural-white uncoated matte (e.g., G.F Smith Colorplan Mist/Natural or Mohawk Via Warm White)",
+    "pocket_qsg_interior": "120gsm warm natural-white uncoated (zero glare, high opacity to prevent show-through)",
+    "trade_one_pager": "170gsm matte uncoated A4 / US Letter",
+    "retail_rigid_box": "1200gsm greyboard wrapped in 140gsm soft-touch uncoated Ivory or Warm Stone paper + matte Dusk soy ink or subtle blind deboss B01"
+  },
+  "production_geometry": {
+    "pocket_qsg_trim_mm": { "width": 135, "height": 178, "aspect": 0.7584 },
+    "bleed_mm": 3,
+    "safe_margin_mm": { "pocket": 10, "a4_sheet": 14, "packaging_panel": 12 },
+    "saddle_stitch_12p": [[12, 1], [2, 11], [10, 3], [4, 9], [8, 5], [6, 7]],
+    "min_line_weight_pt": 0.6,
+    "min_body_size_pt": 8.5,
+    "min_logo_width_mm": 18
+  }
+}

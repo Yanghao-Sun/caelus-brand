@@ -1,0 +1,87 @@
+<!-- Caelus Pattern: daylight-envelope-page (Surface: website) -->
+<div class="caelus-envelope">
+  <header class="caelus-nav">
+    <div class="caelus-container caelus-nav-inner">
+      <a href="/" class="caelus-brand-link" aria-label="Caelus Home">
+        <!-- Inline logos/caelus-b01-master.svg (height: 18px) -->
+      </a>
+      <nav class="caelus-nav-links" aria-label="Primary">
+        <a href="/products">Products</a>
+        <a href="/plans">AI Plans</a>
+        <a href="/support">Support</a>
+      </nav>
+      <a href="#waitlist" class="caelus-btn-primary">Join Waitlist</a>
+    </div>
+  </header>
+
+  <main class="caelus-container caelus-main">
+    <section class="caelus-hero-band">
+      <p class="caelus-kicker">Two quiet pieces, one box</p>
+      <h1 class="caelus-display">A home that listens, then gets out of the way.</h1>
+      <p class="caelus-lead">Pure local gateway by your router. One magnetic room Voice Module where you live. Zero proprietary app.</p>
+    </section>
+
+    <section class="caelus-grid-3">
+      <article class="caelus-card">
+        <div class="caelus-media-frame"><!-- 1:1 warm-oat studio shot or crisp line art --></div>
+        <h3>Caelus Hub</h3>
+        <p>Pure Wi-Fi gateway. Works with HomeKit, Google Home, Alexa, Zigbee, Shelly, and Tuya.</p>
+      </article>
+    </section>
+  </main>
+
+  <footer class="caelus-footer-night">
+    <div class="caelus-container caelus-footer-grid">
+      <div>
+        <!-- Inline logos/caelus-b01-ivory.svg -->
+        <p class="caelus-footer-note">Local Hub control stays $0/mo forever. Preferences never leave your home.</p>
+      </div>
+    </div>
+  </footer>
+</div>
+
+<style>
+/* Pair with tokens/tokens.css + fonts/fonts-embedded.css */
+.caelus-envelope {
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  background: var(--caelus-grad-envelope) top / 100% 460px no-repeat, var(--caelus-ivory);
+}
+.caelus-container { width: 100%; max-width: var(--caelus-container); margin-inline: auto; padding-inline: var(--caelus-gutter); }
+.caelus-nav {
+  position: sticky; top: 0; z-index: 40;
+  background: transparent;
+  border-bottom: 1px solid transparent;
+  transition: background-color var(--caelus-dur-short) var(--caelus-ease), border-color var(--caelus-dur-short) var(--caelus-ease);
+}
+.caelus-nav.is-scrolled {
+  background: color-mix(in srgb, var(--caelus-ivory) 94%, transparent);
+  backdrop-filter: blur(12px);
+  border-bottom-color: var(--caelus-border-subtle);
+}
+.caelus-nav-inner { height: var(--caelus-nav-h); display: flex; align-items: center; justify-content: space-between; gap: var(--caelus-space-lg); }
+.caelus-nav-links { display: flex; gap: var(--caelus-space-xl); font-size: 0.9375rem; color: var(--caelus-ink-2); }
+.caelus-nav-links a { color: inherit; text-decoration: none; transition: color var(--caelus-dur-short) var(--caelus-ease); }
+.caelus-nav-links a:hover { color: var(--caelus-ink); }
+.caelus-btn-primary {
+  display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 22px;
+  border-radius: var(--caelus-radius-pill); background: var(--caelus-dusk); color: var(--caelus-ivory);
+  font-size: 0.9375rem; font-weight: 500; text-decoration: none;
+  transition: background-color var(--caelus-dur-short) var(--caelus-ease), transform var(--caelus-dur-micro) var(--caelus-ease);
+}
+.caelus-btn-primary:hover { background: var(--caelus-accent-hover); transform: translateY(-1px); }
+.caelus-main { flex: 1; padding-block: var(--caelus-space-2xl) var(--caelus-space-3xl); }
+.caelus-kicker { font-size: var(--caelus-text-xs); font-weight: 600; color: var(--caelus-accent); margin: 0 0 var(--caelus-space-sm); }
+.caelus-display { font-size: var(--caelus-text-display); font-weight: 300; line-height: 1.12; letter-spacing: -0.02em; max-width: 18ch; }
+.caelus-lead { font-size: var(--caelus-text-lead); color: var(--caelus-ink-2); max-width: 48ch; margin-top: var(--caelus-space-md); }
+.caelus-grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--caelus-space-lg); margin-top: var(--caelus-space-2xl); }
+.caelus-card {
+  background: var(--caelus-surface); border-radius: var(--caelus-radius-lg); padding: var(--caelus-space-lg);
+  border: 1px solid var(--caelus-border-subtle); box-shadow: var(--caelus-shadow-card);
+}
+.caelus-media-frame { aspect-ratio: 1 / 1; border-radius: var(--caelus-radius-md); background: var(--caelus-stone); overflow: hidden; margin-bottom: var(--caelus-space-md); }
+.caelus-footer-night { background: var(--caelus-night); color: var(--caelus-ink-on-dark); padding-block: var(--caelus-space-2xl); border-top: 1px solid var(--caelus-border-on-dark); }
+.caelus-footer-note { color: var(--caelus-ink-on-dark-muted); font-size: var(--caelus-text-sm); max-width: 34ch; margin-top: var(--caelus-space-md); }
+@media (max-width: 960px) { .caelus-grid-3 { grid-template-columns: minmax(0, 1fr); } }
+</style>

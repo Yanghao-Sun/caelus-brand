@@ -1,0 +1,88 @@
+<!-- Caelus Pattern: local-web-ui-dashboard (Surface: product_ui)
+     Offline $0/mo LAN browser control cards — zero CDN, 44px+ touch targets -->
+<div class="lui-shell">
+  <header class="lui-bar">
+    <div class="lui-bar-left">
+      <!-- Inline logos/caelus-b01-master.svg (height: 16px) -->
+      <span class="lui-badge-local" role="status">Local LAN · $0/mo</span>
+    </div>
+    <div class="lui-bar-right">
+      <button type="button" class="lui-btn-ghost">Export JSON</button>
+    </div>
+  </header>
+
+  <main class="lui-main">
+    <nav class="lui-rooms" aria-label="Rooms">
+      <button type="button" class="lui-room-pill" aria-pressed="true">Living Room</button>
+      <button type="button" class="lui-room-pill" aria-pressed="false">Bedroom</button>
+      <button type="button" class="lui-room-pill" aria-pressed="false">Study</button>
+    </nav>
+
+    <section class="lui-grid" aria-label="Devices">
+      <article class="lui-device-card" data-state="on">
+        <div class="lui-device-head">
+          <div>
+            <h2>Floor Lamp</h2>
+            <p class="lui-meta">Warm 2700K · 68% · Local Zigbee</p>
+          </div>
+          <button type="button" class="lui-toggle" role="switch" aria-checked="true" aria-label="Toggle Floor Lamp"></button>
+        </div>
+      </article>
+    </section>
+  </main>
+</div>
+
+<style>
+.lui-shell {
+  min-height: 100svh;
+  background: linear-gradient(180deg, var(--caelus-dawn-soft) 0%, var(--caelus-ivory) 220px) top / 100% 220px no-repeat, var(--caelus-ivory);
+}
+.lui-bar {
+  max-width: 1080px; margin-inline: auto; padding: 14px 20px;
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  border-bottom: 1px solid var(--caelus-border-subtle);
+}
+.lui-bar-left { display: flex; align-items: center; gap: 14px; }
+.lui-badge-local {
+  display: inline-flex; align-items: center; gap: 6px; padding: 5px 12px; border-radius: var(--caelus-radius-pill);
+  background: var(--caelus-ok-bg); color: var(--caelus-ok-ink); font-size: var(--caelus-text-xs); font-weight: 500;
+}
+.lui-btn-ghost {
+  min-height: 44px; padding: 0 14px; border-radius: var(--caelus-radius-sm);
+  border: 1px solid var(--caelus-border); background: var(--caelus-surface); color: var(--caelus-ink);
+  font-size: var(--caelus-text-sm); font-weight: 500; cursor: pointer;
+}
+.lui-main { max-width: 1080px; margin-inline: auto; padding: 24px 20px 64px; }
+.lui-rooms { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 24px; }
+.lui-room-pill {
+  min-height: 44px; padding: 0 18px; border-radius: var(--caelus-radius-pill);
+  border: 1px solid var(--caelus-border); background: var(--caelus-surface); color: var(--caelus-ink-2);
+  font-size: var(--caelus-text-sm); font-weight: 500; cursor: pointer;
+}
+.lui-room-pill[aria-pressed="true"] { background: var(--caelus-dusk); border-color: var(--caelus-dusk); color: var(--caelus-ivory); }
+.lui-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px; }
+.lui-device-card {
+  background: var(--caelus-surface); border-radius: var(--caelus-radius-md); padding: 20px;
+  border: 1px solid var(--caelus-border-subtle); box-shadow: var(--caelus-shadow-subtle);
+  transition: background-color var(--caelus-dur-short) var(--caelus-ease), border-color var(--caelus-dur-short) var(--caelus-ease);
+}
+.lui-device-card[data-state="on"] { background: var(--caelus-dawn-soft); border-color: rgba(31, 48, 86, 0.16); }
+.lui-device-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.lui-device-head h2 { font-size: 1.0625rem; font-weight: 500; color: var(--caelus-ink); }
+.lui-meta { font-size: var(--caelus-text-xs); color: var(--caelus-ink-muted); margin-top: 4px; }
+/* Wrap visual 52x30px switch track inside a 52x44px hit button for mobile touch-target compliance */
+.lui-toggle {
+  position: relative; width: 52px; min-height: 44px; padding: 7px 0; border: 0; background: transparent; cursor: pointer;
+  display: inline-flex; align-items: center;
+}
+.lui-toggle::before {
+  content: ""; width: 52px; height: 30px; border-radius: var(--caelus-radius-pill);
+  background: var(--caelus-stone); transition: background-color var(--caelus-dur-short) var(--caelus-ease);
+}
+.lui-toggle[aria-checked="true"]::before { background: var(--caelus-dusk); }
+.lui-toggle::after {
+  content: ""; position: absolute; top: 10px; left: 3px; width: 24px; height: 24px; border-radius: 50%;
+  background: var(--caelus-surface); transition: transform var(--caelus-dur-short) var(--caelus-ease);
+}
+.lui-toggle[aria-checked="true"]::after { transform: translateX(22px); }
+</style>
