@@ -6,12 +6,14 @@ import React, { useCallback, useEffect, useState } from "react";
  * Mutates `data-caelus-theme="light" | "dark"` on `targetRef.current` (or `document.documentElement`)
  * for instant <1ms CSS token swaps with zero React subtree remount or layout shift.
  */
-export function useCaelusTheme({
-  defaultMode = "light",
-  storageKey = "caelus-theme-mode",
-  targetRef = null,
-  syncDocument = true,
-} = {}) {
+export function useCaelusTheme(options = {}) {
+  const normalized = typeof options === "string" ? { defaultMode: options } : options || {};
+  const {
+    defaultMode = "light",
+    storageKey = "caelus-theme-mode",
+    targetRef = null,
+    syncDocument = true,
+  } = normalized;
   const [mode, setModeState] = useState(() => {
     if (typeof window === "undefined") return defaultMode;
     try {
@@ -65,7 +67,7 @@ export function useCaelusTheme({
     setMode(resolvedTheme === "dark" ? "light" : "dark");
   }, [resolvedTheme, setMode]);
 
-  return { mode, resolvedTheme, setMode, toggleTheme };
+  return { mode, resolvedTheme, theme: resolvedTheme, setMode, setTheme: setMode, toggleTheme };
 }
 
 function SunGlyph() {
@@ -119,12 +121,18 @@ export function CaelusThemeToggle({
   theme = "light",
   mode,
   onToggle,
+  onChange,
   onModeChange,
   variant = "icon",
   className = "",
   style,
 }) {
   const isDark = theme === "dark";
+  const handleToggle = () => {
+    if (onToggle) onToggle();
+    else if (onChange) onChange(isDark ? "light" : "dark");
+    else if (onModeChange) onModeChange(isDark ? "light" : "dark");
+  };
 
   if (variant === "segmented") {
     const activeMode = mode || theme;
@@ -187,7 +195,7 @@ export function CaelusThemeToggle({
     "button",
     {
       type: "button",
-      onClick: onToggle,
+      onClick: handleToggle,
       "aria-pressed": isDark,
       "aria-label": isDark ? "Switch to Light Circadian Glass theme" : "Switch to Dark Nocturnal Velvet theme",
       title: isDark ? "Switch to Light theme" : "Switch to Dark theme",

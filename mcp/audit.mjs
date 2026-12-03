@@ -242,8 +242,8 @@ export function auditStatic({ html = "", css = "", surface = "website", external
   const rawHexLeaks = [];
   let pureBlackShadowFound = false;
   for (const b of nonRootBlocks) {
-    // Skip Tailwind preflight placeholder/ring defaults when Tailwind is active
-    const isTwPreflight = /::placeholder|::backdrop|\*,\s*::before,\s*::after|\.ring-|\.(?:sm|md|lg|xl)?:?shadow-/.test(b.selector);
+    // Skip Tailwind preflight placeholder/ring defaults when Tailwind is active (including vendor prefixes)
+    const isTwPreflight = /::(?:-moz-|-webkit-input-)?placeholder|::backdrop|\*,\s*::before,\s*::after|\.ring-|\.(?:sm|md|lg|xl)?:?shadow-/.test(b.selector);
     const hexes = isTwPreflight ? [] : b.body.match(/#[0-9a-fA-F]{3,8}\b/g) || [];
     for (const h of hexes) {
       if (!["#fff", "#ffffff", "#000", "#0000", "#000000"].includes(h.toLowerCase())) {

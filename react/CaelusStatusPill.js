@@ -48,8 +48,9 @@ const TONES = {
  * Use tone="hardware_live" strictly for Caelus Hub / Voice Module live status;
  * use tone="cloud" (Slate dot) for third-party vendor bridges & chat integrations.
  */
-export function CaelusStatusPill({ tone = "local", children, className = "", style, ...rest }) {
+export function CaelusStatusPill({ tone = "local", label, children, className = "", style, ...rest }) {
   const t = TONES[tone] || TONES.local;
+  const content = children ?? label;
   return React.createElement(
     "span",
     {
@@ -82,6 +83,6 @@ export function CaelusStatusPill({ tone = "local", children, className = "", sty
         flexShrink: 0,
       },
     }),
-    children
+    content
   );
 }

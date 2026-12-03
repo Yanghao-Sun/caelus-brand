@@ -13,15 +13,18 @@ export interface UseCaelusThemeOptions {
 export interface UseCaelusThemeResult {
   mode: CaelusThemeMode;
   resolvedTheme: CaelusResolvedTheme;
+  theme: CaelusResolvedTheme;
   setMode: (next: CaelusThemeMode) => void;
+  setTheme: (next: CaelusThemeMode) => void;
   toggleTheme: () => void;
 }
-export function useCaelusTheme(options?: UseCaelusThemeOptions): UseCaelusThemeResult;
+export function useCaelusTheme(options?: UseCaelusThemeOptions | CaelusThemeMode): UseCaelusThemeResult;
 
 export interface CaelusThemeToggleProps {
   theme?: CaelusResolvedTheme;
   mode?: CaelusThemeMode;
   onToggle?: () => void;
+  onChange?: (next: CaelusResolvedTheme) => void;
   onModeChange?: (next: CaelusThemeMode) => void;
   variant?: "icon" | "pill" | "segmented";
   className?: string;
@@ -82,6 +85,7 @@ export function CaelusRotaryDial(props: CaelusRotaryDialProps): JSX.Element;
 export type CaelusStatusTone = "local" | "hardware_live" | "cloud" | "warn" | "danger" | "offline";
 export interface CaelusStatusPillProps {
   tone?: CaelusStatusTone;
+  label?: ReactNode;
   children?: ReactNode;
   className?: string;
   style?: CSSProperties;

@@ -36,17 +36,19 @@
   --caelus-ink-on-dark-muted: #A9B5CE;
 
   /* Accent & Hardware Signal */
-  --caelus-accent: #3E629C;
-  --caelus-accent-hover: #2D4B7D;
+  --caelus-accent: #315288;
+  --caelus-accent-hover: #25416E;
   --caelus-accent-ink: #F9F7F4;
-  --caelus-focus: #3E629C;
+  --caelus-focus: #315288;
   --caelus-hw-aqua: #3BE5DC; /* RESTRICTED: Hardware LED / OLED telemetry only */
 
   /* Semantic Status & Strict 3-Tone Data Viz */
   --caelus-ok-bg: #EDF5F0;
   --caelus-ok-ink: #215740;
+  --caelus-ok-border: rgba(33, 87, 64, 0.24);
   --caelus-warn-bg: #FBF1E3;
   --caelus-warn-ink: #7D4A17;
+  --caelus-warn-border: rgba(125, 74, 23, 0.26);
   --caelus-danger-bg: #F9ECEA;
   --caelus-danger-ink: #8F2D24;
   --caelus-danger-border: rgba(143, 45, 36, 0.28);
@@ -214,8 +216,8 @@
     --caelus-ink: oklch(31.8% 0.074 260);
     --caelus-ink-2: oklch(42.5% 0.048 260);
     --caelus-ink-muted: oklch(47.2% 0.040 258);
-    --caelus-accent: oklch(49.5% 0.095 258);
-    --caelus-accent-hover: oklch(40.5% 0.092 258);
+    --caelus-accent: oklch(44.2% 0.095 258);
+    --caelus-accent-hover: oklch(37.5% 0.092 258);
     --caelus-data-signal: oklch(49.5% 0.118 36);
   }
 }
@@ -264,8 +266,10 @@
 
   --caelus-ok-bg: rgba(52, 168, 118, 0.16);
   --caelus-ok-ink: #84E4B8;
+  --caelus-ok-border: rgba(132, 228, 184, 0.30);
   --caelus-warn-bg: rgba(235, 168, 90, 0.16);
   --caelus-warn-ink: #F2C488;
+  --caelus-warn-border: rgba(242, 196, 136, 0.30);
   --caelus-danger-bg: rgba(214, 108, 78, 0.16);
   --caelus-danger-ink: #F2A086;
   --caelus-danger-border: rgba(242, 160, 134, 0.34);
@@ -278,9 +282,9 @@
 
   --caelus-btn-primary-bg: #F4F1EC;
   --caelus-btn-primary-ink: #101824;
-  --caelus-switch-on-bg: #F4F1EC;
+  --caelus-switch-on-bg: #4A74B0;
   --caelus-switch-off-bg: #23334F;
-  --caelus-switch-thumb-on: #101824;
+  --caelus-switch-thumb-on: #FCFBF9;
   --caelus-switch-thumb-off: #CBD6E8;
   --caelus-toast-bg: #F4F1EC;
   --caelus-toast-ink: #101824;
