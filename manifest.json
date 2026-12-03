@@ -1,8 +1,13 @@
 {
   "name": "caelus-brand",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "status": "production",
-  "updated_at": "2026-12-03T20:10:00+08:00",
+  "updated_at": "2026-12-03T23:35:00+08:00",
+  "themes": {
+    "light": "Circadian Liquid Glass (data-caelus-theme=\"light\")",
+    "dark": "Nocturnal Velvet & Living Light (data-caelus-theme=\"dark\", rooted in #101824 OLED)",
+    "reduced_transparency_fallback": "Automatic zero-blur matte porcelain / velvet via prefers-reduced-transparency"
+  },
   "owner": "frank",
   "repository": "https://github.com/Yanghao-Sun/caelus-brand",
   "brand_mark": {

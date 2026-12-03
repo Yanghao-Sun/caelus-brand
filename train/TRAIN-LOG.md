@@ -44,7 +44,18 @@
 
 ---
 
-## 4. Open `L3` Hardware-Truth Tensions Surfaced for Frank (Flagged, Not Guessed)
+## 4. Round 4 (`v1.2.0` — First-Principles Software UI/UX, Hallmark Cross-Review & Unified One-Button Light/Dark Theme Combo)
+- **Trigger:** Frank requested a first-principles review against mature consumer hardware apps (Apple Home iOS 26, Sonos, Braun/Vitsoe, Bang & Olufsen, Philips Hue), a live cross-check against Hallmark v2.0 `sloplint.mjs --scope app`, and 3 distinct mobile app design trials (`01 · Circadian Liquid Glass`, `02 · Tactile Ceramic Instrument`, `03 · Nocturnal Velvet & Living Light`).
+- **Decision Locked by Frank:** Adopt **`01 (Circadian Liquid Glass)` + `03 (Nocturnal Velvet & Living Light)`** as Caelus's official **one-button exchange-ready Light ↔ Dark theme combo**, built from one single React codebase with zero remount and automatic `@media (prefers-reduced-transparency: reduce)` matte porcelain fallback.
+- **Concrete Upgrades Shipped in `v1.2.0`:**
+  1. **Unified CSS Token Contract (`tokens/tokens.css`, `tokens/tokens.json`, `tokens/tailwind.preset.js`):** Added `:root[data-caelus-theme="dark"], [data-caelus-theme="dark"], .caelus-dark` (ordered cleanly *after* `@supports (color: oklch(...))` so root-level theme toggling never loses CSS cascade), `[data-caelus-atmosphere="morning|focus"]`, optical glass & Kelvin light-physics tokens, semantic switch/toast/status tokens, WCAG 1.4.11 `>= 3:1` `--caelus-input-border`, and zero raw `rgba()` literals outside token blocks.
+  2. **New Zero-Build React Primitives (`@caelus/brand/react`):** Added `CaelusThemeToggle` (`icon | pill | segmented`), `useCaelusTheme` (`light | dark | auto` + `<1ms` attribute swap), and `CaelusRotaryDial` (interactive 270° luminance/curtain dial with calibrated Kelvin halo + `±10%` buttons + synced range input). Updated `CaelusSwitch`, `CaelusSlider`, `CaelusDrawer`, `CaelusModal`, and `CaelusToast` for automatic dark-theme fidelity.
+  3. **Hallmark Engineering Catches Folded into `mcp/audit.mjs`:** Added `RENDER-15` (WCAG 1.4.11 `>= 3:1` input border contrast) and `VI-14` (`:active` tactile press state on `product_ui`), while teaching `VI-07` to recognize official `[data-caelus-theme]` / `[data-caelus-atmosphere]` token blocks.
+  4. **Verified `0 FAIL, 0 WARN`:** Upgraded Work F (Mobile Companion), Work E (Desktop Hub Console), `patterns/react-*.jsx`, `docs/index.html`, and `npm test` (`7/7` passing).
+
+---
+
+## 5. Open `L3` Hardware-Truth Tensions Surfaced for Frank (Flagged, Not Guessed)
 
 1. **Voice Module Controls:** `vault/L3/products/hub.md` & `proof_matrix.md` (`HUB-P3`) describe a **physical mic mute button** plus wake-word/button trigger, whereas QSG Alpha (`hub_quick_start_manual_alpha.html`) & `hub_ujm_v2.html` describe a **single side button (no mute switch; auto-mutes at rest)**.
 2. **Hub Ethernet Port:** Adopted `vault/workshops/02-hub-product-truth-and-user-journey.md` L65 mentions `(+ Ethernet near router)`, while `hub.md` is silent and QSG Alpha omitted Ethernet. `v1.0.0` guidelines & specs deliberately refrain from asserting `"NO Ethernet"` until Frank settles L3.

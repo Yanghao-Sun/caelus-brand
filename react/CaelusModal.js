@@ -105,9 +105,11 @@ export function CaelusModal({
         tabIndex: -1,
         style: {
           width: "min(460px, 100%)",
-          background: "var(--caelus-surface)",
+          background: "var(--caelus-glass-sheet, var(--caelus-surface))",
+          backdropFilter: "var(--caelus-sheet-blur, none)",
+          WebkitBackdropFilter: "var(--caelus-sheet-blur, none)",
           color: "var(--caelus-ink)",
-          border: "1px solid var(--caelus-border)",
+          border: "1px solid var(--caelus-glass-border-strong, var(--caelus-border))",
           borderRadius: "20px",
           boxShadow: "var(--caelus-shadow-lift)",
           padding: "24px",

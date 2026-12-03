@@ -1,5 +1,34 @@
 import type { CSSProperties, ReactNode, RefObject, SVGProps, ButtonHTMLAttributes } from "react";
 
+export type CaelusThemeMode = "light" | "dark" | "auto";
+export type CaelusResolvedTheme = "light" | "dark";
+export type CaelusLightTone = "warm" | "soft" | "day" | "curtain";
+
+export interface UseCaelusThemeOptions {
+  defaultMode?: CaelusThemeMode;
+  storageKey?: string | null;
+  targetRef?: RefObject<HTMLElement | null> | null;
+  syncDocument?: boolean;
+}
+export interface UseCaelusThemeResult {
+  mode: CaelusThemeMode;
+  resolvedTheme: CaelusResolvedTheme;
+  setMode: (next: CaelusThemeMode) => void;
+  toggleTheme: () => void;
+}
+export function useCaelusTheme(options?: UseCaelusThemeOptions): UseCaelusThemeResult;
+
+export interface CaelusThemeToggleProps {
+  theme?: CaelusResolvedTheme;
+  mode?: CaelusThemeMode;
+  onToggle?: () => void;
+  onModeChange?: (next: CaelusThemeMode) => void;
+  variant?: "icon" | "pill" | "segmented";
+  className?: string;
+  style?: CSSProperties;
+}
+export function CaelusThemeToggle(props: CaelusThemeToggleProps): JSX.Element;
+
 export interface CaelusWordmarkProps extends Omit<SVGProps<SVGSVGElement>, "height"> {
   height?: number;
   label?: string;
@@ -23,6 +52,7 @@ export interface CaelusSliderProps {
   step?: number;
   unit?: string;
   variant?: "range" | "scrubber";
+  tone?: CaelusLightTone;
   active?: boolean;
   disabled?: boolean;
   formatValue?: (value: number) => string;
@@ -31,6 +61,23 @@ export interface CaelusSliderProps {
   className?: string;
 }
 export function CaelusSlider(props: CaelusSliderProps): JSX.Element;
+
+export interface CaelusRotaryDialProps {
+  value: number;
+  min?: number;
+  max?: number;
+  step?: number;
+  active?: boolean;
+  disabled?: boolean;
+  tone?: CaelusLightTone;
+  label?: string;
+  sublabel?: string;
+  unit?: string;
+  onChange?: (value: number) => void;
+  onChangeCommitted?: (value: number) => void;
+  className?: string;
+}
+export function CaelusRotaryDial(props: CaelusRotaryDialProps): JSX.Element;
 
 export type CaelusStatusTone = "local" | "hardware_live" | "cloud" | "warn" | "danger" | "offline";
 export interface CaelusStatusPillProps {

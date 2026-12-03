@@ -1,5 +1,8 @@
-/* Caelus Brand Canonical Design Tokens (v1.1.0)
+/* Caelus Brand Canonical Design Tokens (v1.2.0)
  * Source of truth: tokens/tokens.json · Zero external CDNs.
+ * Unified One-Button Light (Circadian Liquid Glass) <-> Dark (Nocturnal Velvet) Theme Contract:
+ *   Set `data-caelus-theme="light"` (default) or `data-caelus-theme="dark"` on <html> or any app shell,
+ *   optionally paired with `data-caelus-atmosphere="morning | focus | evening | night"`.
  * Pair with fonts/fonts-embedded.css (standalone offline HTML) or local @font-face links.
  */
 
@@ -16,8 +19,8 @@
   --caelus-twilight: #5D80B4;
   --caelus-dusk: #1F3056;
   --caelus-night: #162344;
-  --caelus-oled: #101824; /* RESTRICTED: Voice Module Gen-1 embedded OLED canvas */
-  --caelus-band-bg: var(--caelus-ivory); /* Override on stone/dawn bands for clean node halos */
+  --caelus-oled: #101824; /* Canonical Gen-1 Wall OLED & Nocturnal Velvet Dark canvas */
+  --caelus-band-bg: var(--caelus-ivory);
 
   /* Hardware CMF Enclosure Swatches */
   --caelus-cmf-pebble-ivory: #F3F0EA;
@@ -27,7 +30,7 @@
   /* Ink Hierarchy (WCAG AA+ Verified) */
   --caelus-ink: #1F3056;
   --caelus-ink-2: #3F4E6E;
-  --caelus-ink-muted: #596682;
+  --caelus-ink-muted: #4D5B78;
   --caelus-ink-on-dark: #F9F7F4;
   --caelus-ink-on-dark-2: #D1D9EA;
   --caelus-ink-on-dark-muted: #A9B5CE;
@@ -46,17 +49,97 @@
   --caelus-warn-ink: #7D4A17;
   --caelus-danger-bg: #F9ECEA;
   --caelus-danger-ink: #8F2D24;
+  --caelus-danger-border: rgba(143, 45, 36, 0.28);
   --caelus-data-primary: #1F3056;
   --caelus-data-secondary: #EAE6DF; /* Sandbar — distinct from #EFECE6 Stone */
   --caelus-data-signal: #A1462A;
   --caelus-risk-wash: rgba(143, 45, 36, 0.09);
 
-  /* Hairlines, Borders & Scrim */
-  --caelus-border-subtle: rgba(31, 48, 86, 0.11);
+  /* Hairlines, Borders, Input Edges (WCAG 1.4.11 >= 3:1) & Scrim */
+  --caelus-border-subtle: rgba(31, 48, 86, 0.12);
   --caelus-border: rgba(31, 48, 86, 0.18);
   --caelus-border-strong: rgba(31, 48, 86, 0.34);
+  --caelus-input-border: rgba(31, 48, 86, 0.54); /* >= 3.3:1 WCAG 1.4.11 against Ivory/Surface */
   --caelus-border-on-dark: rgba(249, 247, 244, 0.22);
-  --caelus-scrim: rgba(22, 35, 68, 0.28);
+  --caelus-scrim: rgba(22, 35, 68, 0.30);
+
+  /* Control & Interactive Primitive Tokens (Light default) */
+  --caelus-btn-primary-bg: #1F3056;
+  --caelus-btn-primary-ink: #F9F7F4;
+  --caelus-switch-on-bg: #1F3056;
+  --caelus-switch-off-bg: #E5E1D8;
+  --caelus-switch-thumb-on: #FCFBF9;
+  --caelus-switch-thumb-off: #FCFBF9;
+  --caelus-toast-bg: #1F3056;
+  --caelus-toast-ink: #F9F7F4;
+  --caelus-range-track: rgba(31, 48, 86, 0.16);
+  --caelus-range-border: rgba(31, 48, 86, 0.14);
+  --caelus-range-disabled: rgba(31, 48, 86, 0.12);
+  --caelus-scrubber-bg: rgba(31, 48, 86, 0.08);
+  --caelus-scrubber-fill-a: rgba(31, 48, 86, 0.22);
+  --caelus-scrubber-fill-b: rgba(31, 48, 86, 0.34);
+
+  /* Unified App Optical Material Tokens — Light: Circadian Liquid Glass */
+  --caelus-sky-top: #EBCBB7;
+  --caelus-sky-mid: #F4EFE9;
+  --caelus-sky-bot: #D4DFEC;
+  --caelus-orb-a: rgba(242, 188, 152, 0.60);
+  --caelus-orb-b: rgba(168, 194, 224, 0.48);
+
+  --caelus-glass-bg: rgba(255, 253, 250, 0.62);
+  --caelus-glass-bg-strong: rgba(255, 253, 250, 0.82);
+  --caelus-glass-bg-muted: rgba(244, 239, 233, 0.56);
+  --caelus-glass-bar: rgba(252, 250, 247, 0.80);
+  --caelus-glass-sheet: rgba(252, 250, 247, 0.92);
+  --caelus-glass-border: rgba(31, 48, 86, 0.14);
+  --caelus-glass-border-strong: rgba(31, 48, 86, 0.24);
+  --caelus-glass-specular: rgba(255, 255, 255, 0.84);
+  --caelus-glass-shadow: 0 12px 32px -12px rgba(31, 48, 86, 0.16), 0 2px 6px rgba(31, 48, 86, 0.06);
+  --caelus-glass-shadow-float: 0 18px 40px -10px rgba(31, 48, 86, 0.22), 0 2px 8px rgba(31, 48, 86, 0.08);
+  --caelus-sheet-blur: blur(28px) saturate(1.45);
+  --caelus-nav-active-bg: rgba(31, 48, 86, 0.11);
+  --caelus-bottom-fade: linear-gradient(180deg, rgba(212, 223, 236, 0) 0%, rgba(212, 223, 236, 0.92) 68%, rgba(212, 223, 236, 0.98) 100%);
+  --caelus-code-bg: rgba(239, 236, 230, 0.88);
+  --caelus-oled-offline-dot: #8F9BB0;
+
+  /* Calibrated Light Physics Tokens (Kelvin 2700K / 3500K / 4500K & Curtain) */
+  --caelus-kelvin-warm: #E5A048;
+  --caelus-kelvin-soft: #E9CE9B;
+  --caelus-kelvin-daylight: #7CAAD8;
+  --caelus-light-wash-warm: linear-gradient(90deg, rgba(240, 179, 108, 0.36) 0%, rgba(245, 204, 152, 0.16) 100%);
+  --caelus-light-wash-soft: linear-gradient(90deg, rgba(238, 206, 152, 0.36) 0%, rgba(246, 228, 196, 0.16) 100%);
+  --caelus-light-wash-day: linear-gradient(90deg, rgba(142, 184, 224, 0.34) 0%, rgba(196, 218, 240, 0.14) 100%);
+  --caelus-curtain-wash: linear-gradient(90deg, rgba(92, 120, 162, 0.22) 0%, rgba(154, 176, 208, 0.10) 100%);
+
+  --caelus-orb-warm-bg: #F2B562;
+  --caelus-orb-warm-ink: #1D2538;
+  --caelus-orb-warm-glow: 0 6px 18px -2px rgba(223, 148, 62, 0.44);
+  --caelus-orb-soft-bg: #E6C994;
+  --caelus-orb-soft-ink: #1D2538;
+  --caelus-orb-day-bg: #356699;
+  --caelus-orb-day-ink: #FFFDF9;
+  --caelus-orb-curtain-bg: #1F3056;
+  --caelus-orb-curtain-ink: #FFFDF9;
+  --caelus-orb-off-bg: rgba(31, 48, 86, 0.08);
+  --caelus-orb-off-ink: #3F4E6E;
+
+  --caelus-rail-track: rgba(31, 48, 86, 0.12);
+  --caelus-rail-fill-warm: #D98A32;
+  --caelus-rail-fill-soft: #BA8D44;
+  --caelus-rail-fill-day: #356699;
+  --caelus-rail-fill-curtain: #1F3056;
+
+  --caelus-dial-track: rgba(31, 48, 86, 0.12);
+  --caelus-dial-arc-warm: #D98A32;
+  --caelus-dial-arc-soft: #BA8D44;
+  --caelus-dial-arc-day: #356699;
+  --caelus-dial-arc-curtain: #1F3056;
+  --caelus-dial-halo-warm: rgba(235, 168, 90, 0.24);
+  --caelus-dial-halo-soft: rgba(230, 201, 148, 0.22);
+  --caelus-dial-halo-day: rgba(124, 170, 216, 0.22);
+  --caelus-dial-halo-curtain: rgba(93, 128, 180, 0.18);
+  --caelus-dial-knob-fill: #FCFBF9;
+  --caelus-dial-knob-stroke: #1F3056;
 
   /* Atmospheric Gradients */
   --caelus-grad-envelope: linear-gradient(180deg, var(--caelus-dawn) 0%, var(--caelus-dawn-soft) 190px, var(--caelus-ivory) 460px);
@@ -102,8 +185,8 @@
   /* Motion */
   --caelus-ease: cubic-bezier(0.2, 0.7, 0.2, 1);
   --caelus-ease-out: cubic-bezier(0.16, 1, 0.3, 1);
-  --caelus-dur-micro: 140ms;
-  --caelus-dur-short: 240ms;
+  --caelus-dur-micro: 120ms;
+  --caelus-dur-short: 220ms;
   --caelus-dur-medium: 380ms;
   --caelus-dur-slow: 700ms;
 
@@ -129,10 +212,167 @@
     --caelus-night: oklch(25.2% 0.068 262);
     --caelus-ink: oklch(31.8% 0.074 260);
     --caelus-ink-2: oklch(42.5% 0.048 260);
-    --caelus-ink-muted: oklch(50.8% 0.036 258);
+    --caelus-ink-muted: oklch(47.2% 0.040 258);
     --caelus-accent: oklch(49.5% 0.095 258);
     --caelus-accent-hover: oklch(40.5% 0.092 258);
     --caelus-data-signal: oklch(49.5% 0.118 36);
+  }
+}
+
+/* Light-Mode Circadian Sky Shifts (Morning / Focus / Evening) */
+:root[data-caelus-atmosphere="morning"],
+[data-caelus-atmosphere="morning"] {
+  --caelus-sky-top: #F2CDBB;
+  --caelus-sky-mid: #F6F3EE;
+  --caelus-sky-bot: #CFE0EE;
+  --caelus-orb-a: rgba(246, 198, 168, 0.68);
+  --caelus-orb-b: rgba(152, 196, 230, 0.56);
+  --caelus-bottom-fade: linear-gradient(180deg, rgba(207, 224, 238, 0) 0%, rgba(207, 224, 238, 0.92) 68%, rgba(207, 224, 238, 0.98) 100%);
+}
+:root[data-caelus-atmosphere="focus"],
+[data-caelus-atmosphere="focus"] {
+  --caelus-sky-top: #CFE0EE;
+  --caelus-sky-mid: #F4F6F9;
+  --caelus-sky-bot: #E3EAF2;
+  --caelus-orb-a: rgba(154, 194, 228, 0.58);
+  --caelus-orb-b: rgba(236, 226, 214, 0.50);
+  --caelus-bottom-fade: linear-gradient(180deg, rgba(227, 234, 242, 0) 0%, rgba(227, 234, 242, 0.92) 68%, rgba(227, 234, 242, 0.98) 100%);
+}
+
+/* ============================================================================
+ * OFFICIAL DARK THEME: NOCTURNAL VELVET & LIVING LIGHT (Rooted in #101824 OLED)
+ * Toggle cleanly via a single `data-caelus-theme="dark"` attribute (or `.caelus-dark`).
+ * ============================================================================ */
+:root[data-caelus-theme="dark"],
+[data-caelus-theme="dark"],
+.caelus-dark {
+  --caelus-ivory: #101824;
+  --caelus-surface: #162134;
+  --caelus-stone: #1C2940;
+  --caelus-desk: #0B111C;
+  --caelus-dawn-soft: rgba(235, 168, 90, 0.16);
+  --caelus-band-bg: #101824;
+
+  --caelus-ink: #F4F1EC;
+  --caelus-ink-2: #BECBE0;
+  --caelus-ink-muted: #A1B2CC;
+  --caelus-accent: #9EC4EC;
+  --caelus-accent-hover: #BCD9F7;
+  --caelus-accent-ink: #101824;
+  --caelus-focus: #F2C6B0;
+
+  --caelus-ok-bg: rgba(52, 168, 118, 0.16);
+  --caelus-ok-ink: #84E4B8;
+  --caelus-warn-bg: rgba(235, 168, 90, 0.16);
+  --caelus-warn-ink: #F2C488;
+  --caelus-danger-bg: rgba(214, 108, 78, 0.16);
+  --caelus-danger-ink: #F2A086;
+  --caelus-danger-border: rgba(242, 160, 134, 0.34);
+
+  --caelus-border-subtle: rgba(244, 241, 236, 0.11);
+  --caelus-border: rgba(244, 241, 236, 0.20);
+  --caelus-border-strong: rgba(244, 241, 236, 0.34);
+  --caelus-input-border: rgba(244, 241, 236, 0.48); /* >= 3.6:1 WCAG 1.4.11 against #162134 Velvet */
+  --caelus-scrim: rgba(4, 8, 16, 0.62);
+
+  --caelus-btn-primary-bg: #F4F1EC;
+  --caelus-btn-primary-ink: #101824;
+  --caelus-switch-on-bg: #F4F1EC;
+  --caelus-switch-off-bg: #23334F;
+  --caelus-switch-thumb-on: #101824;
+  --caelus-switch-thumb-off: #CBD6E8;
+  --caelus-toast-bg: #F4F1EC;
+  --caelus-toast-ink: #101824;
+  --caelus-range-track: rgba(244, 241, 236, 0.16);
+  --caelus-range-border: rgba(244, 241, 236, 0.18);
+  --caelus-range-disabled: rgba(244, 241, 236, 0.10);
+  --caelus-scrubber-bg: rgba(244, 241, 236, 0.08);
+  --caelus-scrubber-fill-a: rgba(235, 168, 90, 0.34);
+  --caelus-scrubber-fill-b: rgba(235, 168, 90, 0.62);
+
+  --caelus-sky-top: #142036;
+  --caelus-sky-mid: #101824;
+  --caelus-sky-bot: #0C131F;
+  --caelus-orb-a: rgba(235, 168, 90, 0.22);
+  --caelus-orb-b: rgba(96, 134, 188, 0.18);
+
+  --caelus-glass-bg: rgba(22, 33, 52, 0.82);
+  --caelus-glass-bg-strong: rgba(28, 41, 64, 0.90);
+  --caelus-glass-bg-muted: rgba(19, 29, 46, 0.78);
+  --caelus-glass-bar: rgba(20, 30, 48, 0.84);
+  --caelus-glass-sheet: rgba(18, 27, 43, 0.95);
+  --caelus-glass-border: rgba(244, 241, 236, 0.12);
+  --caelus-glass-border-strong: rgba(244, 241, 236, 0.24);
+  --caelus-glass-specular: rgba(244, 241, 236, 0.16);
+  --caelus-glass-shadow: 0 14px 36px -12px rgba(4, 8, 16, 0.60);
+  --caelus-glass-shadow-float: 0 20px 44px -8px rgba(4, 8, 16, 0.76);
+  --caelus-nav-active-bg: rgba(244, 241, 236, 0.14);
+  --caelus-bottom-fade: linear-gradient(180deg, rgba(16, 24, 36, 0) 0%, rgba(16, 24, 36, 0.92) 66%, rgba(16, 24, 36, 0.99) 100%);
+  --caelus-code-bg: #0C131F;
+
+  --caelus-kelvin-warm: #EBA85A;
+  --caelus-kelvin-soft: #EED5AE;
+  --caelus-kelvin-daylight: #8CB8E6;
+  --caelus-light-wash-warm: linear-gradient(155deg, rgba(235, 168, 90, 0.24) 0%, rgba(28, 41, 64, 0.10) 76%);
+  --caelus-light-wash-soft: linear-gradient(155deg, rgba(238, 213, 174, 0.20) 0%, rgba(28, 41, 64, 0.10) 76%);
+  --caelus-light-wash-day: linear-gradient(155deg, rgba(140, 184, 230, 0.20) 0%, rgba(28, 41, 64, 0.10) 76%);
+  --caelus-curtain-wash: linear-gradient(155deg, rgba(164, 184, 214, 0.16) 0%, rgba(28, 41, 64, 0.10) 76%);
+
+  --caelus-orb-warm-bg: #EBA85A;
+  --caelus-orb-warm-ink: #18120B;
+  --caelus-orb-warm-glow: 0 0 20px rgba(235, 168, 90, 0.40);
+  --caelus-orb-soft-bg: #E4C796;
+  --caelus-orb-soft-ink: #18120B;
+  --caelus-orb-day-bg: #8CB8E6;
+  --caelus-orb-day-ink: #101824;
+  --caelus-orb-curtain-bg: #C6D3E6;
+  --caelus-orb-curtain-ink: #101824;
+  --caelus-orb-off-bg: rgba(244, 241, 236, 0.08);
+  --caelus-orb-off-ink: #A1B2CC;
+
+  --caelus-rail-track: rgba(244, 241, 236, 0.13);
+  --caelus-rail-fill-warm: #EBA85A;
+  --caelus-rail-fill-soft: #E4C796;
+  --caelus-rail-fill-day: #8CB8E6;
+  --caelus-rail-fill-curtain: #C6D3E6;
+
+  --caelus-dial-track: rgba(244, 241, 236, 0.12);
+  --caelus-dial-arc-warm: #EBA85A;
+  --caelus-dial-arc-soft: #E4C796;
+  --caelus-dial-arc-day: #8CB8E6;
+  --caelus-dial-arc-curtain: #C6D3E6;
+  --caelus-dial-halo-warm: rgba(235, 168, 90, 0.24);
+  --caelus-dial-halo-soft: rgba(238, 213, 174, 0.18);
+  --caelus-dial-halo-day: rgba(140, 184, 230, 0.18);
+  --caelus-dial-halo-curtain: rgba(182, 198, 224, 0.16);
+  --caelus-dial-knob-fill: #F4F1EC;
+  --caelus-dial-knob-stroke: #101824;
+
+  --caelus-shadow-subtle: 0 4px 16px rgba(4, 8, 16, 0.32), 0 1px 3px rgba(4, 8, 16, 0.22);
+  --caelus-shadow-card: 0 14px 36px rgba(4, 8, 16, 0.44), 0 2px 6px rgba(4, 8, 16, 0.24);
+  --caelus-shadow-lift: 0 24px 56px rgba(4, 8, 16, 0.62), 0 4px 12px rgba(4, 8, 16, 0.34);
+  --caelus-shadow-popover: 0 20px 44px rgba(4, 8, 16, 0.68), 0 2px 8px rgba(4, 8, 16, 0.34);
+}
+
+/* Graceful Zero-Blur Matte Porcelain / Velvet Fallback for Reduced Transparency or Low-End LAN Browsers */
+@media (prefers-reduced-transparency: reduce) {
+  :root {
+    --caelus-glass-bg: #FCFBF8;
+    --caelus-glass-bg-strong: #FCFBF8;
+    --caelus-glass-bg-muted: #EFECE6;
+    --caelus-glass-bar: #FCFBF8;
+    --caelus-glass-sheet: #FCFBF8;
+    --caelus-sheet-blur: none;
+  }
+  :root[data-caelus-theme="dark"],
+  [data-caelus-theme="dark"],
+  .caelus-dark {
+    --caelus-glass-bg: #162134;
+    --caelus-glass-bg-strong: #1C2940;
+    --caelus-glass-bg-muted: #131D2E;
+    --caelus-glass-bar: #162134;
+    --caelus-glass-sheet: #162134;
+    --caelus-sheet-blur: none;
   }
 }
 
@@ -170,6 +410,17 @@ h1, h2, h3 {
   outline-offset: 2px;
 }
 .caelus-num { font-variant-numeric: tabular-nums; }
+.caelus-press {
+  transition: transform var(--caelus-dur-micro) var(--caelus-ease), background-color var(--caelus-dur-short) var(--caelus-ease), border-color var(--caelus-dur-short) var(--caelus-ease);
+}
+.caelus-press:active:not(:disabled) {
+  transform: scale(0.975);
+}
+.caelus-input {
+  border: 1px solid var(--caelus-input-border);
+  background: var(--caelus-surface);
+  color: var(--caelus-ink);
+}
 .caelus-wordmark {
   display: inline-block;
   height: 18px;
@@ -179,10 +430,25 @@ h1, h2, h3 {
   vertical-align: middle;
 }
 
-/* Custom Tactile Range Slider (Precision controls & sandboxes)
- * Set inline style="--range-pct: 64%" to render an active Dusk fill left of the thumb.
- * Track uses rgba(31,48,86,0.16) so it remains crisp on Ivory, Surface, Stone, AND Dawn-Soft cards.
- */
+/* Unified Circadian App Surface Helper (auto-adapts Light Liquid Glass <-> Dark Nocturnal Velvet) */
+.caelus-circadian-canvas {
+  background:
+    radial-gradient(120% 52% at 14% 0%, var(--caelus-orb-a) 0%, transparent 64%),
+    radial-gradient(100% 56% at 92% 88%, var(--caelus-orb-b) 0%, transparent 66%),
+    linear-gradient(180deg, var(--caelus-sky-top) 0%, var(--caelus-sky-mid) 44%, var(--caelus-sky-bot) 100%);
+  color: var(--caelus-ink);
+  transition: background var(--caelus-dur-medium) var(--caelus-ease), color var(--caelus-dur-short) var(--caelus-ease);
+}
+.caelus-glass-panel {
+  background: var(--caelus-glass-bg);
+  backdrop-filter: blur(24px) saturate(1.45);
+  -webkit-backdrop-filter: blur(24px) saturate(1.45);
+  border: 1px solid var(--caelus-glass-border);
+  box-shadow: inset 0 1px 0 var(--caelus-glass-specular), var(--caelus-glass-shadow);
+  color: var(--caelus-ink);
+}
+
+/* Custom Tactile Range Slider (Precision controls & sandboxes — 100% token-driven) */
 input[type="range"].caelus-range {
   -webkit-appearance: none;
   appearance: none;
@@ -200,25 +466,25 @@ input[type="range"].caelus-range::-webkit-slider-runnable-track {
   border-radius: var(--caelus-radius-pill);
   background: linear-gradient(
     to right,
-    var(--caelus-dusk) 0%,
-    var(--caelus-dusk) var(--range-pct, 0%),
-    rgba(31, 48, 86, 0.16) var(--range-pct, 0%),
-    rgba(31, 48, 86, 0.16) 100%
+    var(--caelus-btn-primary-bg) 0%,
+    var(--caelus-btn-primary-bg) var(--range-pct, 0%),
+    var(--caelus-range-track) var(--range-pct, 0%),
+    var(--caelus-range-track) 100%
   );
-  border: 1px solid rgba(31, 48, 86, 0.14);
+  border: 1px solid var(--caelus-range-border);
 }
 input[type="range"].caelus-range:disabled::-webkit-slider-runnable-track {
-  background: rgba(31, 48, 86, 0.12);
+  background: var(--caelus-range-disabled);
 }
 input[type="range"].caelus-range::-webkit-slider-thumb {
   -webkit-appearance: none;
   appearance: none;
   width: 22px;
   height: 22px;
-  margin-top: -9px;
+  margin-top: -8px;
   border-radius: 50%;
   background: var(--caelus-surface);
-  border: 2px solid var(--caelus-dusk);
+  border: 2px solid var(--caelus-btn-primary-bg);
   box-shadow: var(--caelus-shadow-subtle);
   transition: transform var(--caelus-dur-micro) var(--caelus-ease), background-color var(--caelus-dur-micro) var(--caelus-ease);
 }
@@ -229,35 +495,34 @@ input[type="range"].caelus-range:disabled::-webkit-slider-thumb {
 }
 input[type="range"].caelus-range:not(:disabled):hover::-webkit-slider-thumb {
   transform: scale(1.08);
-  background: var(--caelus-dawn);
 }
 input[type="range"].caelus-range::-moz-range-track {
   height: 6px;
   border-radius: var(--caelus-radius-pill);
-  background: rgba(31, 48, 86, 0.16);
-  border: 1px solid rgba(31, 48, 86, 0.14);
+  background: var(--caelus-range-track);
+  border: 1px solid var(--caelus-range-border);
 }
 input[type="range"].caelus-range::-moz-range-progress {
   height: 6px;
   border-radius: var(--caelus-radius-pill);
-  background: var(--caelus-dusk);
+  background: var(--caelus-btn-primary-bg);
 }
 input[type="range"].caelus-range::-moz-range-thumb {
   width: 22px;
   height: 22px;
   border-radius: 50%;
   background: var(--caelus-surface);
-  border: 2px solid var(--caelus-dusk);
+  border: 2px solid var(--caelus-btn-primary-bg);
   box-shadow: var(--caelus-shadow-subtle);
 }
 
-/* Volumetric Tactile Scrubber Bar (Sonos / Apple Home-caliber dimmer & curtain slider) */
+/* Volumetric Tactile Scrubber Bar (Light/Dark + Kelvin-aware) */
 .caelus-scrubber-wrap {
   position: relative;
   width: 100%;
   height: 44px;
   border-radius: 14px;
-  background: rgba(31, 48, 86, 0.08);
+  background: var(--caelus-scrubber-bg);
   border: 1px solid var(--caelus-border-subtle);
   overflow: hidden;
   display: flex;
@@ -267,13 +532,22 @@ input[type="range"].caelus-range::-moz-range-thumb {
   position: absolute;
   inset: 0 auto 0 0;
   width: var(--range-pct, 0%);
-  background: var(--caelus-dusk);
+  background: var(--caelus-btn-primary-bg);
   opacity: 0.16;
   pointer-events: none;
 }
 .caelus-scrubber-wrap[data-active="true"] .caelus-scrubber-fill {
-  background: linear-gradient(90deg, rgba(31, 48, 86, 0.22) 0%, rgba(31, 48, 86, 0.34) 100%);
+  background: linear-gradient(90deg, var(--caelus-scrubber-fill-a) 0%, var(--caelus-scrubber-fill-b) 100%);
   opacity: 1;
+}
+.caelus-scrubber-wrap[data-active="true"][data-tone="warm"] .caelus-scrubber-fill {
+  background: var(--caelus-light-wash-warm);
+}
+.caelus-scrubber-wrap[data-active="true"][data-tone="soft"] .caelus-scrubber-fill {
+  background: var(--caelus-light-wash-soft);
+}
+.caelus-scrubber-wrap[data-active="true"][data-tone="day"] .caelus-scrubber-fill {
+  background: var(--caelus-light-wash-day);
 }
 .caelus-scrubber-wrap[data-disabled="true"] {
   opacity: 0.52;
@@ -300,9 +574,9 @@ input[type="range"].caelus-scrubber-input::-webkit-slider-thumb {
   appearance: none;
   width: 8px;
   height: 24px;
-  margin-top: 10px;
+  margin-top: 8px;
   border-radius: 999px;
-  background: var(--caelus-dusk);
+  background: var(--caelus-btn-primary-bg);
   box-shadow: var(--caelus-shadow-subtle);
   transition: transform var(--caelus-dur-micro) var(--caelus-ease);
 }
@@ -319,7 +593,7 @@ input[type="range"].caelus-scrubber-input::-moz-range-thumb {
   height: 24px;
   border: 0;
   border-radius: 999px;
-  background: var(--caelus-dusk);
+  background: var(--caelus-btn-primary-bg);
   box-shadow: var(--caelus-shadow-subtle);
 }
 

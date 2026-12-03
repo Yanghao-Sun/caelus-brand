@@ -1,5 +1,5 @@
 {
-  "version": "1.1.0",
+  "version": "1.2.0",
   "patterns": [
     {
       "id": "daylight-envelope-page",
@@ -27,14 +27,14 @@
       "surface": "product_ui",
       "title": "React + Tailwind Agent Hub Hosted Backend & Local Console Shell",
       "file": "patterns/react-hub-console.jsx",
-      "description": "Desktop multi-view React operational shell using @caelus/brand/react primitives: calm Stone left nav rail, restrained Dawn wash, hairline density, slide-over inspector drawer, and live Local LAN / Cloud AI outage resilience."
+      "description": "Desktop multi-view React operational shell using @caelus/brand/react primitives: one-button Light <-> Dark CaelusThemeToggle, calm Stone/Velvet nav rail, hairline density, slide-over inspector drawer with CaelusRotaryDial, and live Local LAN / Cloud AI outage resilience."
     },
     {
       "id": "react-mobile-companion",
       "surface": "product_ui",
       "title": "React + Tailwind Phone-First Mobile Companion / PWA Shell",
       "file": "patterns/react-mobile-companion.jsx",
-      "description": "Thumb-zone mobile app React shell (390x844 primary canvas): safe-area Dawn header, 4-tab frosted bottom navigation bar (>=52px), tactile 2-col device tiles, and native-feeling Bottom Sheet controls."
+      "description": "Thumb-zone mobile app React shell (390x844 primary canvas): one-button Circadian Liquid Glass (Light) <-> Nocturnal Velvet (Dark) theme toggle, live shifting circadian sky, floating glass bottom capsule, direct on-tile dimming, and 270-degree CaelusRotaryDial Bottom Sheet."
     },
     {
       "id": "pocket-booklet-print",

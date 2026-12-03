@@ -235,15 +235,18 @@ export function auditStatic({ html = "", css = "", surface = "website", external
     add("FAIL", "VI-01", "No `--caelus-*` canonical design tokens declared or imported.");
   }
 
-  const nonRootBlocks = blocks.filter((b) => !/:root\b/.test(b.selector));
+  const nonRootBlocks = blocks.filter(
+    (b) =>
+      !/:root\b|\[data-caelus-theme=|\[data-caelus-atmosphere=|\.caelus-dark\b/.test(b.selector)
+  );
   const rawHexLeaks = [];
   let pureBlackShadowFound = false;
   for (const b of nonRootBlocks) {
-    // Skip Tailwind preflight placeholder rule (`#9ca3af`) when Tailwind is active
-    const isTwPreflight = /::placeholder|::backdrop|\*,::before,::after/.test(b.selector);
+    // Skip Tailwind preflight placeholder/ring defaults when Tailwind is active
+    const isTwPreflight = /::placeholder|::backdrop|\*,\s*::before,\s*::after|\.ring-|\.(?:sm|md|lg|xl)?:?shadow-/.test(b.selector);
     const hexes = isTwPreflight ? [] : b.body.match(/#[0-9a-fA-F]{3,8}\b/g) || [];
     for (const h of hexes) {
-      if (!["#fff", "#ffffff", "#000", "#000000"].includes(h.toLowerCase())) {
+      if (!["#fff", "#ffffff", "#000", "#0000", "#000000"].includes(h.toLowerCase())) {
         rawHexLeaks.push(`${b.selector} -> ${h}`);
       }
     }
@@ -283,6 +286,9 @@ export function auditStatic({ html = "", css = "", surface = "website", external
   }
   if (rawHexLeaks.length > 0) {
     add("WARN", "VI-07", `${rawHexLeaks.length} literal hex color(s) found outside \`:root\`; route through \`var(--caelus-*)\`.`, rawHexLeaks.slice(0, 6).join("; "));
+  }
+  if (surface === "product_ui" && cleanCss.length > 200 && !/:active\b/.test(cleanCss)) {
+    add("WARN", "VI-14", "Missing `:active` tactile press state on `product_ui` surface (use `.caelus-press` or explicit `:active` micro-feedback).");
   }
 
   // HTML checks: B01 wordmark, Hallmark stamp, icon stroke-width, dead legal anchors
@@ -655,6 +661,38 @@ export async function auditRender({ target, surface = "website", external = true
             return v < min || v > max;
           }).map(el => ({ id: el.id || el.getAttribute('aria-label') || 'range', val: el.getAttribute('value'), min: el.min, max: el.max }));
 
+          // WCAG 1.4.11 non-text input edge contrast check (>= 3:1 against surrounding surface)
+          const lowInputBorders = [];
+          for (const inp of document.querySelectorAll('input:not([type="range"]):not([type="hidden"]):not([type="checkbox"]):not([type="radio"]), textarea, select')) {
+            const r = inp.getBoundingClientRect();
+            if (r.width < 24 || r.height < 20) continue;
+            const cs = getComputedStyle(inp);
+            if (cs.visibility === 'hidden' || Number(cs.opacity) < 0.1) continue;
+            const bw = parseFloat(cs.borderTopWidth) || 0;
+            if (bw < 0.5) continue;
+            const bCol = toRgba(cs.borderTopColor);
+            const pBg = resolveBg(inp.parentElement || document.body);
+            if (pBg.skip || !pBg.bgStops?.length) continue;
+            const parentBase = pBg.bgStops[0];
+            const alpha = bCol[3];
+            const blendedBorder = alpha < 1
+              ? [
+                  bCol[0] * alpha + parentBase[0] * (1 - alpha),
+                  bCol[1] * alpha + parentBase[1] * (1 - alpha),
+                  bCol[2] * alpha + parentBase[2] * (1 - alpha),
+                  1,
+                ]
+              : bCol;
+            const cr = ratio(blendedBorder, parentBase);
+            if (cr < 2.95) {
+              lowInputBorders.push({
+                label: (inp.getAttribute('aria-label') || inp.getAttribute('placeholder') || inp.tagName).slice(0, 28),
+                cr: Number(cr.toFixed(2)),
+              });
+              if (lowInputBorders.length >= 4) break;
+            }
+          }
+
           let stickyOccludedHeading = null;
           const stickyHeader = [...document.querySelectorAll('header')].find(h => {
             const pos = getComputedStyle(h).position;
@@ -727,6 +765,7 @@ export async function auditRender({ target, surface = "website", external = true
             visibleLivePills,
             visibleH1Count,
             outOfRangeSliders,
+            lowInputBorders,
             stickyOccludedHeading,
             loadedFonts: [...new Set(loadedFonts)],
             codeFallbackCount,
@@ -842,6 +881,13 @@ export async function auditRender({ target, surface = "website", external = true
             severity: "FAIL",
             rule: "UX-05",
             message: `Slider value outside [min, max] bounds: ${JSON.stringify(m.outOfRangeSliders)}`,
+          });
+        }
+        if (m.lowInputBorders && m.lowInputBorders.length > 0) {
+          findings.push({
+            severity: "WARN",
+            rule: "RENDER-15",
+            message: `Input field border contrast below 3:1 (WCAG 1.4.11) at ${vp.tag}: ${m.lowInputBorders.map((x) => `"${x.label}" (${x.cr}:1)`).join("; ")} — use \`.caelus-input\` / \`--caelus-input-border\`.`,
           });
         }
       }

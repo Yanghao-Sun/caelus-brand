@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Caelus Brand &amp; Visual Identity Guide — v1.1.0</title>
-  <meta name="description" content="Official Caelus Brand & Visual Identity System (v1.1.0): B01 master wordmark, Circadian Daylight palette, offline typography, @caelus/brand/react UI primitives, 5 surfaces + Lamp dialect, MCP server, and SPA-aware Layer-0 brand audit.">
+  <title>Caelus Brand &amp; Visual Identity Guide — v1.2.0</title>
+  <meta name="description" content="Official Caelus Brand & Visual Identity System (v1.2.0): B01 master wordmark, unified one-button Circadian Liquid Glass (Light) and Nocturnal Velvet (Dark) themes, offline typography, @caelus/brand/react UI primitives, 5 surfaces + Lamp dialect, MCP server, and SPA-aware Layer-0 brand audit.">
   <style>
 /* Caelus Brand Self-Hosted Offline Fonts (SIL OFL 1.1) — Zero External CDN */
 @font-face {
@@ -1810,7 +1810,7 @@ html { scroll-behavior: smooth; }
   <title>CAELUS.</title>
   <path fill="currentColor" d="M162.86 124.87 A41.04 38 0 1 1 162.86 71.13 L154.73 78.61 A29.54 27.42 0 1 0 154.73 117.39 Z M202.95 62 H220.96 L240.25 134 H228.35 L211.96 72.83 L195.57 134 H183.66 Z M262.61 62 H318.61 V72.58 H274.11 V91.27 H307.41 V101.85 H274.11 V123.42 H318.61 V134 H262.61 Z M344.61 62 H356.11 V123.42 H391.61 V134 H344.61 Z M410.85 62 H422.35 V103.5 A21 21 0 0 0 464.35 103.5 V62 H475.85 V103.5 A32.5 32.5 0 0 1 410.85 103.5 Z M553.5 70.79 A28 21.59 0 1 0 529.25 103.17 A18.5 11.24 0 1 1 513.23 120.03 L503.27 125.21 A30 21.59 0 1 0 529.25 92.83 A16.5 11.24 0 1 1 543.54 75.97 Z M568.12 127.87 A7.13 7.13 0 1 1 582.38 127.87 A7.13 7.13 0 1 1 568.12 127.87 Z"/>
 </svg>
-          <span class="version-tag caelus-num">v1.1.0</span>
+          <span class="version-tag caelus-num">v1.2.0</span>
         </a>
         <nav class="caelus-nav-links" aria-label="Primary sections">
           <a href="#identity">Identity</a>
@@ -2362,7 +2362,7 @@ html { scroll-behavior: smooth; }
                   <td><strong>Product UI</strong></td>
                   <td>Ivory canvas + restrained Dawn wash; Stone desktop rail; #101824 Voice Module OLED</td>
                   <td><span class="surface-pattern-code">react-hub-console</span><br><span class="surface-pattern-code">react-mobile-companion</span><br><span class="surface-pattern-code">local-web-ui-dashboard</span></td>
-                  <td>Single connectivity pill per viewport, strict demo-harness separation, &gt;= 44px controls &amp; scrubbers, mobile safe-area + scroll reset on tab switch, accessible CaelusDrawer &amp; CaelusModal dialogs.</td>
+                  <td>One-button Light (Circadian Liquid Glass) &harr; Dark (Nocturnal Velvet #101824) theme toggle, direct on-tile dimming, 270&deg; CaelusRotaryDial sheets, single connectivity pill, strict demo-harness separation, &gt;= 44px touch targets, &gt;= 3:1 input borders, and reduced-transparency matte porcelain fallback.</td>
                 </tr>
                 <tr>
                   <td><strong>Executive Briefs</strong></td>
@@ -2718,6 +2718,9 @@ export default {
 <pre class="code-pre" id="code-react">import { useRef, useState } from "react";
 import {
   CaelusWordmark,
+  CaelusThemeToggle,
+  useCaelusTheme,
+  CaelusRotaryDial,
   CaelusSwitch,
   CaelusSlider,
   CaelusStatusPill,
@@ -2727,34 +2730,35 @@ import {
 } from "@caelus/brand/react";
 
 export function RoomPanel() {
+  const { resolvedTheme, toggleTheme } = useCaelusTheme({ defaultMode: "light" });
   const [on, setOn] = useState(true);
-  const [level, setLevel] = useState(72);
+  const [level, setLevel] = useState(68);
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [resetOpen, setResetOpen] = useState(false);
   const [toast, setToast] = useState&lt;string | null&gt;(null);
   const cancelRef = useRef&lt;HTMLButtonElement&gt;(null);
 
   return (
-    &lt;section&gt;
+    &lt;section data-caelus-theme={resolvedTheme} className="caelus-circadian-canvas"&gt;
       &lt;header&gt;
-        &lt;CaelusWordmark height={18} /&gt;
-        &lt;CaelusStatusPill tone="hardware_live"&gt;Hub · Local LAN&lt;/CaelusStatusPill&gt;
-        &lt;CaelusStatusPill tone="cloud"&gt;WhatsApp Bridge · Connected&lt;/CaelusStatusPill&gt;
+        &lt;CaelusWordmark height={16} /&gt;
+        &lt;CaelusThemeToggle theme={resolvedTheme} onToggle={toggleTheme} variant="pill" /&gt;
+        &lt;CaelusStatusPill tone="hardware_live"&gt;Cloud AI&lt;/CaelusStatusPill&gt;
       &lt;/header&gt;
 
-      &lt;CaelusSwitch checked={on} onChange={setOn} label="Living Room Lamp" /&gt;
+      &lt;CaelusSwitch checked={on} onChange={setOn} label="Floor Lamp" /&gt;
       &lt;CaelusSlider
         label="Brightness"
         value={level}
         unit="%"
         variant="scrubber"
+        tone="warm"
         active={on}
         onChange={setLevel}
-        onChangeCommitted={(v) =&gt; setToast(`Brightness set to ${v}%`)}
       /&gt;
 
-      &lt;CaelusDrawer open={drawerOpen} onClose={() =&gt; setDrawerOpen(false)} title="Living Room Lamp" side="right"&gt;
-        &lt;p&gt;Zigbee 3.0 · Local LAN control&lt;/p&gt;
+      &lt;CaelusDrawer open={drawerOpen} onClose={() =&gt; setDrawerOpen(false)} title="Floor Lamp" side="bottom"&gt;
+        &lt;CaelusRotaryDial value={level} active={on} tone="warm" sublabel="2700K" onChange={setLevel} /&gt;
       &lt;/CaelusDrawer&gt;
 
       &lt;CaelusModal
@@ -2766,7 +2770,7 @@ export function RoomPanel() {
         &lt;button ref={cancelRef} type="button" onClick={() =&gt; setResetOpen(false)}&gt;Keep Settings&lt;/button&gt;
       &lt;/CaelusModal&gt;
 
-      &lt;CaelusToast message={toast} position="bottom-right" /&gt;
+      &lt;CaelusToast message={toast} position="top-center" /&gt;
     &lt;/section&gt;
   );
 }</pre>
@@ -2837,7 +2841,7 @@ npm test</pre>
   <title>CAELUS.</title>
   <path fill="#F9F7F4" d="M162.86 124.87 A41.04 38 0 1 1 162.86 71.13 L154.73 78.61 A29.54 27.42 0 1 0 154.73 117.39 Z M202.95 62 H220.96 L240.25 134 H228.35 L211.96 72.83 L195.57 134 H183.66 Z M262.61 62 H318.61 V72.58 H274.11 V91.27 H307.41 V101.85 H274.11 V123.42 H318.61 V134 H262.61 Z M344.61 62 H356.11 V123.42 H391.61 V134 H344.61 Z M410.85 62 H422.35 V103.5 A21 21 0 0 0 464.35 103.5 V62 H475.85 V103.5 A32.5 32.5 0 0 1 410.85 103.5 Z M553.5 70.79 A28 21.59 0 1 0 529.25 103.17 A18.5 11.24 0 1 1 513.23 120.03 L503.27 125.21 A30 21.59 0 1 0 529.25 92.83 A16.5 11.24 0 1 1 543.54 75.97 Z M568.12 127.87 A7.13 7.13 0 1 1 582.38 127.87 A7.13 7.13 0 1 1 568.12 127.87 Z"/>
 </svg>
-            <p class="footer-lead">Caelus Official Brand &amp; Visual Identity System (v1.1.0). Self-hosted offline fonts, canonical OKLCH/Hex/CMYK tokens, <code>@caelus/brand/react</code> primitives, and multi-surface design guardrails.</p>
+            <p class="footer-lead">Caelus Official Brand &amp; Visual Identity System (v1.2.0). Self-hosted offline fonts, canonical OKLCH/Hex/CMYK &amp; Light/Dark tokens, <code>@caelus/brand/react</code> primitives, and multi-surface design guardrails.</p>
           </div>
           <div>
             <h3 class="footer-col-head">Guide Sections</h3>

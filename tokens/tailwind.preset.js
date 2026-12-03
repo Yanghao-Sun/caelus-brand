@@ -1,7 +1,7 @@
 /** @type {import('tailwindcss').Config} */
-// Caelus Brand Canonical Tailwind Preset (v1.1.0)
-// Maps colors, ink hierarchy, semantic statuses, Dusk-tinted shadows, borders, and rings
-// strictly to --caelus-* CSS custom properties (zero default Tailwind black shadows or cool-gray leaks).
+// Caelus Brand Canonical Tailwind Preset (v1.2.0)
+// Maps colors, ink hierarchy, semantic statuses, Light/Dark glass tokens, Kelvin physics,
+// Dusk-tinted shadows, WCAG 3:1 input borders, and rings strictly to --caelus-* CSS custom properties.
 export default {
   theme: {
     extend: {
@@ -27,6 +27,15 @@ export default {
           "data-signal": "var(--caelus-data-signal)",
           "risk-wash": "var(--caelus-risk-wash)",
           scrim: "var(--caelus-scrim)",
+          "glass-bg": "var(--caelus-glass-bg)",
+          "glass-strong": "var(--caelus-glass-bg-strong)",
+          "glass-bar": "var(--caelus-glass-bar)",
+          "glass-sheet": "var(--caelus-glass-sheet)",
+          "kelvin-warm": "var(--caelus-kelvin-warm)",
+          "kelvin-soft": "var(--caelus-kelvin-soft)",
+          "kelvin-daylight": "var(--caelus-kelvin-daylight)",
+          "btn-primary-bg": "var(--caelus-btn-primary-bg)",
+          "btn-primary-ink": "var(--caelus-btn-primary-ink)",
           "cmf-pebble-ivory": "var(--caelus-cmf-pebble-ivory)",
           "cmf-dusk-navy": "var(--caelus-cmf-dusk-navy)",
           "cmf-warm-mist": "var(--caelus-cmf-warm-mist)",
@@ -45,6 +54,7 @@ export default {
           "border-subtle": "var(--caelus-border-subtle)",
           border: "var(--caelus-border)",
           "border-strong": "var(--caelus-border-strong)",
+          "input-border": "var(--caelus-input-border)",
           "border-on-dark": "var(--caelus-border-on-dark)"
         },
         background: "var(--caelus-ivory)",
@@ -54,8 +64,8 @@ export default {
           foreground: "var(--caelus-ink)"
         },
         primary: {
-          DEFAULT: "var(--caelus-dusk)",
-          foreground: "var(--caelus-ivory)"
+          DEFAULT: "var(--caelus-btn-primary-bg)",
+          foreground: "var(--caelus-btn-primary-ink)"
         },
         secondary: {
           DEFAULT: "var(--caelus-stone)",

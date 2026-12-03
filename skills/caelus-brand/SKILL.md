@@ -1,7 +1,7 @@
 ---
 name: caelus-brand
 description: Official Caelus Brand & Visual Identity skill (replaces Hallmark for all Caelus work). Use whenever creating, redesigning, or auditing any Caelus web page, Product UI (Local Web UI, onboarding, account portal), executive report/brief, marketing collateral, print manual, or packaging. Queries the caelus-brand MCP for canonical tokens, B01 SVG wordmark, surface guidelines, starter patterns, art-direction specs, and runs deterministic brand_audit --render before delivery.
-version: 1.1.0
+version: 1.2.0
 ---
 
 # Caelus Brand — Visual Identity & Multi-Surface Design Execution
@@ -26,7 +26,7 @@ Before writing HTML, CSS, React, or art prompts:
 - **Color Restraint:** Use `--caelus-*` tokens exclusively. Keep `--caelus-hw-aqua` (`#3BE5DC`) strictly on physical hardware LEDs/OLEDs. Never combine thick `border-top` with `border-radius >= 8px` (corner-horn ban).
 - **Surface Fidelity:**
   - *Website:* Full Circadian Sky on flagship home; Dawn-to-Ivory Daylight Envelope on inner pages; AA+ Night footer (`#A9B5CE` min muted ink).
-  - *Product UI:* Calm Ivory canvas, `$0/mo` Local LAN clarity, `44px+` touch targets, zero cloud-login lockouts.
+  - *Product UI:* One-button exchange-ready Light (`Circadian Liquid Glass`) ↔ Dark (`Nocturnal Velvet`, `#101824` OLED) via `data-caelus-theme` + `<CaelusThemeToggle />`, direct on-tile Kelvin dimming, `<CaelusRotaryDial />` sheets, Gen-1 Voice Module capsule on Home, Silent Success, `>= 3:1` input borders, `:active` tactile press, `44px+` touch targets, zero cloud-login lockouts.
   - *Briefs/Reports:* `100svh` one-frame-one-thought chapters, `~76svh` paced pinned scrollytelling, fluid zero-scrollbar charts, Dawn opening wash, filled Dusk active pills, clickable jargon popovers, unambiguous dates (`Feb 4` / `2月4日`).
   - *Collaterals/Print:* Locked physical aspect ratios (`135×178mm` pocket or A4/Letter), Dawn covers + Ivory interiors, text-free Dusk line art (`mix-blend-mode: multiply`), crisp rounded photos or alpha cutouts (**never radial vignette halos or cool-grey photo rectangles on Dawn**).
   - *Lamp (`Tribe A`):* Shared `B01`/Ivory/Dusk family in workbench dialect + mandatory `demo_only` proof-tier disclosure.

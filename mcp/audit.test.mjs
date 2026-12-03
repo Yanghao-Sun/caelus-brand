@@ -6,10 +6,10 @@ import { auditStatic, auditVisibleCopy } from "./audit.mjs";
 
 const CANONICAL_B01_7 = `<svg viewBox="90 58 495 80"><path fill="currentColor" d="M162.86 124.87 M202.95 62 M568.12 127.87"/></svg>`;
 
-test("MCP initialize + tools/list exposes all 7 deterministic brand tools at v1.1.0", async () => {
+test("MCP initialize + tools/list exposes all 7 deterministic brand tools at v1.2.0", async () => {
   const init = await handleRpc({ jsonrpc: "2.0", id: 1, method: "initialize", params: { protocolVersion: "2025-06-18" } });
   assert.equal(init.result.serverInfo.name, "caelus-brand");
-  assert.equal(init.result.serverInfo.version, "1.1.0");
+  assert.equal(init.result.serverInfo.version, "1.2.0");
 
   const list = await handleRpc({ jsonrpc: "2.0", id: 2, method: "tools/list" });
   const names = list.result.tools.map((t) => t.name);
@@ -34,7 +34,7 @@ test("MCP brand_get_logo returns canonical B01 SVG with exact path", async () =>
   assert.ok(payload.usage.includes("B01"));
 });
 
-test("MCP brand_get_tokens returns unified v1.1.0 CSS, Tailwind preset, JSON, CMYK, and offline fonts", async () => {
+test("MCP brand_get_tokens returns unified v1.2.0 Light/Dark CSS, Tailwind preset, JSON, CMYK, and offline fonts", async () => {
   const payloads = {};
   for (const format of ["css", "tailwind", "json", "print_cmyk", "fonts_embedded_css"]) {
     const res = await handleRpc({
@@ -48,11 +48,15 @@ test("MCP brand_get_tokens returns unified v1.1.0 CSS, Tailwind preset, JSON, CM
   }
   const tokens = JSON.parse(payloads.json);
   const cmyk = JSON.parse(payloads.print_cmyk);
-  assert.equal(tokens.version, "1.1.0");
-  assert.equal(cmyk.version, "1.1.0");
+  assert.equal(tokens.version, "1.2.0");
+  assert.equal(cmyk.version, "1.2.0");
   assert.equal(tokens.color.circadian.dawn.cmyk, cmyk.swatches.dawn_tint.cmyk);
   assert.equal(tokens.color.circadian.stone.cmyk, cmyk.swatches.warm_stone.cmyk);
   assert.equal(tokens.color.circadian.oled.$value, "#101824");
+  assert.ok(tokens.color.themes.dark.canvas === "#101824", "tokens.json should declare Nocturnal Velvet dark theme");
+  assert.ok(payloads.css.includes('[data-caelus-theme="dark"]'), "tokens.css should expose one-button dark theme block");
+  assert.ok(payloads.css.includes("--caelus-input-border"), "tokens.css should declare WCAG 3:1 input border token");
+  assert.ok(payloads.css.includes("prefers-reduced-transparency: reduce"), "tokens.css should include matte porcelain fallback");
   assert.ok(payloads.css.includes(".caelus-scrubber-wrap"), "tokens.css should include volumetric tactile scrubber");
   assert.ok(payloads.css.includes("code, pre, kbd, samp"), "tokens.css should apply mono font to code/pre");
   assert.ok(payloads.tailwind.includes("borderColor"), "tailwind preset should override default borderColor");
@@ -62,7 +66,17 @@ test("MCP brand_get_tokens returns unified v1.1.0 CSS, Tailwind preset, JSON, CM
 test("Zero-build React primitives ship standard ESM .js + .d.ts declarations with 'use client'", () => {
   assert.ok(existsSync(new URL("../react/index.js", import.meta.url)));
   assert.ok(existsSync(new URL("../react/index.d.ts", import.meta.url)));
-  for (const name of ["CaelusWordmark", "CaelusSwitch", "CaelusSlider", "CaelusStatusPill", "CaelusDrawer", "CaelusModal", "CaelusToast"]) {
+  for (const name of [
+    "CaelusWordmark",
+    "CaelusSwitch",
+    "CaelusSlider",
+    "CaelusRotaryDial",
+    "CaelusStatusPill",
+    "CaelusDrawer",
+    "CaelusModal",
+    "CaelusToast",
+    "CaelusThemeToggle",
+  ]) {
     const src = readFileSync(new URL(`../react/${name}.js`, import.meta.url), "utf8");
     assert.ok(src.startsWith('"use client";'), `${name}.js should start with "use client"`);
     assert.ok(!src.includes("<svg") && !src.includes("<div"), `${name}.js must ship standard ESM JS (no raw JSX syntax)`);
@@ -162,4 +176,24 @@ test("Layer-0 brand_audit catches CNY currency leak while passing clean Caelus H
   const res = auditStatic({ html: goodHtml, surface: "website", external: true });
   assert.equal(res.ok, true, JSON.stringify(res.findings));
   assert.equal(res.counts.warn, 0, JSON.stringify(res.findings));
+
+  // Theme blocks ([data-caelus-theme="dark"]) produce 0 VI-07 false positives, and product_ui checks :active (VI-14)
+  const themedUi = `
+    <!doctype html><html lang="en"><head><style>
+      :root { --caelus-ivory: #F9F7F4; --caelus-ink: #1F3056; --caelus-focus: #3E629C; --caelus-font-sans: "Plus Jakarta Sans", sans-serif; }
+      [data-caelus-theme="dark"] { --caelus-ivory: #101824; --caelus-ink: #F4F1EC; }
+      html, body { overflow-x: clip; }
+      body { font-family: var(--caelus-font-sans); font-weight: 400; background: var(--caelus-ivory); color: var(--caelus-ink); }
+      .caelus-press:active { transform: scale(0.975); }
+      :focus-visible { outline: 2px solid var(--caelus-focus); }
+      @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+    </style></head><body>${CANONICAL_B01_7}<h1>Your Home</h1></body></html>
+  `;
+  const themedRes = auditStatic({ html: themedUi, surface: "product_ui", external: true });
+  assert.equal(themedRes.ok, true, JSON.stringify(themedRes.findings));
+  assert.equal(themedRes.counts.warn, 0, JSON.stringify(themedRes.findings));
+
+  const missingActiveUi = themedUi.replace(".caelus-press:active { transform: scale(0.975); }", "");
+  const missingActiveRes = auditStatic({ html: missingActiveUi, surface: "product_ui", external: true });
+  assert.ok(missingActiveRes.findings.some((f) => f.rule === "VI-14"), "should warn on missing :active on product_ui");
 });

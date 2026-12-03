@@ -1,6 +1,6 @@
-# Caelus Brand & Visual Identity System (`@caelus/brand` · v1.1.0)
+# Caelus Brand & Visual Identity System (`@caelus/brand` · v1.2.0)
 
-> **Single source of truth** for Caelus visual identity across websites, offline Local Web UI, React Software UI/UX (`@caelus/brand/react` consoles & mobile companions), executive briefs, Swiss print collaterals, retail packaging, and the Caelus Lamp (`Tribe A`) workbench dialect.
+> **Single source of truth** for Caelus visual identity across websites, offline Local Web UI, unified one-button Light (`Circadian Liquid Glass`) ↔ Dark (`Nocturnal Velvet`) React Software UI/UX (`@caelus/brand/react`), executive briefs, Swiss print collaterals, retail packaging, and the Caelus Lamp (`Tribe A`) workbench dialect.
 
 - **Live Visual Guide:** Open [`docs/index.html`](./docs/index.html) locally or via GitHub Pages (`https://yanghao-sun.github.io/caelus-brand/`) — 100% self-contained, zero external CDNs.
 - **Locked Master Wordmark:** **`B01 · Flagship Balanced`** (`logos/caelus-b01-master.svg`, `6.1875:1`, crossbar-less sky-arch `Λ` + orbital period `.`).
@@ -32,10 +32,12 @@ caelus-brand/
 │   ├── index.js                    # Barrel export for @caelus/brand/react
 │   ├── index.d.ts                  # Full TypeScript declarations
 │   ├── CaelusWordmark.js           # Canonical B01 inline SVG wordmark
-│   ├── CaelusSwitch.js             # Accessible >=44px tactile switch
-│   ├── CaelusSlider.js             # Precision range & volumetric scrubber slider
+│   ├── CaelusThemeToggle.js        # One-button Light <-> Dark toggle + useCaelusTheme hook
+│   ├── CaelusRotaryDial.js         # Interactive 270° rotary luminance / curtain dial
+│   ├── CaelusSwitch.js             # Accessible >=44px tactile switch (Light/Dark auto)
+│   ├── CaelusSlider.js             # Precision range & Kelvin-aware volumetric scrubber slider
 │   ├── CaelusStatusPill.js         # Scoped connectivity & telemetry status pill
-│   ├── CaelusDrawer.js             # Accessible right inspector / bottom sheet drawer
+│   ├── CaelusDrawer.js             # Accessible frosted/smoked-glass inspector / bottom sheet
 │   ├── CaelusModal.js              # Destructive confirmation modal (focus trap + safe default)
 │   └── CaelusToast.js              # Calm live-region toast notification
 ├── fonts/
