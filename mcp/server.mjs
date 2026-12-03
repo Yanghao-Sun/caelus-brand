@@ -99,6 +99,7 @@ const TOOLS = [
             "app_desktop",
             "website",
             "brief_report",
+            "keynote",
             "collateral_pocket",
             "collateral_a4",
             "packaging",
@@ -189,7 +190,7 @@ const TOOLS = [
         css: { type: "string", description: "Inline CSS to audit (when target is omitted)." },
         surface: {
           type: "string",
-          enum: ["website", "product_ui", "brief_report", "collateral_print", "packaging", "lamp_maker"],
+          enum: ["website", "product_ui", "brief_report", "keynote", "collateral_print", "packaging", "lamp_maker"],
           description: "Target brand surface.",
         },
         external: { type: "boolean", description: "Whether public pricing & HUB-P5 truth checks apply (default true)." },

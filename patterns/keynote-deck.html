@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Caelus Keynote Deck — Starter Pattern</title>
+  <!-- Load @caelus/brand/fonts-embedded.css, @caelus/brand/tokens.css, @caelus/brand/components.css -->
+  <style>
+    html, body { overflow-x: clip; margin: 0; }
+    .slide-logo { height: 22px; }
+    .slide-hero { font-size: clamp(44px, 4.4vw, 66px); font-weight: 300; line-height: 1.08; letter-spacing: -0.015em; margin: 0; }
+    .slide-h2 { font-size: clamp(32px, 3vw, 44px); font-weight: 300; line-height: 1.14; letter-spacing: -0.012em; margin: 8px 0 0; }
+    .slide-kicker { font-size: 14px; font-weight: 600; color: var(--caelus-accent); }
+    .tone-night .slide-kicker { color: var(--caelus-dawn); }
+    .slide-folio { font-family: var(--caelus-font-mono); font-size: 13px; font-variant-numeric: tabular-nums; }
+  </style>
+</head>
+<body>
+  <main class="caelus-deck-stage" aria-label="Caelus 16:9 Keynote Deck">
+    <!-- Slide 1: Dawn Title (B01 on Cover + Close ONLY; never stamp on interior slides) -->
+    <section class="caelus-slide tone-dawn is-active" data-slide="0">
+      <header class="caelus-slide-head">
+        <div class="caelus-wordmark slide-logo"><!-- Insert canonical B01 SVG --></div>
+        <span class="slide-folio">01 / 03</span>
+      </header>
+      <div class="caelus-slide-body">
+        <div class="slide-kicker">Partner preview · 2026</div>
+        <h1 class="slide-hero">A quieter smart home. Without another app.</h1>
+      </div>
+      <footer class="caelus-slide-foot">
+        <span>Caelus Hub · Global English</span>
+        <span class="slide-folio">BJT (UTC+8)</span>
+      </footer>
+    </section>
+
+    <!-- Slide 2: Interior Editorial Slide (Zero repeated billboard logo) -->
+    <section class="caelus-slide" data-slide="1">
+      <header class="caelus-slide-head">
+        <div>
+          <div class="slide-kicker">01 · Core idea</div>
+          <h2 class="slide-h2">Vary composition per slide — avoid 3-band web card boxes.</h2>
+        </div>
+      </header>
+      <div class="caelus-slide-body">
+        <p>Compose directly on the warm Ivory / Warm Stone plane with >=30% open breathing room.</p>
+      </div>
+      <footer class="caelus-slide-foot">
+        <span>Section context</span>
+        <span class="slide-folio">02 / 03</span>
+      </footer>
+    </section>
+
+    <!-- Slide 3: Quiet Night Close -->
+    <section class="caelus-slide tone-night" data-slide="2">
+      <header class="caelus-slide-head">
+        <div class="caelus-wordmark slide-logo"><!-- Insert canonical B01 SVG --></div>
+        <span class="slide-folio">03 / 03</span>
+      </header>
+      <div class="caelus-slide-body">
+        <div class="slide-kicker">Caelus Hub</div>
+        <h2 class="slide-hero">Homes shouldn't feel like server racks.</h2>
+      </div>
+      <footer class="caelus-slide-foot">
+        <span>Quiet technology for lived-in rooms</span>
+        <span class="slide-folio">03 / 03</span>
+      </footer>
+    </section>
+
+    <!-- Controls sit cleanly in outer stage margin — zero slide footer overlap -->
+    <nav class="caelus-deck-bar" aria-label="Slide navigation">
+      <span id="deckCounter">Slide 1 of 3</span>
+      <div class="caelus-deck-actions">
+        <button type="button" class="caelus-deck-btn" id="prevBtn">Prev</button>
+        <button type="button" class="caelus-deck-btn is-primary" id="nextBtn">Next</button>
+      </div>
+    </nav>
+  </main>
+</body>
+</html>

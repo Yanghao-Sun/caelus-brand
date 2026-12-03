@@ -3,6 +3,7 @@
 train/r1/
 train/r2/
 train/r3/
+train/rsi/
 train/baseline-*/
 node_modules/
 .DS_Store

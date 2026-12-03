@@ -517,8 +517,19 @@ export async function auditRender({ target, surface = "website", external = true
             const l1 = lum(c1), l2 = lum(c2);
             return (Math.max(l1, l2) + 0.05) / (Math.min(l1, l2) + 0.05);
           }
+          function blendOver(fg, bg) {
+            const a = fg[3];
+            return [
+              fg[0] * a + bg[0] * (1 - a),
+              fg[1] * a + bg[1] * (1 - a),
+              fg[2] * a + bg[2] * (1 - a),
+              1,
+            ];
+          }
           function resolveBg(el) {
             let cur = el;
+            const translucentLayers = [];
+            let baseStops = [[249, 247, 244, 1]];
             while (cur && cur.nodeType === 1) {
               const cs = getComputedStyle(cur);
               const bgImg = cs.backgroundImage;
@@ -530,16 +541,22 @@ export async function auditRender({ target, surface = "website", external = true
                   if (parsed.length >= 2) {
                     const lums = parsed.map(c => lum(c));
                     const span = Math.max(...lums) - Math.min(...lums);
-                    if (span <= 0.28) return { skip: false, bgStops: parsed };
+                    if (span <= 0.28) { baseStops = parsed; break; }
                   }
                   return { skip: true };
                 }
               }
               const bg = toRgba(cs.backgroundColor);
-              if (bg[3] >= 0.85) return { skip: false, bgStops: [bg] };
+              if (bg[3] >= 0.96) { baseStops = [bg]; break; }
+              if (bg[3] >= 0.05) translucentLayers.push(bg);
               cur = cur.parentElement;
             }
-            return { skip: false, bgStops: [[249, 247, 244, 1]] };
+            let stops = baseStops;
+            for (let i = translucentLayers.length - 1; i >= 0; i--) {
+              const layer = translucentLayers[i];
+              stops = stops.map(b => blendOver(layer, b));
+            }
+            return { skip: false, bgStops: stops };
           }
 
           const innerOverflows = [];
@@ -564,7 +581,7 @@ export async function auditRender({ target, surface = "website", external = true
             if (clippedText.length >= 6) break;
           }
 
-          // Rendered B01 SVG aspect ratio (canonical 495/80 = 6.1875) & >=88px min-width check (desktop + mobile)
+          // Rendered B01 SVG aspect ratio (canonical 495/80 = 6.1875), >=88px min-width, & chrome max-height (<=44px)
           const badLogos = [];
           const b01Nodes = [...document.querySelectorAll('svg[viewBox="90 58 495 80"]')];
           let visibleB01Count = 0;
@@ -573,8 +590,9 @@ export async function auditRender({ target, surface = "website", external = true
             if (r.width < 1 || r.height < 1) continue;
             visibleB01Count++;
             const ar = r.width / r.height;
-            if (Math.abs(ar - 6.1875) > 0.35 || r.width < 86 || r.height < 13.5) {
-              badLogos.push({ w: Number(r.width.toFixed(1)), h: Number(r.height.toFixed(1)), ar: Number(ar.toFixed(2)) });
+            const inChrome = Boolean(svg.closest('header, nav, .caelus-slide-head, .caelus-top-bar'));
+            if (Math.abs(ar - 6.1875) > 0.35 || r.width < 86 || r.height < 13.5 || (inChrome && r.height > 44)) {
+              badLogos.push({ w: Number(r.width.toFixed(1)), h: Number(r.height.toFixed(1)), ar: Number(ar.toFixed(2)), oversizedChrome: inChrome && r.height > 44 });
             }
           }
 
@@ -1113,7 +1131,7 @@ if (import.meta.url === pathToFileURL(process.argv[1] || "").href) {
   }
 
   if (!target) {
-    console.error("Usage: caelus-brand-audit <file-or-url> [--surface website|product_ui|brief_report|collateral_print|packaging|lamp_maker] [--internal] [--render] [--shots dir] [--json]");
+    console.error("Usage: caelus-brand-audit <file-or-url> [--surface website|product_ui|brief_report|keynote|collateral_print|packaging|lamp_maker] [--internal] [--render] [--shots dir] [--json]");
     process.exit(2);
   }
 

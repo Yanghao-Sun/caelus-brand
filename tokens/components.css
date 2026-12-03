@@ -5,6 +5,137 @@
  * directly — leaving layout composition & lightweight aesthetic tuning to each screen.
  */
 
+/* Universal B01 Wordmark SVG Scaling Guard (prevents unscaled 495x80 billboard blowups) */
+.caelus-wordmark {
+  display: inline-flex;
+  align-items: center;
+  color: currentColor;
+}
+.caelus-wordmark svg {
+  height: 100%;
+  width: auto;
+  display: block;
+}
+
+/* 16:9 Keynote Deck Stage, Circadian Slide Tones & Non-Occluding Stage Bar */
+.caelus-deck-stage {
+  width: 100%;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  padding: 20px 24px 24px;
+  background: var(--caelus-night);
+  color: var(--caelus-ink);
+}
+.caelus-slide {
+  display: none;
+  width: min(100%, calc((100vh - 96px) * 16 / 9));
+  aspect-ratio: 16 / 9;
+  position: relative;
+  overflow: hidden;
+  padding: 52px 68px 46px;
+  flex-direction: column;
+  justify-content: space-between;
+  background: var(--caelus-ivory);
+  color: var(--caelus-ink);
+  border-radius: 0;
+  box-shadow: var(--caelus-shadow-lg);
+}
+.caelus-slide.is-active { display: flex; }
+.caelus-slide.tone-dawn {
+  background: linear-gradient(180deg, var(--caelus-dawn) 0%, var(--caelus-dawn-soft) 36%, var(--caelus-ivory) 78%);
+}
+.caelus-slide.tone-stone { background: var(--caelus-stone); }
+.caelus-slide.tone-night {
+  background: var(--caelus-night);
+  color: var(--caelus-ink-on-dark);
+}
+.caelus-slide-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 24px;
+}
+.caelus-slide-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 24px;
+  margin: 18px 0;
+}
+.caelus-slide-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 14px;
+  border-top: 1px solid var(--caelus-border-subtle);
+  font-size: 13px;
+  color: var(--caelus-ink-muted);
+}
+.caelus-slide.tone-night .caelus-slide-foot {
+  border-top-color: var(--caelus-border-on-dark);
+  color: var(--caelus-ink-on-dark-muted);
+}
+.caelus-deck-bar {
+  width: min(100%, calc((100vh - 96px) * 16 / 9));
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: var(--caelus-ink-on-dark-muted);
+  font-family: var(--caelus-font-mono);
+  font-size: 12px;
+}
+.caelus-deck-actions { display: flex; align-items: center; gap: 8px; }
+.caelus-deck-btn {
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 16px;
+  border-radius: var(--caelus-radius-pill);
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  background: var(--caelus-surface-on-dark);
+  color: var(--caelus-ink-on-dark);
+  border: 1px solid var(--caelus-border-on-dark);
+}
+.caelus-deck-btn.is-primary {
+  background: var(--caelus-ivory);
+  color: var(--caelus-dusk);
+  border-color: var(--caelus-ivory);
+}
+@media (max-width: 960px) {
+  .caelus-deck-stage { padding: 0; gap: 0; background: var(--caelus-ivory); }
+  .caelus-slide {
+    display: flex;
+    width: 100%;
+    aspect-ratio: auto;
+    min-height: 540px;
+    border-radius: 0;
+    box-shadow: none;
+    padding: 28px 20px;
+    border-bottom: 1px solid var(--caelus-border-subtle);
+  }
+  .caelus-deck-bar { display: none; }
+}
+@media print {
+  @page { size: 297mm 167mm; margin: 0; }
+  .caelus-deck-stage { display: block; padding: 0; background: var(--caelus-ivory); }
+  .caelus-slide {
+    display: flex !important;
+    width: 297mm;
+    height: 167mm;
+    border-radius: 0;
+    box-shadow: none;
+    break-after: page;
+    page-break-after: always;
+  }
+  .caelus-deck-bar { display: none !important; }
+}
+
 /* Sticky Frosted / Smoked Top Bar (Glass Tier 4) */
 .caelus-top-bar {
   padding-top: max(12px, env(safe-area-inset-top));

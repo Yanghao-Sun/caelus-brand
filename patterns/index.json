@@ -16,6 +16,13 @@
       "description": "Elevated Caelus VI executive brief: Dawn opening wash, B01 header, 100svh chapters, >=1200px chapter rail, fluid zero-overflow waterfall, filled Dusk active pills, timeline progression rail (zero corner horns), and clickable jargon popovers."
     },
     {
+      "id": "keynote-deck",
+      "surface": "keynote",
+      "title": "16:9 Partner & Launch Keynote Deck Shell",
+      "file": "patterns/keynote-deck.html",
+      "description": "True 16:9 circadian keynote deck (Dawn cover -> Ivory/Stone interior -> Night close) with B01 strictly on Cover & Close at 22px, zero on-slide nav collisions, and 16:9 print export."
+    },
+    {
       "id": "local-web-ui-dashboard",
       "surface": "product_ui",
       "title": "Offline $0/mo Local Web UI Room Control Cards",

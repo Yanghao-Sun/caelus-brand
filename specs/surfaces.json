@@ -147,6 +147,36 @@
         "Alternating Ivory / Warm Stone chapter bands and Dawn opening wash weight."
       ]
     },
+    "keynote": {
+      "title": "16:9 Partner, Investor & Launch Keynote Deck (1600×900 primary stage, 16:9 PDF export)",
+      "starter_pattern": "keynote-deck",
+      "typography": {
+        "hero_h1": { "size": "clamp(46px, 4.6vw, 68px)", "weight": 300, "line_height": 1.08, "tracking": "-0.015em" },
+        "slide_h2": { "size": "clamp(32px, 3vw, 46px)", "weight": 300, "line_height": 1.14, "tracking": "-0.012em" },
+        "lead_copy": { "size": "clamp(17px, 1.35vw, 22px)", "weight": 400, "line_height": 1.48 },
+        "body": { "size": "15px–16px", "weight": 400, "line_height": 1.5 },
+        "kicker": { "size": "14px", "weight": 600, "case": "sentence-case", "color": "--caelus-accent" },
+        "folio_mono": { "size": "13px", "font": "IBM Plex Mono", "tabular_nums": true }
+      },
+      "layout": {
+        "aspect_ratio": "16/9",
+        "safe_padding_px": { "top": 52, "x": 68, "bottom": 48 },
+        "b01_logo_height_px": [20, 28],
+        "b01_placement": "Title slide and Closing slide ONLY — never stamp large wordmarks across interior slides",
+        "max_words_per_slide": 85,
+        "nav_placement": "Docked cleanly in outer stage margin below/outside the 16:9 slide frame (zero footer occlusion)"
+      },
+      "invariants": [
+        "16:9 spatial choreography — never wrap every slide in identical 3-band web card boxes.",
+        "B01 SVG strictly scaled (height 20–28px via .caelus-wordmark svg) on Cover & Close only.",
+        "Circadian slide arc: Dawn opening -> Ivory / Warm Stone body -> Night (#162344) close.",
+        "Zero raw placeholder URLs/emails ([TBD] or unapproved @caelus.ai), zero internal audit/VI jargon, and full external truth/pricing guardrails."
+      ],
+      "aesthetic_levers": [
+        "Asymmetric focal composition per slide (full-bleed typography, oversized architectural elevation, bold typographic split, ambient dark hardware strip).",
+        "Deliberate negative space (>=30% calm breathing area) and restrained Dawn wash weight."
+      ]
+    },
     "collateral_pocket": {
       "title": "Pocket Quick-Start Booklet (135 × 178mm Saddle-Stitch)",
       "starter_pattern": "pocket-booklet-print",
