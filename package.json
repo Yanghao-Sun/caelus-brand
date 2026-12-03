@@ -1,6 +1,6 @@
 {
   "name": "@caelus/brand",
-  "version": "1.2.0",
+  "version": "1.3.0",
   "description": "Caelus Official Brand & Visual Identity System — canonical tokens, B01 master logo kit, multi-surface guidelines, deterministic brand auditor, and MCP server.",
   "type": "module",
   "license": "UNLICENSED",
@@ -15,9 +15,12 @@
   "exports": {
     "./tokens.json": "./tokens/tokens.json",
     "./tokens.css": "./tokens/tokens.css",
+    "./components.css": "./tokens/components.css",
     "./tailwind.preset.js": "./tokens/tailwind.preset.js",
     "./print-cmyk.json": "./tokens/print-cmyk.json",
     "./fonts-embedded.css": "./fonts/fonts-embedded.css",
+    "./specs/foundations.json": "./specs/foundations.json",
+    "./specs/surfaces.json": "./specs/surfaces.json",
     "./react": {
       "types": "./react/index.d.ts",
       "default": "./react/index.js"

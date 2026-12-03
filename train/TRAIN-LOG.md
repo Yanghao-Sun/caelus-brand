@@ -55,7 +55,16 @@
 
 ---
 
-## 5. Open `L3` Hardware-Truth Tensions Surfaced for Frank (Flagged, Not Guessed)
+## 5. Round 5 (`v1.3.0` — Formal Multi-Surface Design System Spec + Drop-In `components.css` + Spec-Drift Guardrails)
+- **Trigger:** Frank articulated the first-principles production formula: **`Design System Spec (规范) + Starter Template (模板) + Aesthetics-Based Micro-Tuning (审美微调) → Evaluator Loop`** — ensuring brand alignment through exact atomic & per-surface specifications rather than eyeballing templates, while explicitly protecting non-dogmatic aesthetic tuning.
+- **Concrete Upgrades Shipped in `v1.3.0`:**
+  1. **Machine-Readable Design System Specs (`specs/foundations.json`, `specs/surfaces.json`) + 8th MCP Tool (`brand_get_spec`):** Locks exact per-surface typography scales, 4px grid, concentric radius formula, 6-tier Light/Dark glass opacity & blur hierarchy, z-index strata, iconography sizes, 8 interaction states, locked `invariants`, and permitted `aesthetic_levers` across all 8 surface slices (`app_mobile`, `app_desktop`, `website`, `brief_report`, `collateral_pocket`, `collateral_a4`, `packaging`, `lamp_maker`).
+  2. **Drop-In Surface Component Stylesheet (`@caelus/brand/components.css` + `brand_get_tokens(format="components_css")`):** Extracted `.caelus-top-bar`, `.caelus-glass-card`, `.caelus-tile`, `.caelus-icon-orb`, `.caelus-inline-rail`, `.caelus-pill`, `.caelus-scene-chip`, `.caelus-floating-nav`, `.caelus-btn-*`, `.caelus-hairline-table`, and `.caelus-oled-strip` directly into the brand package. Refactored Work F's local `index.css` from ~270 lines down to 31 lines with 100% pixel parity (`0 FAIL, 0 WARN`).
+  3. **Spec-Drift Checks (`SPEC-01`, `SPEC-02`) in `mcp/audit.mjs`:** Verifies mobile `product_ui` `<h1>` stays within `20–32px` and card radii align to Caelus's canonical radius ladder.
+
+---
+
+## 6. Open `L3` Hardware-Truth Tensions Surfaced for Frank (Flagged, Not Guessed)
 
 1. **Voice Module Controls:** `vault/L3/products/hub.md` & `proof_matrix.md` (`HUB-P3`) describe a **physical mic mute button** plus wake-word/button trigger, whereas QSG Alpha (`hub_quick_start_manual_alpha.html`) & `hub_ujm_v2.html` describe a **single side button (no mute switch; auto-mutes at rest)**.
 2. **Hub Ethernet Port:** Adopted `vault/workshops/02-hub-product-truth-and-user-journey.md` L65 mentions `(+ Ethernet near router)`, while `hub.md` is silent and QSG Alpha omitted Ethernet. `v1.0.0` guidelines & specs deliberately refrain from asserting `"NO Ethernet"` until Frank settles L3.

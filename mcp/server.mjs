@@ -69,17 +69,45 @@ const TOOLS = [
   },
   {
     name: "brand_get_tokens",
-    description: "Fetch canonical Caelus design tokens in CSS (:root OKLCH+Hex), Tailwind preset, W3C JSON, Print CMYK, or offline embedded base64 fonts CSS.",
+    description: "Fetch canonical Caelus design tokens in CSS (:root Light/Dark OKLCH+Hex), reusable surface components CSS (components_css), Tailwind preset, W3C JSON, Print CMYK, or offline embedded base64 fonts CSS.",
     inputSchema: {
       type: "object",
       properties: {
         format: {
           type: "string",
-          enum: ["css", "tailwind", "json", "print_cmyk", "fonts_embedded_css"],
-          description: "Output token format.",
+          enum: ["css", "components_css", "tailwind", "json", "print_cmyk", "fonts_embedded_css"],
+          description: "Output token or component stylesheet format.",
         },
       },
       required: ["format"],
+      additionalProperties: false,
+    },
+    annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false },
+  },
+  {
+    name: "brand_get_spec",
+    description: "Fetch exact machine-readable Design System Specifications (per-surface typography scales, spacing grid, concentric radius ladder, 6-tier Light/Dark glass opacity & blur hierarchy, z-index strata, component anatomy, locked invariants, and permitted aesthetic tuning levers).",
+    inputSchema: {
+      type: "object",
+      properties: {
+        target: {
+          type: "string",
+          enum: [
+            "all",
+            "foundations",
+            "app_mobile",
+            "app_desktop",
+            "website",
+            "brief_report",
+            "collateral_pocket",
+            "collateral_a4",
+            "packaging",
+            "lamp_maker",
+          ],
+          description: "Target specification slice ('foundations', a specific surface, or 'all').",
+        },
+      },
+      required: ["target"],
       additionalProperties: false,
     },
     annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false },
@@ -180,9 +208,11 @@ async function executeTool(name, args = {}) {
     case "brand_status": {
       const manifest = readJson("manifest.json");
       const patterns = readJson("patterns/index.json").patterns.map((p) => ({ id: p.id, surface: p.surface, title: p.title }));
+      const surfaceSpecs = Object.keys(readJson("specs/surfaces.json").surfaces);
       return {
         ...manifest,
         available_guidelines: Object.keys(GUIDELINE_MAP),
+        available_specs: ["all", "foundations", ...surfaceSpecs],
         available_asset_specs: Object.keys(ASSET_SPEC_MAP),
         available_logos: Object.keys(LOGO_MAP),
         available_patterns: patterns,
@@ -191,6 +221,7 @@ async function executeTool(name, args = {}) {
     case "brand_get_tokens": {
       const map = {
         css: "tokens/tokens.css",
+        components_css: "tokens/components.css",
         tailwind: "tokens/tailwind.preset.js",
         json: "tokens/tokens.json",
         print_cmyk: "tokens/print-cmyk.json",
@@ -199,6 +230,29 @@ async function executeTool(name, args = {}) {
       const file = map[args.format];
       if (!file) throw new Error(`Unknown token format: ${args.format}`);
       return { format: args.format, file, content: readUtf8(file) };
+    }
+    case "brand_get_spec": {
+      const foundations = readJson("specs/foundations.json");
+      const surfaces = readJson("specs/surfaces.json");
+      if (args.target === "all") {
+        return { target: "all", foundations, surfaces: surfaces.surfaces };
+      }
+      if (args.target === "foundations") {
+        return { target: "foundations", file: "specs/foundations.json", spec: foundations };
+      }
+      const surf = surfaces.surfaces[args.target];
+      if (!surf) throw new Error(`Unknown spec target: ${args.target}`);
+      return {
+        target: args.target,
+        file: "specs/surfaces.json",
+        spec: surf,
+        foundations_summary: {
+          spacing_grid: foundations.spacing_grid,
+          radius_ladder: foundations.radius_ladder,
+          z_index_strata: foundations.z_index_strata,
+          production_model: foundations.production_model,
+        },
+      };
     }
     case "brand_get_logo": {
       const file = LOGO_MAP[args.variant];

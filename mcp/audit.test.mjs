@@ -6,19 +6,52 @@ import { auditStatic, auditVisibleCopy } from "./audit.mjs";
 
 const CANONICAL_B01_7 = `<svg viewBox="90 58 495 80"><path fill="currentColor" d="M162.86 124.87 M202.95 62 M568.12 127.87"/></svg>`;
 
-test("MCP initialize + tools/list exposes all 7 deterministic brand tools at v1.2.0", async () => {
+test("MCP initialize + tools/list exposes all 8 deterministic brand tools at v1.3.0", async () => {
   const init = await handleRpc({ jsonrpc: "2.0", id: 1, method: "initialize", params: { protocolVersion: "2025-06-18" } });
   assert.equal(init.result.serverInfo.name, "caelus-brand");
-  assert.equal(init.result.serverInfo.version, "1.2.0");
+  assert.equal(init.result.serverInfo.version, "1.3.0");
 
   const list = await handleRpc({ jsonrpc: "2.0", id: 2, method: "tools/list" });
   const names = list.result.tools.map((t) => t.name);
-  for (const req of ["brand_status", "brand_get_tokens", "brand_get_logo", "brand_get_guidelines", "brand_get_pattern", "brand_get_asset_spec", "brand_audit"]) {
+  for (const req of [
+    "brand_status",
+    "brand_get_tokens",
+    "brand_get_spec",
+    "brand_get_logo",
+    "brand_get_guidelines",
+    "brand_get_pattern",
+    "brand_get_asset_spec",
+    "brand_audit",
+  ]) {
     assert.ok(names.includes(req), `Missing MCP tool ${req}`);
   }
   const patTool = list.result.tools.find((t) => t.name === "brand_get_pattern");
   assert.ok(patTool.description.includes("react-hub-console"), "brand_get_pattern should list react-hub-console");
   assert.ok(patTool.description.includes("react-mobile-companion"), "brand_get_pattern should list react-mobile-companion");
+});
+
+test("MCP brand_get_spec returns formal foundations & per-surface numeric anatomy + aesthetic levers", async () => {
+  const foundRes = await handleRpc({
+    jsonrpc: "2.0",
+    id: 21,
+    method: "tools/call",
+    params: { name: "brand_get_spec", arguments: { target: "foundations" } },
+  });
+  const found = JSON.parse(foundRes.result.content[0].text).spec;
+  assert.equal(found.version, "1.3.0");
+  assert.equal(found.glass_and_elevation_tiers.tiers.length, 6);
+  assert.ok(found.production_model.formula.includes("Design System Spec"));
+
+  const mobRes = await handleRpc({
+    jsonrpc: "2.0",
+    id: 22,
+    method: "tools/call",
+    params: { name: "brand_get_spec", arguments: { target: "app_mobile" } },
+  });
+  const mob = JSON.parse(mobRes.result.content[0].text).spec;
+  assert.equal(mob.components.device_tile.radius_px, 22);
+  assert.ok(Array.isArray(mob.invariants) && mob.invariants.length >= 4);
+  assert.ok(Array.isArray(mob.aesthetic_levers) && mob.aesthetic_levers.length >= 2);
 });
 
 test("MCP brand_get_logo returns canonical B01 SVG with exact path", async () => {
@@ -34,9 +67,9 @@ test("MCP brand_get_logo returns canonical B01 SVG with exact path", async () =>
   assert.ok(payload.usage.includes("B01"));
 });
 
-test("MCP brand_get_tokens returns unified v1.2.0 Light/Dark CSS, Tailwind preset, JSON, CMYK, and offline fonts", async () => {
+test("MCP brand_get_tokens returns unified v1.3.0 Light/Dark CSS, components CSS, Tailwind preset, JSON, CMYK, and offline fonts", async () => {
   const payloads = {};
-  for (const format of ["css", "tailwind", "json", "print_cmyk", "fonts_embedded_css"]) {
+  for (const format of ["css", "components_css", "tailwind", "json", "print_cmyk", "fonts_embedded_css"]) {
     const res = await handleRpc({
       jsonrpc: "2.0",
       id: 4,
@@ -48,8 +81,10 @@ test("MCP brand_get_tokens returns unified v1.2.0 Light/Dark CSS, Tailwind prese
   }
   const tokens = JSON.parse(payloads.json);
   const cmyk = JSON.parse(payloads.print_cmyk);
-  assert.equal(tokens.version, "1.2.0");
-  assert.equal(cmyk.version, "1.2.0");
+  assert.equal(tokens.version, "1.3.0");
+  assert.equal(cmyk.version, "1.3.0");
+  assert.ok(payloads.components_css.includes(".caelus-floating-nav"), "components.css should ship canonical floating capsule nav");
+  assert.ok(payloads.components_css.includes(".caelus-tile"), "components.css should ship canonical glass tile");
   assert.equal(tokens.color.circadian.dawn.cmyk, cmyk.swatches.dawn_tint.cmyk);
   assert.equal(tokens.color.circadian.stone.cmyk, cmyk.swatches.warm_stone.cmyk);
   assert.equal(tokens.color.circadian.oled.$value, "#101824");

@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Caelus Brand &amp; Visual Identity Guide — v1.2.0</title>
-  <meta name="description" content="Official Caelus Brand & Visual Identity System (v1.2.0): B01 master wordmark, unified one-button Circadian Liquid Glass (Light) and Nocturnal Velvet (Dark) themes, offline typography, @caelus/brand/react UI primitives, 5 surfaces + Lamp dialect, MCP server, and SPA-aware Layer-0 brand audit.">
+  <title>Caelus Brand &amp; Visual Identity Guide — v1.3.0</title>
+  <meta name="description" content="Official Caelus Brand & Visual Identity System (v1.3.0): Formal Design System Specs (brand_get_spec), drop-in components.css, one-button Circadian Liquid Glass (Light) and Nocturnal Velvet (Dark), B01 master wordmark, offline typography, @caelus/brand/react primitives, and SPA-aware brand audit.">
   <style>
 /* Caelus Brand Self-Hosted Offline Fonts (SIL OFL 1.1) — Zero External CDN */
 @font-face {
@@ -1810,7 +1810,7 @@ html { scroll-behavior: smooth; }
   <title>CAELUS.</title>
   <path fill="currentColor" d="M162.86 124.87 A41.04 38 0 1 1 162.86 71.13 L154.73 78.61 A29.54 27.42 0 1 0 154.73 117.39 Z M202.95 62 H220.96 L240.25 134 H228.35 L211.96 72.83 L195.57 134 H183.66 Z M262.61 62 H318.61 V72.58 H274.11 V91.27 H307.41 V101.85 H274.11 V123.42 H318.61 V134 H262.61 Z M344.61 62 H356.11 V123.42 H391.61 V134 H344.61 Z M410.85 62 H422.35 V103.5 A21 21 0 0 0 464.35 103.5 V62 H475.85 V103.5 A32.5 32.5 0 0 1 410.85 103.5 Z M553.5 70.79 A28 21.59 0 1 0 529.25 103.17 A18.5 11.24 0 1 1 513.23 120.03 L503.27 125.21 A30 21.59 0 1 0 529.25 92.83 A16.5 11.24 0 1 1 543.54 75.97 Z M568.12 127.87 A7.13 7.13 0 1 1 582.38 127.87 A7.13 7.13 0 1 1 568.12 127.87 Z"/>
 </svg>
-          <span class="version-tag caelus-num">v1.2.0</span>
+          <span class="version-tag caelus-num">v1.3.0</span>
         </a>
         <nav class="caelus-nav-links" aria-label="Primary sections">
           <a href="#identity">Identity</a>
@@ -2346,47 +2346,47 @@ html { scroll-behavior: smooth; }
               <thead>
                 <tr>
                   <th scope="col">Surface</th>
-                  <th scope="col">Atmosphere &amp; Canvas</th>
+                  <th scope="col">Type Scale, Radius &amp; Material Spec (<code>brand_get_spec</code>)</th>
                   <th scope="col">Starter Pattern</th>
-                  <th scope="col">Non-Negotiable Medium Law</th>
+                  <th scope="col">Locked Invariants &amp; Aesthetic Levers</th>
                 </tr>
               </thead>
               <tbody>
                 <tr>
                   <td><strong>Website</strong></td>
-                  <td>Full Circadian Sky (Home) or 460px Dawn-to-Ivory Envelope (Inner) + Night footer</td>
+                  <td>H1 <code>36–56px</code> (300) · Body <code>16px</code> · Cards <code>24–28px</code> · Container <code>1280px</code> · Dawn Envelope <code>460px</code></td>
                   <td><span class="surface-pattern-code">daylight-envelope-page</span></td>
-                  <td>Transparent header at scrollY=0; never stack &gt;2 rounded card grids consecutively; mobile nav &gt;= 44px.</td>
+                  <td>Transparent header at scrollY=0; &lt;= 2 consecutive card grids; tune hero crop, photo scale &amp; scroll rhythm.</td>
                 </tr>
                 <tr>
-                  <td><strong>Product UI</strong></td>
-                  <td>Ivory canvas + restrained Dawn wash; Stone desktop rail; #101824 Voice Module OLED</td>
-                  <td><span class="surface-pattern-code">react-hub-console</span><br><span class="surface-pattern-code">react-mobile-companion</span><br><span class="surface-pattern-code">local-web-ui-dashboard</span></td>
-                  <td>One-button Light (Circadian Liquid Glass) &harr; Dark (Nocturnal Velvet #101824) theme toggle, direct on-tile dimming, 270&deg; CaelusRotaryDial sheets, single connectivity pill, strict demo-harness separation, &gt;= 44px touch targets, &gt;= 3:1 input borders, and reduced-transparency matte porcelain fallback.</td>
+                  <td><strong>App Mobile</strong></td>
+                  <td>H1 <code>24px</code> (400) · Tile <code>14px</code> · Mono <code>12px</code> · Tile <code>22px</code> / Scene <code>16px</code> / Nav <code>999px</code> · 6-Tier Glass (Light 62–92% / Dark 82–95%, blur 22–28px)</td>
+                  <td><span class="surface-pattern-code">react-mobile-companion</span><br><span class="surface-pattern-code">components.css</span></td>
+                  <td>One-button Light &harr; Dark swap, direct on-tile dimming, 270&deg; Rotary Dial sheet, Voice capsule on Home, &gt;= 44px hit zones; tune scene atmosphere &amp; room grouping.</td>
+                </tr>
+                <tr>
+                  <td><strong>App Desktop</strong></td>
+                  <td>H1 <code>24–26px</code> · Rail <code>236px</code> · Cards <code>16px</code> · Input <code>46px</code> (<code>&gt;=3:1</code> border) · Inspector <code>420px</code> · Table rows <code>&gt;=48px</code></td>
+                  <td><span class="surface-pattern-code">react-hub-console</span><br><span class="surface-pattern-code">local-web-ui-dashboard</span></td>
+                  <td>One-button Light &harr; Dark swap, single connectivity pill, zero demo toggles in shell, reduced-transparency matte fallback; tune view density &amp; header fade.</td>
                 </tr>
                 <tr>
                   <td><strong>Executive Briefs</strong></td>
-                  <td>100svh viewport chapters alternating Ivory &amp; Stone + subtle Dawn hero wash</td>
+                  <td>H1 <code>32–48px</code> (300) · Body <code>16px</code> · Cards <code>16px</code> · Chapters <code>100svh</code> · Hero <code>&lt;=90w</code> / Beat <code>&lt;=35w</code></td>
                   <td><span class="surface-pattern-code">ceo-chapter-brief</span></td>
-                  <td>Gentle proximity snap, &gt;=1200px chapter dot rail, proportional zero-clip charts, expandable detail ledgers.</td>
+                  <td>Proximity snap, &gt;=1200px dot rail, strict 3-tone data viz (Dusk/Sandbar/Brick), collapsed ledgers; tune chapter signature visual.</td>
                 </tr>
                 <tr>
                   <td><strong>Print Collaterals</strong></td>
-                  <td>Uncoated Ivory interior + Dawn cover; Desk #E6E2D9 digital review backdrop</td>
+                  <td>Pocket <code>135&times;178mm</code> (margin <code>&gt;=10mm</code>, <code>14.5px</code> body) · A4 <code>210&times;297mm</code> (margin <code>&gt;=14mm</code>, <code>&lt;=220w/side</code>, <code>0.5pt</code> hairlines)</td>
                   <td><span class="surface-pattern-code">pocket-booklet-print</span><br><span class="surface-pattern-code">a4-swiss-spec-sheet</span></td>
-                  <td>Locked 135×178mm or 210×297mm ratio; Swiss hairline grids on A4 (zero web cards); 1-up legible desktop default.</td>
+                  <td>Locked physical ratios; zero web cards on A4 paper; 1-up default (&gt;=1400px spread); tune Swiss hairline rhythm &amp; orthographic scale.</td>
                 </tr>
                 <tr>
-                  <td><strong>Packaging</strong></td>
-                  <td>1200gsm rigid box wrapped in matte uncoated Ivory/Stone + Dawn interior tray reveal</td>
-                  <td><span class="surface-guideline-ref">— (see <code>guidelines/07-surface-packaging.md</code>)</span></td>
-                  <td>Front shows 2-piece system + B01 (&gt;=28mm); zero foam/plastic bags; recovery QR printed on the back of the unit.</td>
-                </tr>
-                <tr>
-                  <td><strong>Lamp (Tribe A)</strong></td>
-                  <td>Shared B01/Ivory/Dusk + subtle 24px blueprint grid; zero dreamy peach washes</td>
+                  <td><strong>Packaging &amp; Lamp</strong></td>
+                  <td>Box <code>1200gsm</code> Ivory/Stone + Dawn inner tray + B01 <code>&gt;=28mm</code> · Lamp <code>24px</code> blueprint grid + mono telemetry</td>
                   <td><span class="surface-pattern-code">lamp-maker-sheet</span></td>
-                  <td>Mandatory demo_only proof-tier banner (Prototype / Motion Studio / Simulator); zero preorder or open-hardware promises.</td>
+                  <td>Zero retail burst badges; honest 2-piece launch kit; Lamp carries mandatory <code>demo_only</code> proof-tier banner.</td>
                 </tr>
               </tbody>
             </table>
@@ -2841,7 +2841,7 @@ npm test</pre>
   <title>CAELUS.</title>
   <path fill="#F9F7F4" d="M162.86 124.87 A41.04 38 0 1 1 162.86 71.13 L154.73 78.61 A29.54 27.42 0 1 0 154.73 117.39 Z M202.95 62 H220.96 L240.25 134 H228.35 L211.96 72.83 L195.57 134 H183.66 Z M262.61 62 H318.61 V72.58 H274.11 V91.27 H307.41 V101.85 H274.11 V123.42 H318.61 V134 H262.61 Z M344.61 62 H356.11 V123.42 H391.61 V134 H344.61 Z M410.85 62 H422.35 V103.5 A21 21 0 0 0 464.35 103.5 V62 H475.85 V103.5 A32.5 32.5 0 0 1 410.85 103.5 Z M553.5 70.79 A28 21.59 0 1 0 529.25 103.17 A18.5 11.24 0 1 1 513.23 120.03 L503.27 125.21 A30 21.59 0 1 0 529.25 92.83 A16.5 11.24 0 1 1 543.54 75.97 Z M568.12 127.87 A7.13 7.13 0 1 1 582.38 127.87 A7.13 7.13 0 1 1 568.12 127.87 Z"/>
 </svg>
-            <p class="footer-lead">Caelus Official Brand &amp; Visual Identity System (v1.2.0). Self-hosted offline fonts, canonical OKLCH/Hex/CMYK &amp; Light/Dark tokens, <code>@caelus/brand/react</code> primitives, and multi-surface design guardrails.</p>
+            <p class="footer-lead">Caelus Official Brand &amp; Visual Identity System (v1.3.0). Formal Design System Specs (<code>brand_get_spec</code>), drop-in <code>components.css</code>, Light/Dark tokens, <code>@caelus/brand/react</code> primitives, starter templates, and evaluator guardrails.</p>
           </div>
           <div>
             <h3 class="footer-col-head">Guide Sections</h3>

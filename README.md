@@ -1,6 +1,6 @@
-# Caelus Brand & Visual Identity System (`@caelus/brand` · v1.2.0)
+# Caelus Brand & Visual Identity System (`@caelus/brand` · v1.3.0)
 
-> **Single source of truth** for Caelus visual identity across websites, offline Local Web UI, unified one-button Light (`Circadian Liquid Glass`) ↔ Dark (`Nocturnal Velvet`) React Software UI/UX (`@caelus/brand/react`), executive briefs, Swiss print collaterals, retail packaging, and the Caelus Lamp (`Tribe A`) workbench dialect.
+> **Single source of truth** implementing Caelus's three-layer production model: **Design System Spec (`specs/*.json` + `tokens/components.css`) + Canonical Starter Templates (`patterns/*`) + Aesthetics-Based Micro-Tuning (`aesthetic_levers`) → Evaluator Loop (`brand_audit` + 3-Seat Panel)**.
 
 - **Live Visual Guide:** Open [`docs/index.html`](./docs/index.html) locally or via GitHub Pages (`https://yanghao-sun.github.io/caelus-brand/`) — 100% self-contained, zero external CDNs.
 - **Locked Master Wordmark:** **`B01 · Flagship Balanced`** (`logos/caelus-b01-master.svg`, `6.1875:1`, crossbar-less sky-arch `Λ` + orbital period `.`).
@@ -23,9 +23,13 @@ caelus-brand/
 │   ├── caelus-b01-black.svg        # Monochrome (#111111) for laser-etch / regulatory marks
 │   ├── caelus-b01-monogram.svg     # 128×128 square monogram for favicons & <88px targets
 │   └── usage.md                    # Clear-space (0.5× H), min sizes (88px / 18mm), color locks
+├── specs/                          # Machine-readable Design System Specifications (queried via brand_get_spec)
+│   ├── foundations.json            # 4px grid, concentric radius ladder, 6-tier glass opacity/blur, z-index, 8 states
+│   └── surfaces.json               # Per-surface numeric matrices (app_mobile, app_desktop, website, brief, pocket, A4, packaging, lamp)
 ├── tokens/
-│   ├── tokens.css                  # Canonical :root CSS vars (Hex + OKLCH), --caelus-scrim, .caelus-range & .caelus-scrubber-wrap
-│   ├── tokens.json                 # W3C Design Tokens JSON (Circadian Sky, Ink, Semantic, CMF, Scale)
+│   ├── tokens.css                  # Canonical :root Light/Dark CSS vars (OKLCH+Hex), input borders, reduced-transparency fallback
+│   ├── components.css              # Drop-in surface component recipes (.caelus-tile, .caelus-floating-nav, .caelus-pill, .caelus-btn-*)
+│   ├── tokens.json                 # W3C Design Tokens JSON (Circadian Sky, Ink, Kelvin, Light/Dark Themes, CMF, Scale)
 │   ├── tailwind.preset.js          # Drop-in Tailwind CSS preset mapped to --caelus-* vars
 │   └── print-cmyk.json             # Uncoated FOGRA39/GRACoL CMYK values, paper stocks & trim geometry
 ├── react/                          # Zero-build ESM React primitives ("use client" + index.d.ts)

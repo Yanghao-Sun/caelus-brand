@@ -1,0 +1,217 @@
+{
+  "version": "1.3.0",
+  "surfaces": {
+    "app_mobile": {
+      "title": "Mobile Companion / PWA (390×844 primary, 375×812 min)",
+      "theme_modes": ["light (Circadian Liquid Glass)", "dark (Nocturnal Velvet #101824)", "auto (prefers-color-scheme)"],
+      "css_imports": ["@caelus/brand/fonts-embedded.css", "@caelus/brand/tokens.css", "@caelus/brand/components.css"],
+      "starter_pattern": "react-mobile-companion",
+      "typography": {
+        "screen_title_h1": { "size": "24px", "weight": 400, "line_height": 1.15, "tracking": "-0.02em", "audit_bounds_px": [20, 30] },
+        "screen_subtitle": { "size": "13px", "weight": 400, "line_height": 1.4, "color": "--caelus-ink-2" },
+        "section_label_h2": { "size": "12px", "weight": 600, "line_height": 1.3, "color": "--caelus-ink-2" },
+        "tile_title": { "size": "14px", "weight": 500, "line_height": 1.2 },
+        "mono_readout": { "size": "12px", "weight": 400, "font": "IBM Plex Mono", "tabular_nums": true },
+        "micro_label_nav": { "size": "11px", "weight": 500, "line_height": 1.2, "min_px": 11 }
+      },
+      "layout": {
+        "horizontal_padding_px": 16,
+        "section_gap_px": 16,
+        "tile_grid_cols": 2,
+        "tile_grid_gap_px": 12,
+        "scene_grid_cols": 4,
+        "scene_grid_gap_px": 8,
+        "scroll_bottom_clearance_px": 128,
+        "safe_area_top": "max(12px, env(safe-area-inset-top))",
+        "safe_area_bottom": "env(safe-area-inset-bottom)"
+      },
+      "components": {
+        "top_bar": { "class": ".caelus-top-bar", "logo_height_px": 15, "controls": ["CaelusThemeToggle(icon, 44x44)", "1x CaelusStatusPill"], "glass_tier": 4 },
+        "voice_capsule": { "class": ".caelus-glass-card", "radius_px": 22, "padding": "10px 14px", "hardware_dot_px": 7, "role": "Mandatory Home hardware anchor" },
+        "room_pill": { "class": ".caelus-pill", "min_height_px": 44, "padding_x_px": 14, "radius_px": 999, "bleed": "-mx-4 px-4" },
+        "scene_chip": { "class": ".caelus-scene-chip", "min_height_px": 58, "radius_px": 16, "icon_px": 17 },
+        "device_tile": { "class": ".caelus-tile", "min_height_px": 154, "padding_px": 14, "radius_px": 22, "orb_px": 44, "chevron_hit_px": 44, "inline_rail_track_px": 7, "glass_tier": "2 (off) / 3 (on)" },
+        "floating_nav": { "class": ".caelus-floating-nav", "max_tabs": 4, "tab_min_height_px": 48, "inset_x_px": 16, "bottom_px": 16, "radius_px": 999, "padding_px": 4, "fade_mask_height_px": 108, "glass_tier": 4 },
+        "bottom_sheet": { "component": "CaelusDrawer(side='bottom')", "top_radius_px": 24, "max_height": "86%", "hero_control": "CaelusRotaryDial(208px)", "glass_tier": 5 }
+      },
+      "invariants": [
+        "One connectivity pill per viewport.",
+        "One-button Light <-> Dark theme toggle flips via data-caelus-theme with zero remount.",
+        "Direct on-tile dimming on lights/curtains; 270-degree CaelusRotaryDial in Bottom Sheet.",
+        "Hardware Aqua strictly on Caelus Hub / Voice Module telemetry; never on Tuya/WhatsApp.",
+        "Mandatory scroll reset on tab change; zero demo toggles inside [data-product-shell]."
+      ],
+      "aesthetic_levers": [
+        "Circadian sky tinting per scene (Morning Dawn-Sky vs. Focus Mist vs. Evening Candlelight).",
+        "Ordering and grouping of rooms/scenes/cards for specific home configurations.",
+        "Optional ambient status copy cadence (calm, terse, zero marketing pitch)."
+      ]
+    },
+    "app_desktop": {
+      "title": "Desktop Agent Hub Web Console & Local LAN Web UI (1024–1440px, responsive down to 375px)",
+      "theme_modes": ["light (Circadian Daylight / Porcelain)", "dark (Nocturnal Velvet #101824)"],
+      "css_imports": ["@caelus/brand/fonts-embedded.css", "@caelus/brand/tokens.css", "@caelus/brand/components.css"],
+      "starter_pattern": "react-hub-console",
+      "typography": {
+        "view_title_h1": { "size": "24px–26px", "weight": 400, "line_height": 1.2, "tracking": "-0.02em", "audit_bounds_px": [22, 32] },
+        "inline_summary_mono": { "size": "12px", "weight": 400, "font": "IBM Plex Mono", "tabular_nums": true },
+        "card_title_h2": { "size": "15px", "weight": 500, "line_height": 1.3 },
+        "body_and_nav": { "size": "14px", "weight": 400, "line_height": 1.5 },
+        "table_head": { "size": "12px", "weight": 500, "case": "sentence-case (never tracked uppercase)" },
+        "metadata_mono": { "size": "11px–12px", "font": "IBM Plex Mono", "tabular_nums": true }
+      },
+      "layout": {
+        "sidebar_width_px": 236,
+        "sidebar_collapse_below_px": 1024,
+        "workspace_max_width_px": 1100,
+        "workspace_padding_x_desktop_px": 40,
+        "workspace_padding_x_mobile_px": 20,
+        "device_grid_cols": "1 (mobile) / 2 (md+)",
+        "device_grid_gap_px": 16,
+        "inspector_drawer_width_px": 420
+      },
+      "components": {
+        "sidebar_nav_item": { "min_height_px": 44, "radius_px": 10, "padding_x_px": 12, "single_line": true },
+        "top_header": { "class": ".caelus-console-header", "fade_height_px": 140, "controls": ["CaelusThemeToggle(pill)", "1x CaelusStatusPill"] },
+        "search_input": { "class": ".caelus-input", "height_px": 46, "radius_px": 10, "border": "--caelus-input-border (>=3:1 WCAG 1.4.11)" },
+        "device_card": { "radius_px": 16, "padding_px": 20, "scrubber_height_px": 44, "scrubber_radius_px": 14, "tone": "warm | soft | day | curtain" },
+        "inspector_drawer": { "component": "CaelusDrawer(side='right')", "width_px": 420, "hero_control": "CaelusRotaryDial(208px)" },
+        "operational_table": { "class": ".caelus-hairline-table", "row_min_height_px": 48, "borders": "horizontal 1px --caelus-border-subtle only" }
+      },
+      "invariants": [
+        "Calm Stone (Light) / Velvet (Dark) left rail — never stark black B2B admin chrome.",
+        "Single connectivity pill per viewport; zero duplicated sidebar+header pills.",
+        "WCAG 1.4.11 >= 3:1 input/select borders in both Light and Dark.",
+        "Zero demo/simulation toggles inside [data-product-shell]."
+      ],
+      "aesthetic_levers": [
+        "Density adjustments per operational view (2-col room tiles vs. full-width hairline bridge/activity tables).",
+        "Subtle header wash height (120–160px) and card breathing room.",
+        "Choice of inline volumetric scrubber on desktop cards vs. rotary dial inside the Inspector Drawer."
+      ]
+    },
+    "website": {
+      "title": "Brand Storefront & Campaign Landing Pages",
+      "starter_pattern": "daylight-envelope-page",
+      "typography": {
+        "display_hero_h1": { "size": "clamp(2.25rem, 3.2vw + 0.85rem, 3.5rem)", "weight": 300, "line_height": 1.12, "tracking": "-0.02em", "audit_bounds_px": [32, 64] },
+        "section_head_h2": { "size": "clamp(1.75rem, 2.2vw + 0.85rem, 2.5rem)", "weight": 400, "line_height": 1.2, "tracking": "-0.015em" },
+        "card_title_h3": { "size": "clamp(1.25rem, 0.8vw + 0.95rem, 1.5rem)", "weight": 500, "line_height": 1.3 },
+        "body": { "size": "16px", "weight": 400, "line_height": 1.6, "measure_ch": [45, 70] },
+        "kicker": { "size": "13px", "weight": 600, "case": "sentence-case", "color": "--caelus-accent" }
+      },
+      "layout": {
+        "container_max_px": 1280,
+        "gutter_px": { "desktop": 48, "tablet": 24, "mobile": 16 },
+        "nav_height_px": 68,
+        "envelope_wash_height_px": 460,
+        "card_radius_px": [24, 28],
+        "max_consecutive_card_grids": 2
+      },
+      "invariants": [
+        "Transparent sticky nav at scrollY=0 over Dawn wash; frosted Ivory after scrollY > 12px.",
+        "Night footer (#162344) muted text >= #A9B5CE (>= 7:1 contrast); zero dead # legal links.",
+        "Zero sandbox prices ($149/$279/$39-$89/$4.99/$9.99) and zero HUB-P5 claims.",
+        "Human-scale hardware photography (>= 48px visible object) with directional Dusk scrim under white text."
+      ],
+      "aesthetic_levers": [
+        "Editorial rhythm alternation (full-bleed photography, borderless hairline tables, numbered 01/02/03 steps, live product preview).",
+        "Hero framing, photographic art direction, and Dawn-to-Ivory-to-Night pacing."
+      ]
+    },
+    "brief_report": {
+      "title": "Executive Decision Briefs & Interactive Playbooks",
+      "starter_pattern": "ceo-chapter-brief",
+      "typography": {
+        "chapter_h1": { "size": "clamp(2rem, 2.8vw + 0.8rem, 3rem)", "weight": 300, "line_height": 1.14 },
+        "section_h2": { "size": "clamp(1.5rem, 1.8vw + 0.8rem, 2.25rem)", "weight": 400, "line_height": 1.22 },
+        "body": { "size": "16px", "weight": 400, "line_height": 1.6 },
+        "kpi_mono": { "font": "IBM Plex Mono", "tabular_nums": true }
+      },
+      "layout": {
+        "chapter_height_desktop": "100svh",
+        "scroll_snap": "y proximity",
+        "container_editorial_px": 1160,
+        "chapter_rail_min_viewport_px": 1200,
+        "card_radius_px": 16,
+        "hero_word_budget_max": 90,
+        "scrollytelling_beat_words_max": 35
+      },
+      "invariants": [
+        "Strict 3-tone data viz: Dusk #1F3056, Sandbar #EAE6DF, Launch Brick #A1462A (milestones/overruns only).",
+        "Unambiguous dates (Feb 4 / 2月4日) and explicit BJT (UTC+8) timestamps.",
+        "Zero inner chart horizontal scrollbars on desktop; deep ledgers collapsed into <details>."
+      ],
+      "aesthetic_levers": [
+        "Chapter visual signature (waterfall bar, interactive slider sandbox, pinned scrollytelling beat).",
+        "Alternating Ivory / Warm Stone chapter bands and Dawn opening wash weight."
+      ]
+    },
+    "collateral_pocket": {
+      "title": "Pocket Quick-Start Booklet (135 × 178mm Saddle-Stitch)",
+      "starter_pattern": "pocket-booklet-print",
+      "physical_mm": { "width": 135, "height": 178, "aspect_ratio": 0.7584, "bleed_mm": 3, "safe_margin_min_mm": 10 },
+      "typography": {
+        "page_title": { "size": "22px (16.5pt)", "weight": 400, "line_height": 1.2 },
+        "step_kicker": { "size": "12px (9pt)", "weight": 600, "color": "--caelus-accent" },
+        "body": { "size": "14.5px (10.5pt)", "weight": 400, "line_height": 1.55 },
+        "folio_mono": { "size": "11px (8.5pt)", "font": "IBM Plex Mono", "tracking": "0.08em" }
+      },
+      "invariants": [
+        "Locked 135/178 aspect ratio (zero elastic height drift across pages).",
+        "Text-free Dusk line art with mix-blend-mode: multiply so EN/ZH share identical art.",
+        "True alpha cutouts on Dawn cover — zero grey rectangular photo seams or radial vignette halos."
+      ],
+      "aesthetic_levers": [
+        "Step pacing, breathing space around hardware line art, and bilingual typographic balance."
+      ]
+    },
+    "collateral_a4": {
+      "title": "Swiss-Grid A4 Fact Sheet & Trade-Show Spec Sheet (210 × 297mm)",
+      "starter_pattern": "a4-swiss-spec-sheet",
+      "physical_mm": { "width": 210, "height": 297, "aspect_ratio": 0.7071, "safe_margin_min_mm": 14, "max_columns": 2, "max_words_per_side": 220 },
+      "typography": {
+        "headline": { "size": "28px–34px (22–26pt)", "weight": 300, "line_height": 1.14 },
+        "section_head": { "size": "14px (10.5pt)", "weight": 600 },
+        "body": { "size": "13px–14px (>=9pt print)", "weight": 400, "line_height": 1.5 },
+        "spec_table_mono": { "size": "11px–12px (>=8.5pt print)", "font": "IBM Plex Mono", "tabular_nums": true }
+      },
+      "invariants": [
+        "Zero rounded web cards, drop-shadow boxes, clickable pills, or 4-sided headline boxes on print paper.",
+        "0.5pt Dusk hairlines directly on warm uncoated Ivory paper (>= 30% composed open whitespace).",
+        "Default screen reader to 1-Up; enable Side-by-Side Spread ONLY at >= 1400px viewport.",
+        "Never print fake decorative QR patterns — use honest hairline [QR TBD] until official URL locks."
+      ],
+      "aesthetic_levers": [
+        "Swiss hairline rhythm, orthographic hardware elevation scale, and typographic proportion."
+      ]
+    },
+    "packaging": {
+      "title": "Retail Rigid Box, Interior Tray & Inserts",
+      "materials": {
+        "outer_wrap": "140gsm soft-touch uncoated Ivory or Warm Stone over 1200gsm greyboard",
+        "logo_finish": "Matte Dusk (#1F3056, C88 M72 Y24 K34) soy ink or subtle blind deboss B01 (>= 18mm wide)",
+        "interior_reveal": "Dawn (#FFE3CC) inner tray wash beneath matte lid"
+      },
+      "invariants": [
+        "Zero retail supermarket burst badges, shiny spot-UV tech clichés, or unapproved claims.",
+        "Keep hardware photography/line-art faithful to the 2-piece launch kit (pure-gateway Hub + Gen-1 Screened Wall Voice Module)."
+      ],
+      "aesthetic_levers": [
+        "Unboxing reveal sequence, blind-deboss quietness, and sleeve proportion."
+      ]
+    },
+    "lamp_maker": {
+      "title": "Caelus Lamp (Tribe A — Makers) Workbench Dialect",
+      "starter_pattern": "lamp-maker-sheet",
+      "invariants": [
+        "Share B01 wordmark + Ivory/Dusk foundation, shifted into crisp architectural blueprint/mono telemetry register.",
+        "Mandatory proof-tier disclosure (demo_only / sim_or_render_only) — never imply open retail preorders or SDK/MCP Store guarantees.",
+        "Never conflate Lamp articulated 5-axis motion with Hub Tribe B messaging."
+      ],
+      "aesthetic_levers": [
+        "Subtle architectural blueprint grid density, schematic callouts, and maker-grade telemetry tables."
+      ]
+    }
+  }
+}

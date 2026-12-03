@@ -1,5 +1,5 @@
 {
-  "version": "1.2.0",
+  "version": "1.3.0",
   "color_profile": "FOGRA39 / GRACoL Uncoated (verify proof drawdowns on warm uncoated stock)",
   "swatches": {
     "dusk_ink": { "hex": "#1F3056", "cmyk": "C88 M72 Y24 K34", "pantone_approx": "PMS 534 U / 2955 U", "role": "Primary text, B01 wordmark, technical line art, QR codes" },

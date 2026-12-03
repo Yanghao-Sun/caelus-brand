@@ -693,6 +693,25 @@ export async function auditRender({ target, surface = "website", external = true
             }
           }
 
+          // Per-surface typography scale & canonical radius ladder telemetry (SPEC-01 / SPEC-02)
+          const visibleH1Sizes = [...document.querySelectorAll('h1')]
+            .filter((el) => {
+              const r = el.getBoundingClientRect();
+              return r.width > 4 && r.height > 4 && getComputedStyle(el).visibility !== 'hidden';
+            })
+            .map((el) => Number(parseFloat(getComputedStyle(el).fontSize).toFixed(1)));
+          const CANON_RADII = [0, 6, 8, 10, 12, 14, 16, 18, 20, 22, 24, 28, 30, 32, 34, 38];
+          const offLadderCards = [];
+          for (const card of document.querySelectorAll('article, .caelus-tile, .caelus-glass-card, .caelus-card')) {
+            const r = card.getBoundingClientRect();
+            if (r.width < 80 || r.height < 60) continue;
+            const rad = Math.round(parseFloat(getComputedStyle(card).borderTopLeftRadius) || 0);
+            if (rad > 0 && rad < 900 && !CANON_RADII.includes(rad)) {
+              offLadderCards.push({ cls: card.className.toString().slice(0, 32), rad });
+              if (offLadderCards.length >= 4) break;
+            }
+          }
+
           let stickyOccludedHeading = null;
           const stickyHeader = [...document.querySelectorAll('header')].find(h => {
             const pos = getComputedStyle(h).position;
@@ -764,6 +783,8 @@ export async function auditRender({ target, surface = "website", external = true
             smallTargets,
             visibleLivePills,
             visibleH1Count,
+            visibleH1Sizes,
+            offLadderCards,
             outOfRangeSliders,
             lowInputBorders,
             stickyOccludedHeading,
@@ -896,6 +917,23 @@ export async function auditRender({ target, surface = "website", external = true
           severity: "WARN",
           rule: "UX-04",
           message: "No visible semantic `<h1>` heading at mobile-375 viewport.",
+        });
+      }
+      if (surface === "product_ui" && vp.tag === "mobile-375" && m.visibleH1Sizes?.length > 0) {
+        const out = m.visibleH1Sizes.filter((px) => px < 20 || px > 32);
+        if (out.length > 0) {
+          findings.push({
+            severity: "WARN",
+            rule: "SPEC-01",
+            message: `Mobile product_ui <h1> size (${out.join("px, ")}px) outside canonical App UI spec bounds (20–32px; target 24px).`,
+          });
+        }
+      }
+      if (surface === "product_ui" && vp.tag === "desktop-1440" && m.offLadderCards?.length > 0) {
+        findings.push({
+          severity: "WARN",
+          rule: "SPEC-02",
+          message: `Card/tile border-radius off canonical Caelus radius ladder: ${m.offLadderCards.map((x) => `${x.cls} (${x.rad}px)`).join("; ")}.`,
         });
       }
       if (surface === "product_ui" && m.stickyOccludedHeading) {

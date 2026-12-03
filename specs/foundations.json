@@ -1,0 +1,142 @@
+{
+  "version": "1.3.0",
+  "system": "Caelus Brand & Visual Identity System",
+  "production_model": {
+    "formula": "Design System Spec (规范) + Starter Template (模板) + Aesthetics-Based Micro-Tuning (审美微调) -> Evaluator Loop",
+    "layers": [
+      {
+        "layer": "1_spec",
+        "role": "Systemic & universal grammar (tokens, per-surface numeric anatomy, glass/elevation ladder, concentric radii, 8-state controls, truth guardrails). Ensures brand alignment even on brand-new layouts with no existing template."
+      },
+      {
+        "layer": "2_template",
+        "role": "Concrete, fast structural starting points (patterns/*). Eliminates blank-canvas guesswork for recurring surfaces without forcing blind copy-paste."
+      },
+      {
+        "layer": "3_aesthetic_tuning",
+        "role": "Intentional art-direction micro-tuning within each surface's declared aesthetic_levers (crop, visual anchor, atmospheric balance, whitespace rhythm, copy cadence) so work stays alive and tailored — never stiff or cookie-cutter."
+      },
+      {
+        "layer": "4_evaluators",
+        "role": "Layer-0 brand_audit enforces mechanical Spec invariants; 3-Seat Panel (evaluator-brand, evaluator-writer, cross-model evaluator-outsider) grades brand fidelity, message clarity, and aesthetic aliveness."
+      }
+    ]
+  },
+  "spacing_grid": {
+    "base_unit_px": 4,
+    "scale_px": [4, 8, 12, 16, 20, 24, 32, 40, 48, 64, 96],
+    "token_map": {
+      "2xs": "4px",
+      "xs": "8px",
+      "sm": "12px",
+      "md": "16px",
+      "lg": "24px",
+      "xl": "40px",
+      "2xl": "64px",
+      "3xl": "96px"
+    },
+    "rule": "Use gap for sibling spacing and margin only to break flow; allow at most 3 optical micro-nudges per screen."
+  },
+  "radius_ladder": {
+    "concentric_rule": "innerRadius = Math.max(4, outerRadius - padding)",
+    "tokens_px": {
+      "xs_badge_chip": 6,
+      "sm_input_button": 10,
+      "badge_icon_tile": 12,
+      "scrubber_well": 14,
+      "md_card_scene": 16,
+      "app_tile": 22,
+      "lg_sheet_card": 24,
+      "xl_storefront_card": 28,
+      "phone_preview_frame": 38,
+      "pill_cta_capsule": 999
+    },
+    "prohibited_combos": [
+      "Never combine border-top >= 2px solid with border-radius >= 8px (corner-horn defect).",
+      "Never place rounded web cards (radius >= 12px + shadow) on A4 Swiss print paper."
+    ]
+  },
+  "glass_and_elevation_tiers": {
+    "note": "Optical glass is ONLY valid over a living atmospheric backdrop (Circadian Sky in Light; Nocturnal Velvet horizon in Dark). Under prefers-reduced-transparency: reduce, all tiers degrade automatically to solid matte porcelain (Light) or solid velvet (Dark).",
+    "tiers": [
+      {
+        "tier": 0,
+        "name": "Atmosphere Canvas",
+        "light": { "bg": "linear/radial Dawn #EBCBB7 -> Ivory #F4EFE9 -> Mist #D4DFEC", "blur": "none" },
+        "dark": { "bg": "linear/radial #142036 -> #101824 OLED -> #0C131F + warm amber horizon", "blur": "none" }
+      },
+      {
+        "tier": 1,
+        "name": "Recessed Well / Track / Disabled Card",
+        "light": { "bg": "rgba(244, 239, 233, 0.56)", "opacity": 0.56, "blur": "none", "border": "rgba(31, 48, 86, 0.12)" },
+        "dark": { "bg": "rgba(19, 29, 46, 0.78)", "opacity": 0.78, "blur": "none", "border": "rgba(244, 241, 236, 0.11)" }
+      },
+      {
+        "tier": 2,
+        "name": "Resting Glass Card / Tile / Pill",
+        "light": { "bg": "rgba(255, 253, 250, 0.62)", "opacity": 0.62, "blur": "24px saturate(1.45)", "specular_top": "rgba(255, 255, 255, 0.84)", "border": "rgba(31, 48, 86, 0.14)" },
+        "dark": { "bg": "rgba(22, 33, 52, 0.82)", "opacity": 0.82, "blur": "24px saturate(1.30)", "specular_top": "rgba(244, 241, 236, 0.16)", "border": "rgba(244, 241, 236, 0.12)" }
+      },
+      {
+        "tier": 3,
+        "name": "Active / Illuminated Tile / Raised Surface",
+        "light": { "bg": "rgba(255, 253, 250, 0.82) + Kelvin light wash", "opacity": 0.82, "blur": "24px saturate(1.45)", "border": "rgba(31, 48, 86, 0.24)" },
+        "dark": { "bg": "rgba(28, 41, 64, 0.90) + warm 2700K/3500K/4500K wash", "opacity": 0.90, "blur": "24px saturate(1.30)", "border": "rgba(244, 241, 236, 0.24)" }
+      },
+      {
+        "tier": 4,
+        "name": "Sticky Header & Floating Bottom Capsule",
+        "light": { "bg": "rgba(252, 250, 247, 0.80)", "opacity": 0.80, "blur": "22px–28px saturate(1.55)", "border": "rgba(31, 48, 86, 0.24)", "shadow": "--caelus-glass-shadow-float" },
+        "dark": { "bg": "rgba(20, 30, 48, 0.84)", "opacity": 0.84, "blur": "22px–28px saturate(1.35)", "border": "rgba(244, 241, 236, 0.24)", "shadow": "--caelus-glass-shadow-float" }
+      },
+      {
+        "tier": 5,
+        "name": "Bottom Sheet / Inspector Drawer / Confirmation Modal",
+        "light": { "bg": "rgba(252, 250, 247, 0.92)", "opacity": 0.92, "blur": "28px saturate(1.45)", "scrim": "rgba(22, 35, 68, 0.30)" },
+        "dark": { "bg": "rgba(18, 27, 43, 0.95)", "opacity": 0.95, "blur": "28px saturate(1.30)", "scrim": "rgba(4, 8, 16, 0.62)" }
+      }
+    ]
+  },
+  "z_index_strata": {
+    "base": 0,
+    "raised_tile_content": 10,
+    "sticky_header_and_fade": 20,
+    "floating_nav_capsule": 30,
+    "studio_preview_harness": 40,
+    "toast_live_region": 55,
+    "drawer_and_bottom_sheet": 60,
+    "destructive_modal": 70,
+    "tooltip_popover": 80
+  },
+  "iconography": {
+    "stroke_width_px": 1.5,
+    "linecap": "round",
+    "linejoin": "round",
+    "sizes_px": {
+      "inline_meta": 14,
+      "button_and_list": 16,
+      "nav_and_scene": 18,
+      "tile_power_orb": 19,
+      "empty_state": 24
+    },
+    "rules": [
+      "Zero emojis used as UI icons.",
+      "Active warm/soft amber orbs MUST use dark ink (#1D2538 / #18120B, >7:1 contrast), never white-on-amber."
+    ]
+  },
+  "interaction_states": {
+    "touch_target_min_px": 44,
+    "input_border_contrast_min": 3.0,
+    "text_contrast_aa_min": 4.5,
+    "states": {
+      "default": "Token surface + hairline border",
+      "hover": "Single subtle contrast lift or tonal background shift (220ms --caelus-ease)",
+      "focus_visible": "Instant 2px solid var(--caelus-focus), outline-offset: 2px (never animated)",
+      "active": "Tactile micro-press transform: scale(0.975) at 120ms --caelus-ease (.caelus-press)",
+      "disabled": "opacity: 0.48, cursor: not-allowed, native disabled attribute",
+      "loading": "Shape-matched skeleton or calm inline spinner after 200ms",
+      "error": "--caelus-danger-bg / --caelus-danger-ink / --caelus-danger-border with concrete next step",
+      "success": "Silent Success — visible state updates require zero toast; reserve toasts for offline blocks, exports, or invisible side-effects"
+    }
+  }
+}
