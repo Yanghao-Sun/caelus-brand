@@ -25,8 +25,8 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 14px;
-  padding: 20px 24px 24px;
+  gap: 12px;
+  padding: 16px 24px 20px;
   background: var(--caelus-night);
   color: var(--caelus-ink);
 }
@@ -42,7 +42,7 @@
   background: var(--caelus-ivory);
   color: var(--caelus-ink);
   border-radius: 0;
-  box-shadow: var(--caelus-shadow-lg);
+  box-shadow: var(--caelus-shadow-lift);
 }
 .caelus-slide.is-active { display: flex; }
 .caelus-slide.tone-dawn {
@@ -52,6 +52,7 @@
 .caelus-slide.tone-night {
   background: var(--caelus-night);
   color: var(--caelus-ink-on-dark);
+  outline: 1px solid var(--caelus-border-on-dark);
 }
 .caelus-slide-head {
   display: flex;
@@ -107,6 +108,11 @@
   color: var(--caelus-dusk);
   border-color: var(--caelus-ivory);
 }
+.caelus-deck-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+  pointer-events: none;
+}
 @media (max-width: 960px) {
   .caelus-deck-stage { padding: 0; gap: 0; background: var(--caelus-ivory); }
   .caelus-slide {
@@ -122,9 +128,10 @@
   .caelus-deck-bar { display: none; }
 }
 @media print {
-  @page { size: 297mm 167mm; margin: 0; }
+  @page caelus-keynote { size: 297mm 167mm; margin: 0; }
   .caelus-deck-stage { display: block; padding: 0; background: var(--caelus-ivory); }
   .caelus-slide {
+    page: caelus-keynote;
     display: flex !important;
     width: 297mm;
     height: 167mm;
@@ -224,6 +231,11 @@
   color: var(--caelus-danger-ink);
   border-color: var(--caelus-danger-border);
 }
+.caelus-callout.is-dawn {
+  background: var(--caelus-dawn-soft);
+  color: var(--caelus-ink);
+  border-color: var(--caelus-warn-border);
+}
 
 .caelus-action-dock {
   background: var(--caelus-glass-bar);
@@ -308,6 +320,7 @@
 .caelus-badge.is-warn { background: var(--caelus-warn-bg); color: var(--caelus-warn-ink); }
 .caelus-badge.is-danger { background: var(--caelus-danger-bg); color: var(--caelus-danger-ink); }
 .caelus-badge.is-info { background: var(--caelus-stone); color: var(--caelus-ink-2); }
+.caelus-badge.is-primary { background: var(--caelus-btn-primary-bg); color: var(--caelus-btn-primary-ink); }
 .caelus-progress-track {
   width: 100%;
   height: 6px;
@@ -322,6 +335,11 @@
   background: var(--caelus-btn-primary-bg);
   transform-origin: left center;
   transition: transform var(--caelus-dur-medium) var(--caelus-ease);
+}
+@media (min-width: 1024px) {
+  .caelus-console-shell {
+    background: linear-gradient(90deg, var(--caelus-stone) 236px, var(--caelus-ivory) 236px);
+  }
 }
 @media (max-width: 1023px) {
   .caelus-console-shell { grid-template-columns: 1fr; }
@@ -404,7 +422,7 @@
 /* Direct On-Tile Horizontal Dimmer / Curtain Scrub Rail */
 .caelus-inline-rail {
   position: relative;
-  height: 28px;
+  min-height: 44px;
   display: flex;
   align-items: center;
   touch-action: none;
@@ -496,29 +514,42 @@
 }
 
 /* Canonical Action Button Hierarchy (44px+ hit targets) */
+.caelus-btn-primary,
+.caelus-btn-secondary,
+.caelus-btn-ghost,
+.caelus-btn-danger {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 18px;
+  border-radius: var(--caelus-radius-pill);
+  font-family: inherit;
+  font-size: 0.875rem;
+  font-weight: 500;
+  text-decoration: none;
+  cursor: pointer;
+}
 .caelus-btn-primary {
   background: var(--caelus-btn-primary-bg);
   color: var(--caelus-btn-primary-ink);
   border: 1px solid var(--caelus-btn-primary-bg);
-  border-radius: var(--caelus-radius-pill);
 }
 .caelus-btn-secondary {
   background: var(--caelus-glass-bg-strong);
   color: var(--caelus-ink);
   border: 1px solid var(--caelus-glass-border-strong);
-  border-radius: var(--caelus-radius-pill);
 }
 .caelus-btn-ghost {
   background: transparent;
   color: var(--caelus-ink-2);
   border: 1px solid transparent;
-  border-radius: var(--caelus-radius-pill);
 }
 .caelus-btn-danger {
   background: var(--caelus-danger-bg);
   color: var(--caelus-danger-ink);
   border: 1px solid var(--caelus-danger-border);
-  border-radius: var(--caelus-radius-pill);
 }
 
 /* Concentric Inner Icon Badges (12px inside 22px tiles) & Code Box */
@@ -561,11 +592,34 @@
   text-align: left;
   border-bottom: 1px solid var(--caelus-border-subtle);
 }
+.caelus-hairline-table td { vertical-align: top; }
+.caelus-hairline-table.is-compact th,
+.caelus-hairline-table.is-compact td { padding: 8px 10px; }
 .caelus-hairline-table th {
   font-size: 0.75rem;
   font-weight: 500;
   color: var(--caelus-ink-muted);
 }
+
+/* Collapsed Editorial Appendix (<details class="caelus-details">) */
+.caelus-details { border-top: 1px solid var(--caelus-border); border-bottom: 1px solid var(--caelus-border-subtle); }
+.caelus-details > summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 44px;
+  padding: 12px 0;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  color: var(--caelus-ink);
+  list-style: none;
+  cursor: pointer;
+}
+.caelus-details > summary::-webkit-details-marker { display: none; }
+.caelus-details > summary::after { content: "+"; font-family: var(--caelus-font-mono); font-size: 1rem; color: var(--caelus-ink-muted); }
+.caelus-details[open] > summary::after { content: "−"; }
+.caelus-details-body { padding: 4px 0 20px; }
 
 /* Gen-1 Screened Wall Voice Module OLED Display & Hardware Telemetry */
 .caelus-oled-strip,
@@ -607,6 +661,10 @@
   border-radius: var(--caelus-radius-pill);
   background: var(--caelus-hw-aqua);
 }
+.oled-telemetry-wave span:nth-child(1) { height: 6px; }
+.oled-telemetry-wave span:nth-child(2) { height: 12px; }
+.oled-telemetry-wave span:nth-child(3) { height: 9px; }
+.oled-telemetry-wave span:nth-child(4) { height: 5px; }
 
 /* Utility: clean hidden scrollbar for edge-to-edge mobile filter strips */
 .caelus-no-scrollbar {

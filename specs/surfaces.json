@@ -11,7 +11,7 @@
         "screen_subtitle": { "size": "13px", "weight": 400, "line_height": 1.4, "color": "--caelus-ink-2" },
         "section_label_h2": { "size": "12px", "weight": 600, "line_height": 1.3, "color": "--caelus-ink-2" },
         "tile_title": { "size": "14px", "weight": 500, "line_height": 1.2 },
-        "mono_readout": { "size": "12px", "weight": 400, "font": "IBM Plex Mono", "tabular_nums": true },
+        "mono_readout": { "size": "12px", "weight": 400, "font": "IBM Plex Mono", "tabular_nums": true, "restraint": "Numeric metrics, codes, IP/network telemetry, units, and timestamps ONLY — never multi-line prose or simple status text like 'Off'" },
         "micro_label_nav": { "size": "11px", "weight": 500, "line_height": 1.2, "min_px": 11 }
       },
       "layout": {
@@ -37,7 +37,8 @@
       "invariants": [
         "One connectivity pill per viewport.",
         "One-button Light <-> Dark theme toggle flips via data-caelus-theme with zero remount.",
-        "Direct on-tile dimming on lights/curtains; 270-degree CaelusRotaryDial in Bottom Sheet.",
+        "Direct on-tile dimming on lights/curtains; 270-degree CaelusRotaryDial in Bottom Sheet (never duplicate a visible linear slider for the same parameter in one sheet).",
+        "Enforce >= 128px bottom scroll clearance so cards never clip behind .caelus-floating-nav.",
         "Hardware Aqua strictly on Caelus Hub / Voice Module telemetry; never on Tuya/WhatsApp.",
         "Mandatory scroll reset on tab change; zero demo toggles inside [data-product-shell]."
       ],
@@ -58,7 +59,7 @@
         "card_title_h2": { "size": "15px", "weight": 500, "line_height": 1.3 },
         "body_and_nav": { "size": "14px", "weight": 400, "line_height": 1.5 },
         "table_head": { "size": "12px", "weight": 500, "case": "sentence-case (never tracked uppercase)" },
-        "metadata_mono": { "size": "11px–12px", "font": "IBM Plex Mono", "tabular_nums": true }
+        "metadata_mono": { "size": "11px–12px", "font": "IBM Plex Mono", "tabular_nums": true, "restraint": "Numeric metrics, codes, IPs, units, and timestamps ONLY — never prose sentences or simple status words like 'Off'" }
       },
       "layout": {
         "sidebar_width_px": 236,
@@ -80,6 +81,7 @@
       },
       "invariants": [
         "Calm Stone (Light) / Velvet (Dark) left rail — never stark black B2B admin chrome.",
+        "Above-the-fold live workspace first — never stack marketing disclaimers or oversized KPI cards above live controls/tables.",
         "Single connectivity pill per viewport; zero duplicated sidebar+header pills.",
         "WCAG 1.4.11 >= 3:1 input/select borders in both Light and Dark.",
         "Zero demo/simulation toggles inside [data-product-shell]."
@@ -131,7 +133,7 @@
         "chapter_h1": { "size": "clamp(2rem, 2.8vw + 0.8rem, 3rem)", "weight": 300, "line_height": 1.14 },
         "section_h2": { "size": "clamp(1.375rem, 1.8vw + 0.6rem, 2.125rem)", "weight": 400, "line_height": 1.22 },
         "body": { "size": "15.5px–16px", "weight": 400, "line_height": 1.6 },
-        "kpi_mono": { "font": "IBM Plex Mono", "tabular_nums": true }
+        "kpi_mono": { "font": "IBM Plex Mono", "tabular_nums": true, "restraint": "Numeric metrics, codes, units, dates/timestamps, and folios ONLY — never multi-line prose sentences or giant KPI noun phrases like '24 signals'" }
       },
       "layout": {
         "chapter_height_desktop": "100svh (scrollytelling_deck mode ONLY — never forced on analytical_report or one_page_memo)",
@@ -144,6 +146,7 @@
       },
       "invariants": [
         "Strict 3-tone data viz: Dusk #1F3056, Sandbar #EAE6DF, Launch Brick #A1462A (milestones/overruns only).",
+        "Anti-card-itis: let charts, quotes, and blocks sit directly on warm paper with whitespace and 1px hairlines instead of nested rounded SaaS cards.",
         "Unambiguous dates (Feb 4 / 2月4日) and explicit BJT (UTC+8) timestamps.",
         "Zero inner chart horizontal scrollbars on desktop; deep ledgers collapsed into <details>."
       ],
@@ -209,11 +212,12 @@
         "headline": { "size": "28px–34px (22–26pt)", "weight": 300, "line_height": 1.14 },
         "section_head": { "size": "14px (10.5pt)", "weight": 600 },
         "body": { "size": "13px–14px (>=9pt print)", "weight": 400, "line_height": 1.5 },
-        "spec_table_mono": { "size": "11px–12px (>=8.5pt print)", "font": "IBM Plex Mono", "tabular_nums": true }
+        "spec_table_mono": { "size": "11px–12px (>=8.5pt print)", "font": "IBM Plex Mono", "tabular_nums": true, "restraint": "Compact numbers, dimensions, electrical/radio units, codes, and folios ONLY — keep descriptive specs in Plus Jakarta Sans (13–14px)" }
       },
       "invariants": [
         "Zero rounded web cards, drop-shadow boxes, clickable pills, or 4-sided headline boxes on print paper.",
         "0.5pt Dusk hairlines directly on warm uncoated Ivory paper (>= 30% composed open whitespace).",
+        "Descriptive A4 specs stay in Plus Jakarta Sans; reserve IBM Plex Mono strictly for compact numbers/dimensions, units, codes, and folios.",
         "Default screen reader to 1-Up; enable Side-by-Side Spread ONLY at >= 1400px viewport.",
         "Never print fake decorative QR patterns — use honest hairline [QR TBD] until official URL locks."
       ],

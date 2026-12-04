@@ -129,6 +129,13 @@ function hasNonNegatedMatch(text, globalRe) {
   return null;
 }
 
+export function normalizeSurface(s) {
+  if (!s || s === "auto") return "website";
+  if (s === "app_mobile" || s === "app_desktop") return "product_ui";
+  if (s === "collateral_a4" || s === "collateral_pocket") return "collateral_print";
+  return s;
+}
+
 /**
  * Shared copy, truth, pricing, jargon, and software-UX text checks.
  * Runs statically on HTML AND again on hydrated `document.body.innerText` inside `auditRender()`
@@ -136,6 +143,7 @@ function hasNonNegatedMatch(text, globalRe) {
  */
 export function auditVisibleCopy({ visibleText = "", productShellText = null, surface = "website", external = true, add }) {
   if (!visibleText) return;
+  const normSurface = normalizeSurface(surface);
 
   if (EMOJI_ICON_RE.test(visibleText)) {
     add("WARN", "VI-11", "Unicode emoji detected in visible copy — use `1.5px` stroke SVG icons instead.");
@@ -145,7 +153,7 @@ export function auditVisibleCopy({ visibleText = "", productShellText = null, su
     add("FAIL", "COPY-02", `Internal prompt/layout meta-text leaked into visible copy: "${m[0]}".`);
   }
 
-  if (surface === "lamp_maker") {
+  if (normSurface === "lamp_maker") {
     if (!/(demo[_ ]only|prototype|motion studio|simulator|scripted)/i.test(visibleText)) {
       add("FAIL", "LAMP-01", "Caelus Lamp (`Tribe A`) surface MUST explicitly state its proof tier (`demo_only` / prototype / Motion Studio / simulator).");
     }
@@ -154,7 +162,7 @@ export function auditVisibleCopy({ visibleText = "", productShellText = null, su
     }
   }
 
-  if (external && surface !== "brief_report") {
+  if (external && normSurface !== "brief_report") {
     for (const p of HUB_P5_PATTERNS) {
       const hit = hasNonNegatedMatch(visibleText, p.re);
       if (hit) add("FAIL", "TRUTH-01", p.msg, `Matched: "${hit}"`);
@@ -170,7 +178,7 @@ export function auditVisibleCopy({ visibleText = "", productShellText = null, su
       const m = visibleText.match(GLOBAL_EN_CN_LEAK_RE);
       add("FAIL", "TRUTH-03", `Global EN market remit leakage detected ("${m[0]}") — keep CN/WeChat/RMB strictly off Global English external surfaces.`);
     }
-    if (surface === "website" || surface === "collateral_print") {
+    if (normSurface === "website" || normSurface === "collateral_print" || normSurface === "keynote") {
       const hardJargon = [...new Set(visibleText.match(CONSUMER_JARGON_HARD_RE) || [])];
       if (hardJargon.length > 0) {
         add("FAIL", "COPY-01", `Internal factory/ops jargon leaked into external ${surface}: ${hardJargon.join(", ")}. Translate into plain human language.`);
@@ -180,7 +188,7 @@ export function auditVisibleCopy({ visibleText = "", productShellText = null, su
         add("WARN", "COPY-01", `Technical/internal phrasing in external ${surface}: ${softJargon.join(", ")}. Prefer plain consumer wording.`);
       }
     }
-    if (surface === "product_ui") {
+    if (normSurface === "product_ui") {
       const shellText = productShellText ?? visibleText;
       const demoLeaks = [...new Set(shellText.match(PRODUCT_UI_DEMO_LEAK_RE) || [])];
       if (demoLeaks.length > 0) {
@@ -195,6 +203,7 @@ export function auditVisibleCopy({ visibleText = "", productShellText = null, su
 }
 
 export function auditStatic({ html = "", css = "", surface = "website", external = true, fileLabel = "inline" }) {
+  const normSurface = normalizeSurface(surface);
   const findings = [];
   const add = (severity, rule, message, detail = "") => {
     findings.push({ severity, rule, message, detail, source: fileLabel });
@@ -287,7 +296,7 @@ export function auditStatic({ html = "", css = "", surface = "website", external
   if (rawHexLeaks.length > 0) {
     add("WARN", "VI-07", `${rawHexLeaks.length} literal hex color(s) found outside \`:root\`; route through \`var(--caelus-*)\`.`, rawHexLeaks.slice(0, 6).join("; "));
   }
-  if (surface === "product_ui" && cleanCss.length > 200 && !/:active\b/.test(cleanCss)) {
+  if (normSurface === "product_ui" && cleanCss.length > 200 && !/:active\b/.test(cleanCss)) {
     add("WARN", "VI-14", "Missing `:active` tactile press state on `product_ui` surface (use `.caelus-press` or explicit `:active` micro-feedback).");
   }
 
@@ -314,7 +323,7 @@ export function auditStatic({ html = "", css = "", surface = "website", external
     if (badIconStrokes.length > 0) {
       add("WARN", "VI-12", `${badIconStrokes.length} UI SVG icon(s) use non-canonical stroke-width (standard is \`1.5\`).`);
     }
-    if (surface === "website") {
+    if (normSurface === "website") {
       const deadLegalRe = /<a\b[^>]*href="(?:#|#waitlist|#top|javascript:void\(0\))"[^>]*>[^<]*(?:Warranty|Returns|Privacy|Terms|Legal)[^<]*<\/a>/gi;
       const deadMatches = html.match(deadLegalRe) || [];
       if (deadMatches.length > 0) {
@@ -324,7 +333,7 @@ export function auditStatic({ html = "", css = "", surface = "website", external
   }
 
   // 3. Surface-Specific Mechanical Checks
-  if (surface === "collateral_print") {
+  if (normSurface === "collateral_print") {
     if (!/@media\s+print\b/i.test(cleanCss)) {
       add("FAIL", "PRINT-01", "Collateral/print surface missing `@media print` rules.");
     }
@@ -346,7 +355,7 @@ export function auditStatic({ html = "", css = "", surface = "website", external
     }
   }
 
-  if (surface === "brief_report") {
+  if (normSurface === "brief_report") {
     const isScrollytellingDeck = /class="[^"]*(?:chapter-rail|brief-rail|chapter-frame|brief-chapter)|data-brief-mode="scrollytelling"/.test(html);
     if (isScrollytellingDeck) {
       if (!/100svh/.test(cleanCss)) {
@@ -459,6 +468,7 @@ async function launchChromeCDP() {
 }
 
 export async function auditRender({ target, surface = "website", external = true, shotDir = null }) {
+  const normSurface = normalizeSurface(surface);
   const url = /^https?:\/\//.test(target) ? target : pathToFileURL(resolve(target)).href;
   const slug = basename(target).replace(/\.[^.]+$/, "").replace(/[^\w-]+/g, "-") || "page";
   const outDir = shotDir ? resolve(shotDir) : join(dirname(resolve(target)), ".caelus-audit-shots");
@@ -472,7 +482,7 @@ export async function auditRender({ target, surface = "website", external = true
   const viewports = [
     { tag: "desktop-1440", width: 1440, height: 900, saveShot: true },
     { tag: "laptop-1280", width: 1280, height: 800, saveShot: true },
-    ...(surface === "product_ui" ? [{ tag: "tablet-768", width: 768, height: 1024, saveShot: false }] : []),
+    ...(normSurface === "product_ui" ? [{ tag: "tablet-768", width: 768, height: 1024, saveShot: false }] : []),
     { tag: "mobile-375", width: 375, height: 812, saveShot: true },
   ];
 
@@ -656,6 +666,7 @@ export async function auditRender({ target, surface = "website", external = true
             for (const el of document.querySelectorAll('button, a[href], summary, input[type="submit"], [role="switch"], [role="tab"]')) {
               if (el.matches('.jargon-link, .jargon-btn, [data-term]')) continue;
               if (el.tagName === 'A' && el.closest('p, dd, td') && !el.closest('nav, header, footer')) continue;
+              if (el.tagName === 'A' && el.closest('.a4-page, .page, .qsg-page')) continue;
               const r = el.getBoundingClientRect();
               if (r.width < 2 || r.height < 2) continue;
               if ((r.height < 42 || r.width < 42) && smallTargets.length < 8) {
@@ -911,7 +922,7 @@ export async function auditRender({ target, surface = "website", external = true
             message: `${m.codeFallbackCount} visible <code> element(s) do not resolve to IBM Plex Mono (add \`code, pre { font-family: var(--caelus-font-mono); }\`).`,
           });
         }
-        if (surface === "product_ui" && m.visibleLivePills > 1) {
+        if (normSurface === "product_ui" && m.visibleLivePills > 1) {
           findings.push({
             severity: "WARN",
             rule: "UX-03",
@@ -933,14 +944,14 @@ export async function auditRender({ target, surface = "website", external = true
           });
         }
       }
-      if (surface === "product_ui" && vp.tag === "mobile-375" && m.visibleH1Count === 0) {
+      if (normSurface === "product_ui" && vp.tag === "mobile-375" && m.visibleH1Count === 0) {
         findings.push({
           severity: "WARN",
           rule: "UX-04",
           message: "No visible semantic `<h1>` heading at mobile-375 viewport.",
         });
       }
-      if (surface === "product_ui" && vp.tag === "mobile-375" && m.visibleH1Sizes?.length > 0) {
+      if (normSurface === "product_ui" && vp.tag === "mobile-375" && m.visibleH1Sizes?.length > 0) {
         const out = m.visibleH1Sizes.filter((px) => px < 20 || px > 32);
         if (out.length > 0) {
           findings.push({
@@ -950,35 +961,35 @@ export async function auditRender({ target, surface = "website", external = true
           });
         }
       }
-      if (surface === "product_ui" && vp.tag === "desktop-1440" && m.offLadderCards?.length > 0) {
+      if (normSurface === "product_ui" && vp.tag === "desktop-1440" && m.offLadderCards?.length > 0) {
         findings.push({
           severity: "WARN",
           rule: "SPEC-02",
           message: `Card/tile border-radius off canonical Caelus radius ladder: ${m.offLadderCards.map((x) => `${x.cls} (${x.rad}px)`).join("; ")}.`,
         });
       }
-      if (surface === "product_ui" && m.stickyOccludedHeading) {
+      if (normSurface === "product_ui" && m.stickyOccludedHeading) {
         findings.push({
           severity: "WARN",
           rule: "RENDER-14",
           message: `Sticky header occludes heading "${m.stickyOccludedHeading.text}" at ${vp.tag} (top=${m.stickyOccludedHeading.top}px < headerBottom=${m.stickyOccludedHeading.headerBottom}px).`,
         });
       }
-      if (surface === "brief_report" && vp.tag === "desktop-1440" && m.railVisible !== null && m.chapter2Bleed?.bleeds) {
+      if (normSurface === "brief_report" && vp.tag === "desktop-1440" && m.railVisible !== null && m.chapter2Bleed?.bleeds) {
         findings.push({
           severity: "WARN",
           rule: "RENDER-05",
           message: `Brief Chapter 2 bleeds into initial 1440x900 viewport (top=${m.chapter2Bleed.c2Top}px < ${m.chapter2Bleed.vh}px).`,
         });
       }
-      if (surface === "brief_report" && vp.tag === "laptop-1280" && m.railVisible === false) {
+      if (normSurface === "brief_report" && vp.tag === "laptop-1280" && m.railVisible === false) {
         findings.push({
           severity: "WARN",
           rule: "RENDER-06",
           message: "Right-edge chapter rail is hidden at 1280px laptop width — make visible >= 75rem (1200px).",
         });
       }
-      if (surface === "collateral_print" && vp.tag === "desktop-1440") {
+      if (normSurface === "collateral_print" && vp.tag === "desktop-1440") {
         if (m.pageHeightSpread > 4) {
           findings.push({ severity: "FAIL", rule: "RENDER-07", message: `Collateral pages drift in height by ${m.pageHeightSpread}px — lock exact aspect-ratio on every page.` });
         }
@@ -997,7 +1008,7 @@ export async function auditRender({ target, surface = "website", external = true
         }
       }
 
-      if (surface === "collateral_print" && vp.tag === "laptop-1280") {
+      if (normSurface === "collateral_print" && vp.tag === "laptop-1280") {
         const spreadRes = await cdp.send("Runtime.evaluate", {
           awaitPromise: true,
           returnByValue: true,
@@ -1038,7 +1049,7 @@ export async function auditRender({ target, surface = "website", external = true
         writeFileSync(fullPath, Buffer.from(fullShot.data, "base64"));
         screenshots.push({ viewport: "desktop-1440-full", path: fullPath });
 
-        if (surface === "collateral_print") {
+        if (normSurface === "collateral_print") {
           await cdp.send("Emulation.setEmulatedMedia", { media: "print" });
           await new Promise((r) => setTimeout(r, 250));
           const printCheck = await cdp.send("Runtime.evaluate", {
@@ -1134,7 +1145,7 @@ if (import.meta.url === pathToFileURL(process.argv[1] || "").href) {
   }
 
   if (!target) {
-    console.error("Usage: caelus-brand-audit <file-or-url> [--surface website|product_ui|brief_report|keynote|collateral_print|packaging|lamp_maker] [--internal] [--render] [--shots dir] [--json]");
+    console.error("Usage: caelus-brand-audit <file-or-url> [--surface website|product_ui|app_mobile|app_desktop|brief_report|keynote|collateral_print|collateral_a4|collateral_pocket|packaging|lamp_maker|auto] [--internal] [--render] [--shots dir] [--json]");
     process.exit(2);
   }
 

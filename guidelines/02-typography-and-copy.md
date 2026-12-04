@@ -3,7 +3,8 @@
 ## 1. Canonical Font Stack (100% Offline-Capable)
 - **Primary Latin & UI:** `"Plus Jakarta Sans"` (self-hosted Variable WOFF2 `300..700`, SIL OFL — ~27 KB; embed via `fonts/fonts-embedded.css` in standalone HTML reports, QSG manuals, and offline Local Web UI so zero CDN calls are ever needed). Fallback: `"Avenir Next", "Segoe UI", "Helvetica Neue", sans-serif`.
 - **CJK Stack:** `"PingFang SC", "Noto Sans CJK SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif`.
-- **Technical / Tabular Mono:** `"IBM Plex Mono"` (`400` & `500`, SIL OFL — ~15 KB each). Use strictly for page folios (`01 / 12`), KPI figures, timestamps (`BJT`), IP/API tokens, and Lamp Maker specs. Always set `font-variant-numeric: tabular-nums` on numbers that align or update.
+- **Technical / Tabular Mono:** `"IBM Plex Mono"` (`400` & `500`, SIL OFL — ~15 KB each). Always set `font-variant-numeric: tabular-nums` on numbers that align or update.
+- **Monospace Restraint Law:** Use `IBM Plex Mono` **ONLY** for numeric metrics, codes, IP/network telemetry, compact specs/units, dates/timestamps (`BJT`), and running folios (`01 / 12`). **NEVER** set multi-line prose sentences, descriptive spec text, giant KPI noun phrases (e.g., `24 signals` — keep the number tabular/mono or clean light sans and the noun label in `Plus Jakarta Sans`), or simple status text (e.g., `Off`, `Ready`) in monospace.
 - **Forbidden Fonts:** Never use `Inter`, `Roboto`, `Arial`, `Space Grotesk`, or generic serif-italics inside headings.
 
 ## 2. Weight & Optical Scale Discipline

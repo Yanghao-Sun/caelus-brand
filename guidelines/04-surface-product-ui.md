@@ -22,16 +22,19 @@ One single React component tree powers both themes with **zero JSX branching** a
 
 ---
 
-## 2. Six Non-Negotiable Software UI/UX Laws
+## 2. Seven Non-Negotiable Software UI/UX Laws
 
 1. **Software Voice != Marketing Pitch:** Once a homeowner opens their console or mobile view, stop pitching them in subheaders (`"Zero proprietary mobile app"`, repeating `"$0/mo"` 4× per screen). Keep controls terse, concrete, and calm.
-2. **Strict Prototype-Harness Separation Law:** NEVER place developer/demo toggles (`Simulate Internet Outage`, `Simulate Mic Mute`) inside production sidebars, Settings pages, or hardware device cards. Put preview controls strictly in an isolated external studio harness (`[data-preview-harness]`) outside `[data-product-shell]`.
-3. **Single Connectivity Pill Law:** Display **one** live connectivity status pill per viewport (`Local LAN` vs. `Cloud AI`) — never duplicate identical pills in both the sidebar and top-right header.
-4. **Hardware Aqua Scope Law (`CaelusStatusPill`):** Use `tone="hardware_live"` (`6px–7px` `--caelus-hw-aqua` telemetry dot) **strictly** for Caelus Hub / Voice Module live hardware status. Third-party vendor bridges (`Tuya`, `Alexa`, `Google Home`) and linked chat channels (`WhatsApp`, `Telegram`, `Slack`) MUST use `tone="cloud"` (calm `--caelus-accent` Slate dot) — never aqua.
-5. **Consumer Plain-Language Software Glossary + Silent Success:** Ban raw EE/backend jargon on household controls (`Relay state: Open`, `Hardware mic line open`, `Cloud NL`, `deep-link handoff`, `Unbind`, or unconfirmed wake words like `"Hey Caelus"`). Apply **Silent Success**: when a tap visibly changes a tile or scene, do **not** fire a redundant toast — reserve toasts for blocked offline actions, exports, or non-visible effects.
-6. **Accessible Dialog, Tactile Micro-States & Factory Reset Law:**
+2. **Above-the-Fold & Anti-Card-itis Law:**
+   - **Desktop Consoles:** Prioritize the live workspace, room controls, or operational table immediately above the fold — NEVER push live controls below the fold by stacking marketing disclaimers, banner paragraphs, or oversized KPI summary cards. Use whitespace and `1px` hairlines (`--caelus-border-subtle`) to separate operational sections instead of nesting boxes inside boxes.
+   - **Mobile Companion:** NEVER duplicate a rotary dial and a visible linear slider for the same parameter in a single sheet (let `<CaelusRotaryDial />` carry the parameter with `±10%` buttons and accessible ARIA slider semantics), and strictly enforce bottom scroll padding `>= 128px` (`pb-32`) so bottom tiles and actions never clip behind `.caelus-floating-nav`.
+3. **Strict Prototype-Harness Separation Law:** NEVER place developer/demo toggles (`Simulate Internet Outage`, `Simulate Mic Mute`) inside production sidebars, Settings pages, or hardware device cards. Put preview controls strictly in an isolated external studio harness (`[data-preview-harness]`) outside `[data-product-shell]`.
+4. **Single Connectivity Pill Law:** Display **one** live connectivity status pill per viewport (`Local LAN` vs. `Cloud AI`) — never duplicate identical pills in both the sidebar and top-right header.
+5. **Hardware Aqua Scope Law (`CaelusStatusPill`):** Use `tone="hardware_live"` (`6px–7px` `--caelus-hw-aqua` telemetry dot) **strictly** for Caelus Hub / Voice Module live hardware status. Third-party vendor bridges (`Tuya`, `Alexa`, `Google Home`) and linked chat channels (`WhatsApp`, `Telegram`, `Slack`) MUST use `tone="cloud"` (calm `--caelus-accent` Slate dot) — never aqua.
+6. **Consumer Plain-Language Software Glossary + Silent Success:** Ban raw EE/backend jargon on household controls (`Relay state: Open`, `Hardware mic line open`, `Cloud NL`, `deep-link handoff`, `Unbind`, or unconfirmed wake words like `"Hey Caelus"`). Apply **Silent Success**: when a tap visibly changes a tile or scene, do **not** fire a redundant toast — reserve toasts for blocked offline actions, exports, or non-visible effects.
+7. **Accessible Dialog, Tactile Micro-States & Factory Reset Law:**
    - Every interactive control carries a tactile `:active` micro-press (`caelus-press`), visible `:focus-visible` ring, `>= 44×44px` mobile hit target, and `>= 3:1` input edge contrast (`--caelus-input-border`, WCAG 1.4.11).
-   - **Slide-Over Inspector / Bottom Sheet (`CaelusDrawer`)** hosts the signature **`<CaelusRotaryDial />`** (270° interactive luminance/curtain arc + calibrated Kelvin halo + `±10%` step buttons + synced accessible slider) alongside Kelvin tone swatches and room assignment.
+   - **Slide-Over Inspector / Bottom Sheet (`CaelusDrawer`)** hosts the signature **`<CaelusRotaryDial />`** (270° interactive luminance/curtain arc + calibrated Kelvin halo + `±10%` step buttons + native ARIA slider semantics — never pair it with a duplicate visible linear slider for the same parameter) alongside Kelvin tone swatches and room assignment.
    - **Centered Modal (`CaelusModal`)** is reserved **strictly** for irreversible destructive confirmations (Factory Reset, Unpair Hub), with focus trap, scroll-lock, `Esc`, non-destructive default focus (`Keep Settings`), and truthful Hub v1 reset copy (built-in hardware API key preserved; re-pair via back-panel QR).
 
 ---

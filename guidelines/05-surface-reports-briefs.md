@@ -2,9 +2,18 @@
 
 **Anchor:** Information architecture locked from `ceo_launch_orchestration_playbook.html (v5)`, **visually elevated into authentic Caelus Brand VI** (fixing the generic Notion/dashboard look, corner horns, and overflow bugs).
 
-## 1. Mandatory Information Architecture (Cognitive Loading Law)
-1. **"One Frame, One Thought" (`100svh` Chapters on Desktop `>= 64rem`):**
-   - Each major chapter fills `min-height: calc(100svh - var(--caelus-nav-h))` so the next section never bleeds into the bottom of the current view. Natural vertical flow on mobile/tablet.
+## 1. Three Report Modes & Anti-Card-itis Law
+1. **Choose the Exact Report Mode First (NEVER force scrollytelling on memos or analytical reports):**
+   - **`scrollytelling_deck`:** Multi-chapter executive playbooks and interactive orchestration decks (`data-brief-mode="scrollytelling"`). **`100svh` chapter framing, `scroll-snap-type: y proximity`, and the `>= 1200px` right-edge chapter rail apply ONLY to `scrollytelling_deck`.**
+   - **`analytical_report`:** Continuous scrolling research, VoC, benchmark, or post-mortem reports with charts, data tables, methodology, and print-clean PDF flow — natural vertical reading cadence, zero forced `100svh` breaks or scroll-snap.
+   - **`one_page_memo`:** Concise single-sheet decision memos framed calmly on warm paper with a clear recommendation, options matrix, and explicit reversal/kill criteria — zero chapter rails, zero scroll-snap.
+2. **Anti-Card-itis Law (Warm Editorial Paper != Boxed SaaS Dashboard):**
+   - Let charts, verbatim quotes, KPI strips, and narrative blocks breathe directly on warm `--caelus-ivory` / `--caelus-stone` paper separated by generous whitespace and crisp `1px` hairlines (`--caelus-border-subtle`) instead of wrapping every chart, quote, and paragraph in nested `1px` rounded SaaS cards.
+   - Reserve enclosed surfaces (`.caelus-surface-card` or `.caelus-callout`) sparingly for genuinely interactive sandboxes, executive verdict callouts, or side-by-side comparison options — never nest cards inside cards.
+
+## 2. Scrollytelling & Interactive Information Architecture (`scrollytelling_deck` & Shared Mechanics)
+1. **"One Frame, One Thought" (`scrollytelling_deck` ONLY on Desktop `>= 64rem`):**
+   - Each major chapter fills `min-height: calc(100svh - var(--caelus-nav-h))` so the next section never bleeds into the bottom of the current view. Natural vertical flow on mobile/tablet (and across all viewports for `analytical_report` and `one_page_memo`).
    - **No Vertical Center Deserts:** Never use `justify-content: space-between` to push a Chapter 1 headline to the ceiling and KPI cards to the floor across a 180px empty gap! Anchor the hero thesis + KPI strip together with composed editorial spacing (`gap: 36–48px`, `margin-block: auto`) while keeping the subtle bottom `.chapter-cue` pinned neatly at the foot.
    - Pair with gentle native CSS `scroll-snap-type: y proximity` (never aggressive JS scroll-jacking), a bottom subtle progress cue (`01 / 07 · Scroll to next ↓`) on every chapter, and a **quiet right-edge chapter dot rail** visible from **`>= 75rem` (`1200px`)** upward (so `1280px` 13" laptops keep chapter orientation!).
 2. **Scenarios & Pinned Visual Stage (Eliminate Empty Dead-Space Voids!):**
@@ -17,7 +26,7 @@
    - Use clickable inline jargon popovers **sparingly** (unfamiliar terms on first appearance only; collision-flip so open popovers never slice body copy or cover titles; `44×44px` close button).
    - On mobile (`< 768px`), keep a compact horizontal scrollable chapter bar so phone readers can still jump straight to Sandbox or Kill-Switches.
 
-## 2. Upgraded Caelus Visual Skin (How Reports Look Unmistakably Caelus — NOT Generic PM Tool)
+## 3. Upgraded Caelus Visual Skin (How Reports Look Unmistakably Caelus — NOT Generic PM Tool)
 1. **Seamless Daylight Opening Wash:** Chapter 1 (Hero) wears a subtle **Dawn-to-Ivory atmospheric header wash** (`linear-gradient(180deg, rgba(255,227,204,0.48) 0%, var(--caelus-ivory) 340px)`), and the sticky header starts **transparent over Dawn at `scrollY = 0`** and frosts to Ivory on scroll — zero abrupt white cut at `y=68px`!
 2. **Tonal Elevation Instead of Heavy Wireframes:**
    - Alternate chapters gently between `--caelus-ivory` and `--caelus-stone` (set `--caelus-band-bg` on each band so node halos match seamlessly).

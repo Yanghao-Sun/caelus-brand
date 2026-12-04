@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { existsSync, readFileSync } from "node:fs";
 import { handleRpc } from "./server.mjs";
-import { auditStatic, auditVisibleCopy } from "./audit.mjs";
+import { auditStatic, auditVisibleCopy, normalizeSurface } from "./audit.mjs";
 
 const CANONICAL_B01_7 = `<svg viewBox="90 58 495 80"><path fill="currentColor" d="M162.86 124.87 M202.95 62 M568.12 127.87"/></svg>`;
 
@@ -256,4 +256,55 @@ test("RSI R4 subtraction: non-scrollytelling brief_report memos pass without fak
   const res = auditStatic({ html: memoHtml, surface: "brief_report", external: false });
   assert.equal(res.ok, true);
   assert.equal(res.counts.warn, 0, JSON.stringify(res.findings));
+});
+
+test("RSI-M1 surface alias normalization, keynote COPY-01, and MCP brand_audit enum sync", async () => {
+  assert.equal(normalizeSurface("app_mobile"), "product_ui");
+  assert.equal(normalizeSurface("app_desktop"), "product_ui");
+  assert.equal(normalizeSurface("collateral_a4"), "collateral_print");
+  assert.equal(normalizeSurface("collateral_pocket"), "collateral_print");
+  assert.equal(normalizeSurface("auto"), "website");
+  assert.equal(normalizeSurface("keynote"), "keynote");
+
+  const baseCss = `:root{--caelus-ivory:#F9F7F4;--caelus-ink:#1F3056;--caelus-focus:#315288;--caelus-font-sans:"Plus Jakarta Sans",sans-serif;} html,body{overflow-x:clip;} body{font-family:var(--caelus-font-sans);font-weight:400;} :focus-visible{outline:2px solid var(--caelus-focus);} @media (prefers-reduced-motion:reduce){*{transition:none;}}`;
+
+  // app_mobile routes to product_ui checks (VI-14 + UX-01) while preserving original label
+  const mobHtml = `<!doctype html><html><head><style>${baseCss}</style></head><body>${CANONICAL_B01_7}<h1>Home</h1><button>Simulate Mic Mute</button></body></html>`;
+  const mobRes = auditStatic({ html: mobHtml, surface: "app_mobile", external: true });
+  assert.equal(mobRes.surface, "app_mobile");
+  assert.ok(mobRes.findings.some((f) => f.rule === "VI-14"), "app_mobile should trigger product_ui VI-14");
+  assert.ok(mobRes.findings.some((f) => f.rule === "UX-01"), "app_mobile should trigger product_ui UX-01");
+
+  // collateral_a4 routes to collateral_print checks (PRINT-01 + COPY-01) while preserving original label
+  const a4Html = `<!doctype html><html><head><style>${baseCss}</style></head><body>${CANONICAL_B01_7}<p>PCBA BOM ready.</p></body></html>`;
+  const a4Res = auditStatic({ html: a4Html, surface: "collateral_a4", external: true });
+  assert.equal(a4Res.surface, "collateral_a4");
+  assert.ok(a4Res.findings.some((f) => f.rule === "PRINT-01"), "collateral_a4 should trigger collateral_print PRINT-01");
+  assert.ok(a4Res.findings.some((f) => f.rule === "COPY-01"), "collateral_a4 should trigger external COPY-01");
+
+  // keynote includes external COPY-01 jargon enforcement
+  const knHtml = `<!doctype html><html><head><style>${baseCss}</style></head><body>${CANONICAL_B01_7}<h1>Launch Keynote</h1><p>Shrunk PCBA and BOM for Tribe B.</p></body></html>`;
+  const knRes = auditStatic({ html: knHtml, surface: "keynote", external: true });
+  assert.equal(knRes.surface, "keynote");
+  assert.ok(knRes.findings.some((f) => f.rule === "COPY-01" && f.severity === "FAIL"), "keynote should fail COPY-01 on internal jargon");
+
+  // MCP tools/list brand_audit surface enum exposes all canonical + surfaces.json aliases
+  const list = await handleRpc({ jsonrpc: "2.0", id: 99, method: "tools/list" });
+  const auditTool = list.result.tools.find((t) => t.name === "brand_audit");
+  const surfEnum = auditTool.inputSchema.properties.surface.enum;
+  for (const s of [
+    "app_mobile",
+    "app_desktop",
+    "collateral_a4",
+    "collateral_pocket",
+    "keynote",
+    "brief_report",
+    "website",
+    "lamp_maker",
+    "product_ui",
+    "collateral_print",
+    "auto",
+  ]) {
+    assert.ok(surfEnum.includes(s), `brand_audit surface enum missing ${s}`);
+  }
 });
