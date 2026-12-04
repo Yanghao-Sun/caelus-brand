@@ -1,4 +1,4 @@
-# Caelus Brand & Visual Identity System (`@caelus/brand` · v1.3.0)
+# Caelus Brand & Visual Identity System (`@caelus/brand` · v1.4.0)
 
 > **Single source of truth** implementing Caelus's three-layer production model: **Design System Spec (`specs/*.json` + `tokens/components.css`) + Canonical Starter Templates (`patterns/*`) + Aesthetics-Based Micro-Tuning (`aesthetic_levers`) → Evaluator Loop (`brand_audit` + 3-Seat Panel)**.
 
@@ -25,7 +25,7 @@ caelus-brand/
 │   └── usage.md                    # Clear-space (0.5× H), min sizes (88px / 18mm), color locks
 ├── specs/                          # Machine-readable Design System Specifications (queried via brand_get_spec)
 │   ├── foundations.json            # 4px grid, concentric radius ladder, 6-tier glass opacity/blur, z-index, 8 states
-│   └── surfaces.json               # Per-surface numeric matrices (app_mobile, app_desktop, website, brief, pocket, A4, packaging, lamp)
+│   └── surfaces.json               # Per-surface numeric matrices (app_mobile, app_desktop, website, brief_report, keynote, pocket, A4, packaging, lamp)
 ├── tokens/
 │   ├── tokens.css                  # Canonical :root Light/Dark CSS vars (OKLCH+Hex), input borders, reduced-transparency fallback
 │   ├── components.css              # Drop-in surface component recipes (.caelus-tile, .caelus-floating-nav, .caelus-pill, .caelus-btn-*)
@@ -53,10 +53,10 @@ caelus-brand/
 │   └── hub-two-piece-anatomy.svg   # Canonical Dusk (#1F3056) orthographic 2-piece line art
 ├── assets-spec/                    # Art direction for photography, technical line art & iconography
 ├── guidelines/                     # 00-core-identity through 08-dialect-lamp-maker
-├── patterns/                       # 8 starter HTML/JSX shells indexed by patterns/index.json
+├── patterns/                       # 9 starter HTML/JSX shells indexed by patterns/index.json
 │   ├── react-hub-console.jsx       # React + Tailwind desktop Agent Hub console shell
 │   ├── react-mobile-companion.jsx  # React + Tailwind phone-first mobile companion / PWA shell
-│   └── *.html                      # Website, Local Web UI, Brief, Pocket Booklet, A4 Swiss, Lamp Maker shells
+│   └── *.html                      # Website, Local Web UI, Brief, 16:9 Keynote, Pocket Booklet, A4 Swiss, Lamp Maker shells
 ├── skills/caelus-brand/SKILL.md    # Agent skill instructions (replaces third-party design skills)
 ├── mcp/
 │   ├── server.mjs                  # Read-only JSON-RPC 2.0 MCP server (stdio + optional HTTP)
