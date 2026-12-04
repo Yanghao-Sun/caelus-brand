@@ -120,17 +120,22 @@
       ]
     },
     "brief_report": {
-      "title": "Executive Decision Briefs & Interactive Playbooks",
+      "title": "Executive Decision Briefs, Analytical Field Reports & Interactive Playbooks",
       "starter_pattern": "ceo-chapter-brief",
+      "format_modes": [
+        "scrollytelling_deck (100svh chaptered executive playbooks with >=1200px chapter rail)",
+        "analytical_report (continuous scrolling research / benchmark reports with charts, tables, methodology & print PDF)",
+        "one_page_memo (single-sheet decision briefs framed on warm paper with options matrix & kill criteria)"
+      ],
       "typography": {
         "chapter_h1": { "size": "clamp(2rem, 2.8vw + 0.8rem, 3rem)", "weight": 300, "line_height": 1.14 },
-        "section_h2": { "size": "clamp(1.5rem, 1.8vw + 0.8rem, 2.25rem)", "weight": 400, "line_height": 1.22 },
-        "body": { "size": "16px", "weight": 400, "line_height": 1.6 },
+        "section_h2": { "size": "clamp(1.375rem, 1.8vw + 0.6rem, 2.125rem)", "weight": 400, "line_height": 1.22 },
+        "body": { "size": "15.5px–16px", "weight": 400, "line_height": 1.6 },
         "kpi_mono": { "font": "IBM Plex Mono", "tabular_nums": true }
       },
       "layout": {
-        "chapter_height_desktop": "100svh",
-        "scroll_snap": "y proximity",
+        "chapter_height_desktop": "100svh (scrollytelling_deck mode ONLY — never forced on analytical_report or one_page_memo)",
+        "scroll_snap": "y proximity (scrollytelling_deck mode ONLY)",
         "container_editorial_px": 1160,
         "chapter_rail_min_viewport_px": 1200,
         "card_radius_px": 16,

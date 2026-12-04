@@ -347,11 +347,14 @@ export function auditStatic({ html = "", css = "", surface = "website", external
   }
 
   if (surface === "brief_report") {
-    if (!/100svh/.test(cleanCss)) {
-      add("WARN", "BRIEF-01", "Executive brief/report missing `100svh` one-frame-one-thought desktop chapter framing.");
-    }
-    if (!/scroll-snap-type\s*:\s*y\s+proximity/i.test(cleanCss)) {
-      add("WARN", "BRIEF-02", "Executive brief/report missing gentle `scroll-snap-type: y proximity` desktop pacing.");
+    const isScrollytellingDeck = /class="[^"]*(?:chapter-rail|brief-rail|chapter-frame|brief-chapter)|data-brief-mode="scrollytelling"/.test(html);
+    if (isScrollytellingDeck) {
+      if (!/100svh/.test(cleanCss)) {
+        add("WARN", "BRIEF-01", "Scrollytelling brief deck missing `100svh` one-frame-one-thought desktop chapter framing.");
+      }
+      if (!/scroll-snap-type\s*:\s*y\s+proximity/i.test(cleanCss)) {
+        add("WARN", "BRIEF-02", "Scrollytelling brief deck missing gentle `scroll-snap-type: y proximity` desktop pacing.");
+      }
     }
   }
 
@@ -961,7 +964,7 @@ export async function auditRender({ target, surface = "website", external = true
           message: `Sticky header occludes heading "${m.stickyOccludedHeading.text}" at ${vp.tag} (top=${m.stickyOccludedHeading.top}px < headerBottom=${m.stickyOccludedHeading.headerBottom}px).`,
         });
       }
-      if (surface === "brief_report" && vp.tag === "desktop-1440" && m.chapter2Bleed?.bleeds) {
+      if (surface === "brief_report" && vp.tag === "desktop-1440" && m.railVisible !== null && m.chapter2Bleed?.bleeds) {
         findings.push({
           severity: "WARN",
           rule: "RENDER-05",
