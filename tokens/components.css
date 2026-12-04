@@ -233,9 +233,99 @@
   padding: 12px 16px max(16px, env(safe-area-inset-bottom));
 }
 
-/* Desktop Console Subtle Dawn / Horizon Header */
+/* Desktop Console Shell, Calm Rail, Header Wash, Flat Card, Input, Badges & GPU Progress */
 .caelus-console-header {
-  background: linear-gradient(180deg, var(--caelus-dawn-soft) 0%, var(--caelus-ivory) 140px);
+  background: linear-gradient(180deg, var(--caelus-console-wash) 0%, var(--caelus-ivory) 140px);
+}
+.caelus-console-shell {
+  display: grid;
+  grid-template-columns: 236px minmax(0, 1fr);
+  min-height: 100vh;
+}
+.caelus-console-rail {
+  background: var(--caelus-stone);
+  border-right: 1px solid var(--caelus-border-subtle);
+  padding: 24px 16px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+}
+.caelus-console-nav-item {
+  width: 100%;
+  min-height: 44px;
+  padding: 0 12px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 14px;
+  color: var(--caelus-ink-2);
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color var(--caelus-dur-short) var(--caelus-ease), color var(--caelus-dur-short) var(--caelus-ease);
+}
+.caelus-console-nav-item:hover { background: var(--caelus-nav-active-bg); color: var(--caelus-ink); }
+.caelus-console-nav-item.is-active {
+  background: var(--caelus-surface);
+  color: var(--caelus-ink);
+  font-weight: 500;
+  box-shadow: var(--caelus-shadow-subtle);
+}
+.caelus-surface-card {
+  background: var(--caelus-surface);
+  border: 1px solid var(--caelus-border-subtle);
+  border-radius: var(--caelus-radius-md);
+  box-shadow: var(--caelus-shadow-subtle);
+}
+.caelus-input {
+  height: 46px;
+  width: 100%;
+  border-radius: 10px;
+  border: 1px solid var(--caelus-input-border);
+  background: var(--caelus-surface);
+  color: var(--caelus-ink);
+  padding: 0 14px;
+  font-size: 14px;
+}
+.caelus-input::placeholder { color: var(--caelus-ink-muted); }
+.caelus-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 10px;
+  border-radius: var(--caelus-radius-pill);
+  font-family: var(--caelus-font-mono);
+  font-size: 11.5px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+.caelus-badge.is-ok { background: var(--caelus-ok-bg); color: var(--caelus-ok-ink); }
+.caelus-badge.is-warn { background: var(--caelus-warn-bg); color: var(--caelus-warn-ink); }
+.caelus-badge.is-danger { background: var(--caelus-danger-bg); color: var(--caelus-danger-ink); }
+.caelus-badge.is-info { background: var(--caelus-stone); color: var(--caelus-ink-2); }
+.caelus-progress-track {
+  width: 100%;
+  height: 6px;
+  border-radius: var(--caelus-radius-pill);
+  background: var(--caelus-rail-track);
+  overflow: hidden;
+}
+.caelus-progress-fill {
+  width: 100%;
+  height: 100%;
+  border-radius: var(--caelus-radius-pill);
+  background: var(--caelus-btn-primary-bg);
+  transform-origin: left center;
+  transition: transform var(--caelus-dur-medium) var(--caelus-ease);
+}
+@media (max-width: 1023px) {
+  .caelus-console-shell { grid-template-columns: 1fr; }
+  .caelus-console-rail { display: none; }
 }
 
 /* Optical Glass Card & Device Tile (Glass Tiers 2 & 3 · 22px canonical tile radius) */

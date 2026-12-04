@@ -103,6 +103,7 @@
   --caelus-bottom-fade: linear-gradient(180deg, rgba(212, 223, 236, 0) 0%, rgba(212, 223, 236, 0.92) 68%, rgba(212, 223, 236, 0.98) 100%);
   --caelus-code-bg: rgba(239, 236, 230, 0.88);
   --caelus-surface-on-dark: rgba(249, 247, 244, 0.12);
+  --caelus-console-wash: var(--caelus-dawn-soft);
   --caelus-oled-offline-dot: #8F9BB0;
 
   /* Calibrated Light Physics Tokens (Kelvin 2700K / 3500K / 4500K & Curtain) */
@@ -254,6 +255,7 @@
   --caelus-stone: #1C2940;
   --caelus-desk: #0B111C;
   --caelus-dawn-soft: rgba(235, 168, 90, 0.16);
+  --caelus-console-wash: rgba(96, 134, 188, 0.16);
   --caelus-band-bg: #101824;
 
   --caelus-ink: #F4F1EC;
