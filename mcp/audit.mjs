@@ -641,6 +641,8 @@ export async function auditRender({ target, surface = "website", external = true
             if (window.innerWidth >= 1280 && fontSize < 10.5 && microText.length < 6) {
               microText.push({ text: ownText.slice(0, 28), px: Number(fontSize.toFixed(1)) });
             }
+            // WCAG 2.1 SC 1.4.3 exempts inactive/disabled UI controls from minimum contrast
+            if (el.matches(':disabled, [aria-disabled="true"]') || el.closest(':disabled, [aria-disabled="true"]')) continue;
             const resolved = resolveBg(el);
             if (resolved.skip) continue;
             const fg = toRgba(cs.color);

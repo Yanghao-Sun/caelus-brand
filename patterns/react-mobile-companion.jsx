@@ -38,15 +38,7 @@ export function CaelusMobileAppShell({
       className="caelus-circadian-canvas min-h-[100svh] text-caelus-ink font-sans flex flex-col max-w-[430px] mx-auto relative overflow-x-clip"
     >
       {/* Safe-Area Sticky Header: B01 + One-Button Light/Dark Toggle + Single Connectivity Pill */}
-      <header
-        className="sticky top-0 z-20 px-4 pb-2 flex items-center justify-between gap-2"
-        style={{
-          paddingTop: "max(12px, env(safe-area-inset-top))",
-          background: "var(--caelus-glass-bar)",
-          backdropFilter: "blur(22px) saturate(1.45)",
-          borderBottom: "1px solid var(--caelus-glass-border)",
-        }}
-      >
+      <header className="caelus-top-bar sticky top-0 z-20 px-4 pb-2 flex items-center justify-between gap-2">
         <CaelusWordmark height={15} />
         <div className="flex items-center gap-2">
           <CaelusThemeToggle theme={resolvedTheme} onToggle={toggleTheme} variant="icon" />
@@ -64,23 +56,14 @@ export function CaelusMobileAppShell({
       {/* Floating Glass / Smoked Velvet Capsule Bottom Bar */}
       <div
         aria-hidden="true"
-        className="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[430px] h-[108px] pointer-events-none z-20"
-        style={{ background: "var(--caelus-bottom-fade)" }}
+        className="caelus-bottom-fade fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[430px] h-[108px] z-20"
       />
       <nav
         aria-label="Mobile navigation"
         className="fixed bottom-4 left-1/2 -translate-x-1/2 w-[calc(100%-32px)] max-w-[398px] z-30"
         style={{ paddingBottom: "env(safe-area-inset-bottom)" }}
       >
-        <div
-          className="grid grid-cols-4 gap-1 p-1 rounded-pill"
-          style={{
-            background: "var(--caelus-glass-bar)",
-            backdropFilter: "blur(28px) saturate(1.55)",
-            border: "1px solid var(--caelus-glass-border-strong)",
-            boxShadow: "inset 0 1px 0 var(--caelus-glass-specular), var(--caelus-glass-shadow-float)",
-          }}
-        >
+        <div className="caelus-floating-nav grid grid-cols-4 gap-1">
           {tabs.map((t) => {
             const active = t.id === activeTab;
             return (
@@ -89,11 +72,9 @@ export function CaelusMobileAppShell({
                 type="button"
                 onClick={() => onTab(t.id)}
                 aria-current={active ? "page" : undefined}
-                className="caelus-press min-h-[48px] rounded-pill flex flex-col items-center justify-center gap-1 text-[11px] font-medium cursor-pointer border-0"
-                style={{
-                  background: active ? "var(--caelus-nav-active-bg)" : "transparent",
-                  color: active ? "var(--caelus-ink)" : "var(--caelus-ink-2)",
-                }}
+                className={`caelus-nav-btn caelus-press min-h-[48px] flex flex-col items-center justify-center gap-1 text-[11px] font-medium cursor-pointer ${
+                  active ? "is-active" : ""
+                }`}
               >
                 {t.icon}
                 <span>{t.label}</span>

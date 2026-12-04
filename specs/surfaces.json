@@ -5,6 +5,7 @@
       "title": "Mobile Companion / PWA (390×844 primary, 375×812 min)",
       "theme_modes": ["light (Circadian Liquid Glass)", "dark (Nocturnal Velvet #101824)", "auto (prefers-color-scheme)"],
       "css_imports": ["@caelus/brand/fonts-embedded.css", "@caelus/brand/tokens.css", "@caelus/brand/components.css"],
+      "css_import_order": "Import ./index.css (@tailwind) BEFORE @caelus/brand/tokens.css and @caelus/brand/components.css so canonical brand tokens & components win over Tailwind Preflight.",
       "starter_pattern": "react-mobile-companion",
       "typography": {
         "screen_title_h1": { "size": "24px", "weight": 400, "line_height": 1.15, "tracking": "-0.02em", "audit_bounds_px": [20, 30] },
@@ -52,6 +53,7 @@
       "title": "Desktop Agent Hub Web Console & Local LAN Web UI (1024–1440px, responsive down to 375px)",
       "theme_modes": ["light (Circadian Daylight / Porcelain)", "dark (Nocturnal Velvet #101824)"],
       "css_imports": ["@caelus/brand/fonts-embedded.css", "@caelus/brand/tokens.css", "@caelus/brand/components.css"],
+      "css_import_order": "Import ./index.css (@tailwind) BEFORE @caelus/brand/tokens.css and @caelus/brand/components.css so canonical brand tokens & components win over Tailwind Preflight.",
       "starter_pattern": "react-hub-console",
       "typography": {
         "view_title_h1": { "size": "24px–26px", "weight": 400, "line_height": 1.2, "tracking": "-0.02em", "audit_bounds_px": [22, 32] },
@@ -94,6 +96,7 @@
     },
     "website": {
       "title": "Brand Storefront & Campaign Landing Pages",
+      "css_import_order": "Import ./index.css (@tailwind) BEFORE @caelus/brand/tokens.css and @caelus/brand/components.css so canonical brand tokens & components win over Tailwind Preflight.",
       "starter_pattern": "daylight-envelope-page",
       "typography": {
         "display_hero_h1": { "size": "clamp(2.25rem, 3.2vw + 0.85rem, 3.5rem)", "weight": 300, "line_height": 1.12, "tracking": "-0.02em", "audit_bounds_px": [32, 64] },

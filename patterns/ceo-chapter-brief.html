@@ -11,10 +11,12 @@
 }
 .brief-hero {
   background: linear-gradient(180deg, rgba(255, 227, 204, 0.50) 0%, var(--caelus-ivory) 340px);
-  min-height: calc(100svh - var(--caelus-nav-h));
-  display: flex; flex-direction: column; justify-content: space-between;
-  padding-block: var(--caelus-space-xl) var(--caelus-space-lg);
+  min-height: 100svh;
+  margin-top: calc(var(--caelus-nav-h) * -1);
+  padding-block: calc(var(--caelus-nav-h) + var(--caelus-space-xl)) var(--caelus-space-lg);
+  display: flex; flex-direction: column;
 }
+.brief-hero .chapter-body { margin-block: auto; }
 .brief-chapter {
   padding-block: var(--caelus-space-2xl);
   display: flex; flex-direction: column; justify-content: center;
@@ -36,13 +38,13 @@
   border-bottom-color: var(--caelus-border-subtle);
 }
 
-/* Right-Edge Chapter Rail (Visible >= 1200px so 1280px laptops stay oriented) */
+/* Right-Edge Chapter Rail (Visible >= 1200px so 1280px laptops stay oriented; 44x44px hit targets) */
 .brief-rail {
-  position: fixed; top: 50%; right: 14px; transform: translateY(-50%); z-index: 200;
-  display: none; flex-direction: column; gap: 10px;
+  position: fixed; top: 50%; right: 10px; transform: translateY(-50%); z-index: 200;
+  display: none; flex-direction: column; gap: 2px;
 }
 @media (min-width: 75rem) { .brief-rail { display: flex; } }
-.brief-rail a { width: 22px; height: 22px; display: grid; place-items: center; }
+.brief-rail a { width: 44px; height: 44px; display: grid; place-items: center; }
 .brief-rail i {
   width: 7px; height: 7px; border-radius: var(--caelus-radius-pill);
   border: 1.5px solid var(--caelus-ink-muted); background: transparent;

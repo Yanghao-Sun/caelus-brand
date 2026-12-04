@@ -1,8 +1,10 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { existsSync, readFileSync } from "node:fs";
+import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
 import { handleRpc } from "./server.mjs";
-import { auditStatic, auditVisibleCopy, normalizeSurface } from "./audit.mjs";
+import { auditRender, auditStatic, auditVisibleCopy, normalizeSurface } from "./audit.mjs";
 
 const CANONICAL_B01_7 = `<svg viewBox="90 58 495 80"><path fill="currentColor" d="M162.86 124.87 M202.95 62 M568.12 127.87"/></svg>`;
 
@@ -306,5 +308,41 @@ test("RSI-M1 surface alias normalization, keynote COPY-01, and MCP brand_audit e
     "auto",
   ]) {
     assert.ok(surfEnum.includes(s), `brand_audit surface enum missing ${s}`);
+  }
+});
+
+test("RSI-M2 WCAG 2.1 SC 1.4.3: disabled .caelus-deck-btn does not false-fail RENDER-04 contrast", async () => {
+  const dir = mkdtempSync(join(tmpdir(), "caelus-audit-m2-"));
+  try {
+    const fonts = readFileSync(new URL("../fonts/fonts-embedded.css", import.meta.url), "utf8");
+    const tokens = readFileSync(new URL("../tokens/tokens.css", import.meta.url), "utf8");
+    const components = readFileSync(new URL("../tokens/components.css", import.meta.url), "utf8");
+    const b01 = readFileSync(new URL("../logos/caelus-b01-master.svg", import.meta.url), "utf8");
+    const file = join(dir, "deck.html");
+    writeFileSync(
+      file,
+      `<!doctype html><html lang="en"><head><meta charset="utf-8"><style>${fonts}\n${tokens}\n${components}</style></head><body>
+        <main class="caelus-deck-stage">
+          <section class="caelus-slide is-active tone-night">
+            <div class="caelus-slide-head"><span class="caelus-wordmark" style="height:22px;">${b01}</span></div>
+            <div class="caelus-slide-body"><h1>Caelus Hub Keynote</h1></div>
+            <div class="caelus-slide-foot"><span>Global English</span><span>01 / 04</span></div>
+          </section>
+          <div class="caelus-deck-bar">
+            <span>01 / 04</span>
+            <div class="caelus-deck-actions">
+              <button type="button" class="caelus-deck-btn" disabled>Previous</button>
+              <button type="button" class="caelus-deck-btn is-primary">Next</button>
+            </div>
+          </div>
+        </main>
+      </body></html>`,
+      "utf8"
+    );
+    const res = await auditRender({ target: file, surface: "keynote", external: true, shotDir: join(dir, "shots") });
+    const render04 = res.findings.filter((f) => f.rule === "RENDER-04");
+    assert.equal(render04.length, 0, `Disabled .caelus-deck-btn triggered RENDER-04: ${JSON.stringify(render04)}`);
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
   }
 });

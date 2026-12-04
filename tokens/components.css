@@ -96,6 +96,7 @@
   min-height: 44px;
   padding: 0 16px;
   border-radius: var(--caelus-radius-pill);
+  font-family: var(--caelus-font-sans);
   font-size: 13px;
   font-weight: 500;
   cursor: pointer;
@@ -109,7 +110,10 @@
   border-color: var(--caelus-ivory);
 }
 .caelus-deck-btn:disabled {
-  opacity: 0.4;
+  background: transparent;
+  color: var(--caelus-ink-on-dark-muted);
+  border-color: rgba(249, 247, 244, 0.16);
+  opacity: 0.55;
   cursor: not-allowed;
   pointer-events: none;
 }
@@ -311,11 +315,12 @@
   gap: 6px;
   padding: 3px 10px;
   border-radius: var(--caelus-radius-pill);
-  font-family: var(--caelus-font-mono);
+  font-family: var(--caelus-font-sans);
   font-size: 11.5px;
   font-weight: 500;
   white-space: nowrap;
 }
+.caelus-badge.is-mono { font-family: var(--caelus-font-mono); font-variant-numeric: tabular-nums; }
 .caelus-badge.is-ok { background: var(--caelus-ok-bg); color: var(--caelus-ok-ink); }
 .caelus-badge.is-warn { background: var(--caelus-warn-bg); color: var(--caelus-warn-ink); }
 .caelus-badge.is-danger { background: var(--caelus-danger-bg); color: var(--caelus-danger-ink); }
@@ -536,6 +541,7 @@
   color: var(--caelus-btn-primary-ink);
   border: 1px solid var(--caelus-btn-primary-bg);
 }
+.caelus-btn-primary:hover { background: var(--caelus-accent-hover); }
 .caelus-btn-secondary {
   background: var(--caelus-glass-bg-strong);
   color: var(--caelus-ink);
@@ -590,11 +596,15 @@
 .caelus-hairline-table td {
   padding: 12px 16px;
   text-align: left;
+  vertical-align: top;
   border-bottom: 1px solid var(--caelus-border-subtle);
 }
-.caelus-hairline-table td { vertical-align: top; }
 .caelus-hairline-table.is-compact th,
 .caelus-hairline-table.is-compact td { padding: 8px 10px; }
+.caelus-hairline-table.is-flush th:first-child,
+.caelus-hairline-table.is-flush td:first-child { padding-left: 0; }
+.caelus-hairline-table.is-flush th:last-child,
+.caelus-hairline-table.is-flush td:last-child { padding-right: 0; }
 .caelus-hairline-table th {
   font-size: 0.75rem;
   font-weight: 500;

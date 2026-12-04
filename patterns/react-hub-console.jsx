@@ -28,44 +28,39 @@ export function CaelusHubConsoleShell({
   return (
     <div
       data-caelus-theme={resolvedTheme}
-      className="min-h-screen flex bg-caelus-ivory text-caelus-ink font-sans overflow-x-clip"
+      className="caelus-console-shell text-caelus-ink font-sans overflow-x-clip"
     >
-      {/* Left Navigation Rail (236px desktop, Stone Light / Velvet Dark) */}
-      <aside className="hidden lg:flex w-[236px] shrink-0 flex-col bg-caelus-stone border-r border-subtle p-5 gap-6">
-        <div className="flex flex-col gap-1 pb-4 border-b border-subtle">
-          <CaelusWordmark height={17} />
-          <span className="font-mono text-xs text-caelus-ink-muted">{hubLabel}</span>
-        </div>
+      {/* Left Navigation Rail (236px desktop, Stone Light / Velvet Dark via .caelus-console-rail) */}
+      <aside className="caelus-console-rail gap-6">
+        <div className="flex flex-col gap-6">
+          <div className="flex flex-col gap-1 pb-4 border-b border-subtle">
+            <CaelusWordmark height={17} />
+            <span className="font-mono text-xs text-caelus-ink-muted">{hubLabel}</span>
+          </div>
 
-        <nav aria-label="Console sections" className="flex flex-col gap-1">
-          {navItems.map((item) => {
-            const active = item.id === activeNav;
-            return (
-              <button
-                key={item.id}
-                type="button"
-                onClick={() => onNav(item.id)}
-                aria-current={active ? "page" : undefined}
-                className={`caelus-press min-h-[44px] px-3 rounded-sm flex items-center gap-3 text-sm font-medium text-left whitespace-nowrap transition-colors ${
-                  active
-                    ? "bg-caelus-surface text-caelus-ink shadow-caelus-subtle border border-subtle"
-                    : "text-caelus-ink-2 hover:bg-caelus-ivory"
-                }`}
-              >
-                {item.icon}
-                <span>{item.label}</span>
-              </button>
-            );
-          })}
-        </nav>
+          <nav aria-label="Console sections" className="flex flex-col gap-1">
+            {navItems.map((item) => {
+              const active = item.id === activeNav;
+              return (
+                <button
+                  key={item.id}
+                  type="button"
+                  onClick={() => onNav(item.id)}
+                  aria-current={active ? "page" : undefined}
+                  className={`caelus-console-nav-item caelus-press ${active ? "is-active" : ""}`}
+                >
+                  {item.icon}
+                  <span>{item.label}</span>
+                </button>
+              );
+            })}
+          </nav>
+        </div>
       </aside>
 
       {/* Main Operational Workspace */}
-      <div className="flex-1 min-w-0 flex flex-col">
-        <header
-          className="px-5 lg:px-10 py-4 border-b border-subtle flex items-center justify-between gap-3"
-          style={{ background: "linear-gradient(180deg, var(--caelus-dawn-soft) 0%, var(--caelus-ivory) 100%)" }}
-        >
+      <div className="min-w-0 flex flex-col">
+        <header className="caelus-console-header px-5 lg:px-10 py-4 border-b border-subtle flex items-center justify-between gap-3">
           <div className="flex items-center gap-3 lg:hidden">
             <button
               type="button"

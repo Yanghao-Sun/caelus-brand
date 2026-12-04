@@ -1,6 +1,8 @@
-<!-- Caelus Pattern: pocket-booklet-print (Surface: collateral_print)
+<!-- Caelus Pattern: pocket-booklet-print (Surface: collateral_print, v1.1.0)
      Fixes QSG alpha height drift: exact locked 135/178 physical aspect ratio,
-     clean rounded/cutout artwork framing (ZERO radial vignette halos), B01 SVG wordmark -->
+     clean rounded/cutout artwork framing (ZERO radial vignette halos), B01 SVG wordmark
+     at height >= 15px (>= 88px wide). Always pair interior setup steps with crisp, simple
+     Dusk technical line diagrams inside .qsg-art-stage rather than leaving empty paper voids. -->
 <style>
 .qsg-page {
   width: 100%;
@@ -18,6 +20,10 @@
   background: var(--caelus-grad-cover);
   justify-content: space-between;
 }
+.qsg-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.qsg-kicker { font-size: 12px; font-weight: 600; color: var(--caelus-accent); margin: 0 0 4px; }
+.qsg-title { font-size: 22px; font-weight: 400; line-height: 1.2; margin: 0; }
+.qsg-copy { font-size: 14.5px; line-height: 1.55; color: var(--caelus-ink-2); margin: 0; }
 .qsg-art-stage {
   flex: 1 1 0;
   min-height: 0;
@@ -33,7 +39,7 @@
   width: 100%; height: 100%; object-fit: cover;
   border-radius: var(--caelus-radius-md); border: 1px solid var(--caelus-border-subtle);
 }
-/* Cover hardware cutout floats directly on Dawn wash with soft contact shadow */
+/* Cover hardware cutout or hero elevation SVG floats directly on Dawn wash with soft contact shadow */
 .qsg-art-cutout {
   max-width: 92%; max-height: 92%; object-fit: contain;
   filter: drop-shadow(0 18px 26px rgba(31, 48, 86, 0.14));
@@ -48,3 +54,40 @@
   .qsg-page { width: 135mm; height: 178mm; aspect-ratio: auto; padding: 10mm 11mm 8mm; }
 }
 </style>
+
+<!-- Minimal Starter Skeleton (135 × 178mm Cover + Setup Step) -->
+<article class="qsg-page qsg-page-cover" data-collateral-frame="qsg-01">
+  <header class="qsg-head">
+    <!-- Canonical B01 height: 15px renders ~93px wide (>= 88px min-width invariant) -->
+    <span class="caelus-wordmark" style="height: 15px;">{{B01_SVG}}</span>
+    <span style="font-size: 12px; color: var(--caelus-ink-muted);">Quick Start</span>
+  </header>
+  <div>
+    <h1 class="qsg-title" style="font-size: 26px; font-weight: 300;">Welcome home.</h1>
+    <p class="qsg-copy" style="margin-top: 6px;">Caelus Hub &amp; Gen-1 Voice Module setup in four quiet steps.</p>
+  </div>
+  <div class="qsg-art-stage">
+    <!-- Use assets/hub-hero-elevation.svg or transparent hardware cutout on Dawn covers -->
+    <div class="qsg-art-cutout" style="width: 100%;">{{HERO_SVG}}</div>
+  </div>
+  <footer class="qsg-foot">
+    <span>Caelus Hub · Global English</span>
+    <span class="qsg-folio">01 / 08</span>
+  </footer>
+</article>
+
+<article class="qsg-page" data-collateral-frame="qsg-02">
+  <div>
+    <p class="qsg-kicker">Step 1</p>
+    <h2 class="qsg-title">Place Hub &amp; snap Voice Module</h2>
+    <p class="qsg-copy" style="margin-top: 6px;">Plug in the pure-gateway Hub near power, then snap the Gen-1 Voice Module onto its magnetic wall plate.</p>
+  </div>
+  <div class="qsg-art-stage">
+    <!-- Pair every setup step with a crisp Dusk technical line diagram (never leave an empty paper void) -->
+    <div class="qsg-art-line" style="width: 100%;">{{ANATOMY_SVG}}</div>
+  </div>
+  <footer class="qsg-foot">
+    <span>Physical mic mute sits on the right side edge</span>
+    <span class="qsg-folio">02 / 08</span>
+  </footer>
+</article>
