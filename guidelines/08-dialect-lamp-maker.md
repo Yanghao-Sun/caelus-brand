@@ -6,7 +6,7 @@
 
 ## 1. Shared House DNA (Same Family as Hub)
 - Exact same **`B01` SVG wordmark** (`C Λ E L U S .`).
-- Exact same **`--caelus-ivory` (`#F9F7F4`) / `--caelus-surface` (`#FCFBF9`) / `--caelus-dusk` (`#1F3056`) / `--caelus-accent` (`#3E629C`)** ink and paper foundation.
+- Exact same **`--caelus-ivory` (`#F9F7F4`) / `--caelus-surface` (`#FCFBF9`) / `--caelus-dusk` (`#1F3056`) / `--caelus-accent` (`#315288`)** ink and paper foundation.
 - Exact same **`Plus Jakarta Sans` + `IBM Plex Mono`** font stack and engineering craft floor.
 
 ## 2. How Lamp's Dialect Deliberately Diverges from Hub

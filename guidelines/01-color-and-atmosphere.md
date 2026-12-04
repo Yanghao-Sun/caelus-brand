@@ -13,7 +13,7 @@ Caelus's signature visual cue is the **Circadian Sky** — moving naturally from
 | `--caelus-mist` | `#D0D9E8` | `oklch(87.8% 0.024 256)` | Subtle afternoon breath at page transitions (must smoothly bridge into Dusk/Night, never hard-cut!) |
 | `--caelus-dusk` | `#1F3056` | `oklch(31.8% 0.074 260)` | **Primary ink**, `B01` wordmark on light surfaces, primary buttons, active filled pills, technical line art |
 | `--caelus-night` | `#162344` | `oklch(25.2% 0.068 262)` | Closing footers, dark frosted glass bars over photography, Voice Module OLED backdrop |
-| `--caelus-accent` | `#3E629C` | `oklch(49.5% 0.095 258)` | Links, quiet section kickers, focus rings, technical diagram active cues |
+| `--caelus-accent` | `#315288` | `oklch(44.2% 0.095 258)` | Links, quiet section kickers, focus rings, technical diagram active cues (WCAG AA verified on Ivory & Circadian Sky) |
 
 ## 2. Three Hard Color Laws
 1. **Hardware Aqua (`#3BE5DC`) Is Strictly Hardware Telemetry:**

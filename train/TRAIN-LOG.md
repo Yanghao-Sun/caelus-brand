@@ -64,7 +64,24 @@
 
 ---
 
-## 6. Open `L3` Hardware-Truth Tensions Surfaced for Frank (Flagged, Not Guessed)
+## 6. 5-Round Controlled RSI Experiment (`rsi-r0` → `rsi-r5` / `v1.4.0`, 2026-12-04 BJT)
+- **Goal:** Stress-test `caelus-brand` on 5 rounds of completely **unseen random simulation homeworks** spanning Keynote, Mobile App Onboarding, Desktop Diagnostics Web App, Analytical Field Report + 1-Page Executive Brief, and 3-Format Marketing Collaterals, tracking **before vs. after** CSS friction, Layer-0 audits, System Brand scores, Blind Outsider Taste (`/10`), Blind Stiffness (`1–5`), and Spec Bloat Risk to empirically locate the **Pareto-optimal checkpoint** (verifying where more training stops helping).
+- **Clean-Room Panel:** `evaluator-system` (`Gemini 4 Neon High`) + strictly blind PNG-only `evaluator-outsider` (`Gemini 4 Carbon High` distinct model branch; preferred `claude-opus-5-5-high` returned upstream `429 RESOURCE_EXHAUSTED` at launch).
+
+| Checkpoint | Unseen Homework | CSS Friction (`v1 → v2`) | `components.css` | Layer 0 (`v1 → v2`) | Brand (`v1 → v2`) | Blind Taste (`v1 → v2`) | Stiffness (`v1 → v2`) | Bloat Risk | Key System Delta |
+| :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :--- |
+| **`rsi-r0`** (`21aa43d`) | Baseline (`v1.3.0`) | — | `322L` | — | — | — | — | `low` | Pre-RSI baseline (no `keynote` surface) |
+| **`rsi-r1`** (`0a0d65e`) | **HW-1 · 16:9 Partner Keynote** (6 slides) | `83 → 50L` | `453L` | `3F/4W → 0F/0W` | `64 → 89` | `5.4 → 7.5` (`POLISH`) | `4 → 3` | `low` | Added `keynote` spec/pattern/recipes, global `.caelus-wordmark svg` scaling guard, alpha-composited `resolveBg()`, `--surface keynote` |
+| **`rsi-r2`** (`2eb6dbf`) | **HW-2 · Mobile Setup Wizard** (React Light↔Dark + Error) | `105 → 25L` | `542L` | `4F/1W → 0F/0W` | `68 → 92` | `5.8 → 8.1` (`POLISH`) | `4 → 2` | `low` | Deepened Light `--caelus-accent` (`#315288`, >=5:1 on Sky), seamless mobile header + flow primitives, hardened React prop ergonomics, fixed Tailwind `::-moz-placeholder` |
+| **`rsi-r3`** (`f760223`) | **HW-3 · Desktop Diagnostics Console** (React Light↔Dark + Modal) | `111 → 25L` | `632L` | `1F/0W → 0F/0W` | `80 → 94` | `6.6 → 8.6` (**`SHIP`**) | `3 → 2` | `medium` | Cool twilight Dark header (`--caelus-console-wash`), contracted `.caelus-input` + console shell/badges/GPU `scaleX` progress, harmonized `38px` `CaelusStatusPill` |
+| **`rsi-r4`** (`28111c4`) | **HW-4A Field Report + HW-4B 1-Page Memo** | `32/22 → 32/24L` | **`632L (+0)`** | `0F/2W → 0F/0W` | `87 → 95` | `7.8 → 9.1` (**`SHIP` · Peak**) | `2 → 1` | **`low`** | **Subtraction / De-Rigidification:** scoped `BRIEF-01/02` & `RENDER-05` strictly to scrollytelling decks; added 3 editorial modes to `surfaces.json` (`+0` CSS) |
+| **`rsi-r5`** (`v1.4.0`) | **HW-5 · A6 Postcard + 1200×628 Social OG + 600px Email** | `49 → 55L` (~18/fmt) | **`632L (+0)`** | `0F/1W → 0F/0W` | `90 → 96` | **`8.3 → 9.0`** (**`SHIP`**) | `2 → 1` | **`low`** | **Zero-Bloat Maturity Sync:** `+0` new CSS, `+0` new rules — synced `tokens.json`, `print-cmyk.json`, `guidelines/01` & `08`, `manifest`, `SKILL.md`, `audit.test.mjs` (`9/9 PASS`). Cross-surface family cohesion: **`9.0/10`**. |
+
+- **Empirical Optimal Checkpoint Verdict:** **`rsi-r5` (`v1.4.0`)** sits squarely on the Pareto frontier. Unseen surfaces now land at `8.3/10` (`90/100`, `0 FAIL`, `~16` CSS lines/format) on the **very first pass** with `1/5` stiffness. Both evaluators independently warned **NOT to add R6+ CSS/rules** — remaining gains (`9.1 → 9.5+`) depend on real studio hardware photography and physical room proof clips (`HUB-P1/P2`), not stricter templates. Reusable gym protocol saved in `train/RSI-PLAYBOOK.md`.
+
+---
+
+## 7. Open `L3` Hardware-Truth Tensions Surfaced for Frank (Flagged, Not Guessed)
 
 1. **Voice Module Controls:** `vault/L3/products/hub.md` & `proof_matrix.md` (`HUB-P3`) describe a **physical mic mute button** plus wake-word/button trigger, whereas QSG Alpha (`hub_quick_start_manual_alpha.html`) & `hub_ujm_v2.html` describe a **single side button (no mute switch; auto-mutes at rest)**.
 2. **Hub Ethernet Port:** Adopted `vault/workshops/02-hub-product-truth-and-user-journey.md` L65 mentions `(+ Ethernet near router)`, while `hub.md` is silent and QSG Alpha omitted Ethernet. `v1.0.0` guidelines & specs deliberately refrain from asserting `"NO Ethernet"` until Frank settles L3.

@@ -6,10 +6,10 @@ import { auditStatic, auditVisibleCopy } from "./audit.mjs";
 
 const CANONICAL_B01_7 = `<svg viewBox="90 58 495 80"><path fill="currentColor" d="M162.86 124.87 M202.95 62 M568.12 127.87"/></svg>`;
 
-test("MCP initialize + tools/list exposes all 8 deterministic brand tools at v1.3.0", async () => {
+test("MCP initialize + tools/list exposes all 8 deterministic brand tools at v1.4.0", async () => {
   const init = await handleRpc({ jsonrpc: "2.0", id: 1, method: "initialize", params: { protocolVersion: "2025-06-18" } });
   assert.equal(init.result.serverInfo.name, "caelus-brand");
-  assert.equal(init.result.serverInfo.version, "1.3.0");
+  assert.equal(init.result.serverInfo.version, "1.4.0");
 
   const list = await handleRpc({ jsonrpc: "2.0", id: 2, method: "tools/list" });
   const names = list.result.tools.map((t) => t.name);
@@ -38,9 +38,18 @@ test("MCP brand_get_spec returns formal foundations & per-surface numeric anatom
     params: { name: "brand_get_spec", arguments: { target: "foundations" } },
   });
   const found = JSON.parse(foundRes.result.content[0].text).spec;
-  assert.equal(found.version, "1.3.0");
+  assert.equal(found.version, "1.4.0");
   assert.equal(found.glass_and_elevation_tiers.tiers.length, 6);
   assert.ok(found.production_model.formula.includes("Design System Spec"));
+
+  const knRes = await handleRpc({
+    jsonrpc: "2.0",
+    id: 23,
+    method: "tools/call",
+    params: { name: "brand_get_spec", arguments: { target: "keynote" } },
+  });
+  const kn = JSON.parse(knRes.result.content[0].text).spec;
+  assert.equal(kn.layout.aspect_ratio, "16/9");
 
   const mobRes = await handleRpc({
     jsonrpc: "2.0",
@@ -81,8 +90,9 @@ test("MCP brand_get_tokens returns unified v1.3.0 Light/Dark CSS, components CSS
   }
   const tokens = JSON.parse(payloads.json);
   const cmyk = JSON.parse(payloads.print_cmyk);
-  assert.equal(tokens.version, "1.3.0");
-  assert.equal(cmyk.version, "1.3.0");
+  assert.equal(tokens.version, "1.4.0");
+  assert.equal(cmyk.version, "1.4.0");
+  assert.equal(tokens.color.accent.slate.$value, "#315288");
   assert.ok(payloads.components_css.includes(".caelus-floating-nav"), "components.css should ship canonical floating capsule nav");
   assert.ok(payloads.components_css.includes(".caelus-tile"), "components.css should ship canonical glass tile");
   assert.equal(tokens.color.circadian.dawn.cmyk, cmyk.swatches.dawn_tint.cmyk);
@@ -231,4 +241,19 @@ test("Layer-0 brand_audit catches CNY currency leak while passing clean Caelus H
   const missingActiveUi = themedUi.replace(".caelus-press:active { transform: scale(0.975); }", "");
   const missingActiveRes = auditStatic({ html: missingActiveUi, surface: "product_ui", external: true });
   assert.ok(missingActiveRes.findings.some((f) => f.rule === "VI-14"), "should warn on missing :active on product_ui");
+});
+
+test("RSI R4 subtraction: non-scrollytelling brief_report memos pass without fake 100svh/scroll-snap rules", () => {
+  const memoHtml = `
+    <!doctype html><html lang="en"><head><style>
+      :root { --caelus-ivory: #F9F7F4; --caelus-ink: #1F3056; --caelus-focus: #315288; --caelus-font-sans: "Plus Jakarta Sans", sans-serif; }
+      html, body { overflow-x: clip; }
+      body { font-family: var(--caelus-font-sans); font-weight: 400; background: var(--caelus-ivory); color: var(--caelus-ink); }
+      :focus-visible { outline: 2px solid var(--caelus-focus); }
+      @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+    </style></head><body>${CANONICAL_B01_7}<h1>1-Page Decision Memo</h1><p>Local Web UI stays $0/mo.</p></body></html>
+  `;
+  const res = auditStatic({ html: memoHtml, surface: "brief_report", external: false });
+  assert.equal(res.ok, true);
+  assert.equal(res.counts.warn, 0, JSON.stringify(res.findings));
 });

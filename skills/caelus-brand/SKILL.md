@@ -1,7 +1,7 @@
 ---
 name: caelus-brand
 description: Official Caelus Brand & Visual Identity skill (replaces Hallmark for all Caelus work). Executes Caelus's 3-layer production architecture — Design System Spec (规范) + Starter Template (模板) + Aesthetics-Based Micro-Tuning (审美微调) -> Evaluator Loop — via caelus-brand MCP for any Caelus web page, Mobile App / Desktop Console, executive brief, marketing collateral, print manual, or packaging.
-version: 1.3.0
+version: 1.4.0
 ---
 
 # Caelus Brand — Spec + Template + Aesthetic Micro-Tuning
@@ -19,7 +19,7 @@ Every Caelus artifact — Mobile App, Desktop Hub Console, Brand Website, Execut
 
 ### 1. Ground via `caelus-brand` MCP (Never Guess Specs or Tokens from Memory)
 Before writing HTML, CSS, React, or art prompts:
-1. Identify the exact surface: `app_mobile` | `app_desktop` | `website` | `brief_report` | `collateral_pocket` | `collateral_a4` | `packaging` | `lamp_maker`.
+1. Identify the exact surface: `app_mobile` | `app_desktop` | `website` | `brief_report` (`scrollytelling_deck` / `analytical_report` / `one_page_memo`) | `keynote` | `collateral_pocket` | `collateral_a4` | `packaging` | `lamp_maker`.
 2. Query `caelus-brand` MCP (or run `node /home/frank/caelus-brand/mcp/server.mjs`):
    - `brand_get_spec(target="<surface>")` — exact font sizes, weights, spacing, concentric radii, 6-tier Light/Dark glass opacity & blur, z-index strata, locked `invariants`, and permitted `aesthetic_levers`.
    - `brand_get_guidelines(topic="core")` + `brand_get_guidelines(topic="<surface_guideline>")`
