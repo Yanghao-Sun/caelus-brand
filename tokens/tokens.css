@@ -252,6 +252,7 @@
 [data-caelus-theme="dark"],
 [data-caelus-theme="dark"] [data-caelus-atmosphere],
 .caelus-dark {
+  color-scheme: dark;
   --caelus-ivory: #101824;
   --caelus-surface: #162134;
   --caelus-stone: #1C2940;

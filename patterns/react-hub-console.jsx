@@ -27,6 +27,7 @@ export function CaelusHubConsoleShell({
 
   return (
     <div
+      data-product-shell=""
       data-caelus-theme={resolvedTheme}
       className="caelus-console-shell text-caelus-ink font-sans overflow-x-clip"
     >
@@ -61,7 +62,7 @@ export function CaelusHubConsoleShell({
       {/* Main Operational Workspace */}
       <div className="min-w-0 flex flex-col">
         <header className="caelus-console-header border-b border-subtle">
-          <div className="px-5 lg:px-10 py-4 max-w-[1160px] w-full flex items-center justify-between gap-3">
+          <div className="px-5 lg:px-10 py-4 max-w-[1100px] w-full flex items-center justify-between gap-3">
             <div className="flex items-center gap-3 lg:hidden">
               <button
                 type="button"
@@ -85,7 +86,7 @@ export function CaelusHubConsoleShell({
           </div>
         </header>
 
-        <main className="flex-1 px-5 lg:px-10 py-7 max-w-[1160px] w-full">{children}</main>
+        <main className="flex-1 px-5 lg:px-10 py-7 max-w-[1100px] w-full">{children}</main>
       </div>
 
       <CaelusDrawer

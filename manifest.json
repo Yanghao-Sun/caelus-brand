@@ -1,6 +1,6 @@
 {
   "name": "caelus-brand",
-  "version": "1.4.0",
+  "version": "1.5.0-alpha.1",
   "status": "production",
   "updated_at": "2026-12-04T08:18:00+08:00",
   "production_model": "Design System Spec (specs/*.json + tokens/components.css) + Starter Templates (patterns/*) + Aesthetics-Based Micro-Tuning (surface aesthetic_levers) -> Evaluator Loop (Layer-0 brand_audit + 3-Seat Panel)",

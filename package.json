@@ -1,6 +1,6 @@
 {
   "name": "@caelus/brand",
-  "version": "1.4.0",
+  "version": "1.5.0-alpha.1",
   "description": "Caelus Official Brand & Visual Identity System — canonical tokens, B01 master logo kit, multi-surface guidelines, deterministic brand auditor, and MCP server.",
   "type": "module",
   "license": "UNLICENSED",

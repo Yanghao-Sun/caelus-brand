@@ -8,10 +8,10 @@ import { auditRender, auditStatic, auditVisibleCopy, normalizeSurface } from "./
 
 const CANONICAL_B01_7 = `<svg viewBox="90 58 495 80"><path fill="currentColor" d="M162.86 124.87 M202.95 62 M568.12 127.87"/></svg>`;
 
-test("MCP initialize + tools/list exposes all 8 deterministic brand tools at v1.4.0", async () => {
+test("MCP initialize + tools/list exposes all 8 deterministic brand tools at v1.5.0-alpha.1", async () => {
   const init = await handleRpc({ jsonrpc: "2.0", id: 1, method: "initialize", params: { protocolVersion: "2025-06-18" } });
   assert.equal(init.result.serverInfo.name, "caelus-brand");
-  assert.equal(init.result.serverInfo.version, "1.4.0");
+  assert.equal(init.result.serverInfo.version, "1.5.0-alpha.1");
 
   const list = await handleRpc({ jsonrpc: "2.0", id: 2, method: "tools/list" });
   const names = list.result.tools.map((t) => t.name);
@@ -40,7 +40,7 @@ test("MCP brand_get_spec returns formal foundations & per-surface numeric anatom
     params: { name: "brand_get_spec", arguments: { target: "foundations" } },
   });
   const found = JSON.parse(foundRes.result.content[0].text).spec;
-  assert.equal(found.version, "1.4.0");
+  assert.equal(found.version, "1.5.0-alpha.1");
   assert.equal(found.glass_and_elevation_tiers.tiers.length, 6);
   assert.ok(found.production_model.formula.includes("Design System Spec"));
 

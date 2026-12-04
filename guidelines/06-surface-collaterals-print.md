@@ -17,7 +17,7 @@
 - **Medium-Native Variety & Honest Materiality Law (Break Monotonous Template Stamping):**
   - Never stamp the identical `"eyebrow -> headline -> full-width rule -> 01/02/03 rows -> rounded callout"` template across every collateral format. Let each physical object obey its real medium:
     - **Founder letters & welcome notes** read like calm personal correspondence on warm uncoated stock — restrained ink typography, natural salutation/sign-off, zero web gradients, zero numbered marketing rows, and zero shaded vector hardware mockups.
-    - **Physical print cards & in-box inserts** breathe with crisp ink-on-stock typography and `0.5pt` Dusk hairlines — NEVER stamp shaded vector mockups (`hub-hero-elevation.svg`) onto box inserts where the physical hardware sits centimeters away, and never use screen gradients on plain cardstock interiors.
+    - **Physical print cards & in-box inserts** breathe with crisp ink-on-stock typography and `0.5pt` Dusk hairlines — NEVER stamp shaded/fake-3D vector mockups onto box inserts where the physical hardware sits centimeters away, and never use screen gradients on plain cardstock interiors.
     - **Technical spec sheets & setup steps** pair clear human specs with crisp `0.5pt–1pt` orthographic line art (`hub-two-piece-anatomy.svg`) rather than decorative web widgets.
 
 ## 2. Cover vs. Interior Visual Grammar

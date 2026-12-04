@@ -43,6 +43,9 @@
   --caelus-btn-primary-bg: var(--caelus-ivory);
   --caelus-btn-primary-ink: var(--caelus-dusk);
   --caelus-accent-hover: var(--caelus-stone);
+  --caelus-ink-2: rgba(249, 247, 244, 0.84);
+  --caelus-ink-muted: var(--caelus-ink-on-dark-muted);
+  --caelus-border-subtle: var(--caelus-border-on-dark);
   background: var(--caelus-night);
   color: var(--caelus-ink-on-dark);
   outline: 1px solid var(--caelus-border-on-dark);
@@ -318,7 +321,7 @@
 .caelus-badge.is-ok { background: var(--caelus-ok-bg); color: var(--caelus-ok-ink); }
 .caelus-badge.is-warn { background: var(--caelus-warn-bg); color: var(--caelus-warn-ink); }
 .caelus-badge.is-danger { background: var(--caelus-danger-bg); color: var(--caelus-danger-ink); }
-.caelus-badge.is-info { background: var(--caelus-stone); color: var(--caelus-ink-2); }
+.caelus-badge.is-info { background: var(--caelus-surface); color: var(--caelus-ink-2); border: 1px solid var(--caelus-border-subtle); }
 .caelus-badge.is-primary { background: var(--caelus-btn-primary-bg); color: var(--caelus-btn-primary-ink); }
 .caelus-progress-track {
   width: 100%;
@@ -439,6 +442,7 @@
   height: 100%;
   border-radius: var(--caelus-radius-pill);
   background: var(--caelus-rail-fill-warm);
+  transform-origin: left center;
 }
 .caelus-inline-fill.tone-soft { background: var(--caelus-rail-fill-soft); }
 .caelus-inline-fill.tone-day { background: var(--caelus-rail-fill-day); }

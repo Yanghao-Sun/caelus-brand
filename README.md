@@ -1,4 +1,4 @@
-# Caelus Brand & Visual Identity System (`@caelus/brand` · v1.4.0)
+# Caelus Brand & Visual Identity System (`@caelus/brand` · v1.5.0-alpha.1)
 
 > **Single source of truth** implementing Caelus's three-layer production model: **Design System Spec (`specs/*.json` + `tokens/components.css`) + Canonical Starter Templates (`patterns/*`) + Aesthetics-Based Micro-Tuning (`aesthetic_levers`) → Evaluator Loop (`brand_audit` + 3-Seat Panel)**.
 

@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 320" fill="none" role="img" aria-label="Caelus Hub two-piece core orthographic industrial elevation diagram">
   <title>Caelus Hub Two-Piece Core — Orthographic Industrial Elevation (Indexed 01–04)</title>
-  <desc>Callout legend: 01 Pure-gateway Caelus Hub (no mic or speaker); 02 Rear recovery QR plate, USB-C power port, and reset pinhole; 03 Wall-mounted Gen-1 Voice Module with OLED screen, micro-perforation speaker grille, and physical mic mute toggle; 04 Magnetic flush wall plate and 90-degree USB-C power channel.</desc>
+  <desc>Callout legend: 01 Pure-gateway Caelus Hub (no mic or speaker); 02 Rear recovery QR plate, USB-C power port, and reset pinhole; 03 Wall-mounted Gen-1 Badge (Gen-1 Voice Module) with OLED screen, micro-perforation speaker grille, and physical mic mute toggle; 04 Magnetic flush wall plate and 90-degree USB-C power channel.</desc>
   <g stroke="#1F3056" stroke-opacity="0.16" stroke-width="0.45" stroke-dasharray="2 3">
     <line x1="36" y1="130" x2="262" y2="130"/>
     <line x1="334" y1="26" x2="334" y2="294"/>

@@ -81,7 +81,30 @@
 
 ---
 
-## 7. Open `L3` Hardware-Truth Tensions Surfaced for Frank (Flagged, Not Guessed)
+## 7. Full & Clean 5-Round × 6-Surface Cold-Start RSI Matrix (`rsi-m1` → `rsi-m4` / **`v1.5.0-alpha.1` Alpha Freeze**, 2026-12-04 BJT)
+- **Methodological Upgrade:** Unlike Section 6 (which tested 1 surface per round), every single round (`R1`–`R5`) spawned **6 fresh zero-context cold-start builders in parallel** across all 6 surfaces (`Mobile App`, `Web App`, `Executive Brief`, `Keynote`, `Analytical Report`, `Marketing Collateral`) on **30 unseen, non-repeating Caelus simulation briefs**. Every round was scored by **2 fresh unanchored evaluators** (Clean-Room System Evaluator on `Gemini 4 Neon XHigh` + strictly PNG-only Blind Art Director on `Gemini 4 Carbon High`), followed by an **unlabeled, independently shuffled `A/B/C/D/E` cross-round tournament**.
+
+| Round | Checkpoint Tested | Core CSS (`tokens`+`comp`) | Layer-0 (`audit.mjs`) | Bespoke CSS (Total / Avg) | System Brand | Blind Taste (`/10`) | Blind Stiffness (`1–5`) | Blind Cohesion (`/10`) | Shuffled Tournament (`Borda /30`, Avg Rank) |
+| :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| **R1** | `v1.4.0` (`39d69e2`) | `1,246L` | `5/6` (`1F, 2W`) | `407L` (`67.8`) | `93.2` | `6.00` | `3.50` | `6.80` | `16 / 30` (`3.33`, `2× #5`) |
+| **R2** | `rsi-m1` (`bfeb21a`) | `1,304L` (`+58`) | `4/6` (`4F, 3W`) | `407L` (`67.8`) | `93.8` | `6.80` | `3.20` | `7.80` | `19 / 30` (`2.83`, `2× #1`) |
+| **R3** | `rsi-m2` (`92f468e`) | `1,314L` (`+10`) | `5/6` (`1F, 2W`) | `321L` (`53.5`) | `94.0` | `6.60` *(dip)* | `3.50` *(stiff)* | `6.80` *(dip)* | `14 / 30` (`3.67`, `3× #5` — worst) |
+| **R4** | `rsi-m3` (`26934e5`) | **`1,290L` (`-24`!)** | **`6/6` (`0F, 0W`)** | `337L` (`56.2`) | **`95.5`** | `7.40` | **`2.83`** | **`8.40`** | `19 / 30` (`2.83`, `0× #5`) |
+| **R5** | **`rsi-m4` (`ccf36bf`)** | `1,298L` (`+8`) | **`6/6` (`0F, 0W`)** | **`264L` (`44.0`, `-35%`)** | `94.0` | **`7.57`** (`3/6 SHIP`) | `3.00` | `8.30` | **`22 / 30` (`2.33`, `#1 WINNER`, `0× #5`)** |
+
+- **6 Frozen Alpha Golden Winners (Preserved Locally under gitignored `train/alpha-winners/`):**
+  1. **Mobile App (`app_mobile`):** `R4` (`rsi-m3`, `0L` CSS, `PASS 0/0`) — Multi-Room Lighting, Blinds & Guest Access (harmonized Light/Dark sky, clean `270°` rotary sheet with duplicate linear bar removed).
+  2. **Web App (`app_desktop`):** `R5` (`rsi-m4`, `0L` CSS, `PASS 0/0`) — Local LAN Schedules & Quiet Hours Console (immediate above-the-fold operational workspace, flush hairline schedule table, Light/Dark parity).
+  3. **Executive Brief (`brief_report` / `scrollytelling_deck`):** `R2` (`rsi-m1`, `136L` CSS) — Kickstarter 30-Day Launch Countdown Playbook (calm `100svh` pacing + proportional 3-tone SVG waterfall).
+  4. **Keynote (`keynote`):** `R2` (`rsi-m1`, `84L` CSS) — Caelus Hub Material & Hardware Standards Partner Keynote (Dawn orthographic cover + large tactile Chalk Ivory / Warm Stone / Dusk Navy CMF plates & magnetic mount cross-section).
+  5. **Analytical Report (`brief_report` / `analytical_report`):** `R3` (`rsi-m2`, `96L` CSS, `PASS 0/0`) — Home LAN vs. Cloud-Relay Latency & Internet-Outage Resilience Field Report (Tufte hairline KPIs + `250 ms` P50/P95 chart directly above the fold).
+  6. **Marketing Collateral (`collateral_a4`):** `R1` (`v1.4.0`, `123L` CSS) — A4 Swiss-Grid Trade-Show Spec Sheet for ISE Barcelona (authentic uncoated paper, `0.5pt` Dusk hairlines, balanced 4-view elevation).
+- **Alpha Freeze Cleanup (`v1.5.0-alpha.1`):** Retired fake-shaded `assets/hub-hero-elevation.svg` (proven by R3 blind dip), added `color-scheme: dark` in `tokens.css`, fixed `.caelus-badge.is-info` on Stone bands & `.tone-night` muted ink/border remap & `.caelus-inline-fill` `transform-origin`, and synced `Gen-1 Badge` L3 naming across `assets/hub-two-piece-anatomy.svg`, `assets-spec/technical-line-art.md`, and `patterns/`.
+- **Stop-Gate Locked:** **Do NOT run another 5 simulation rounds until real CMF studio hardware photography lands** (post–Jan 25, 2027 pre-CNY samples) or when entering a net-new medium; further rule additions now risk raising stiffness without improving physical tactility.
+
+---
+
+## 8. Open `L3` Hardware-Truth Tensions Surfaced for Frank (Flagged, Not Guessed)
 
 1. **Voice Module Controls:** `vault/L3/products/hub.md` & `proof_matrix.md` (`HUB-P3`) describe a **physical mic mute button** plus wake-word/button trigger, whereas QSG Alpha (`hub_quick_start_manual_alpha.html`) & `hub_ujm_v2.html` describe a **single side button (no mute switch; auto-mutes at rest)**.
 2. **Hub Ethernet Port:** Adopted `vault/workshops/02-hub-product-truth-and-user-journey.md` L65 mentions `(+ Ethernet near router)`, while `hub.md` is silent and QSG Alpha omitted Ethernet. `v1.0.0` guidelines & specs deliberately refrain from asserting `"NO Ethernet"` until Frank settles L3.

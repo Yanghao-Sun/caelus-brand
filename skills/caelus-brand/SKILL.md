@@ -1,7 +1,7 @@
 ---
 name: caelus-brand
 description: Official Caelus Brand & Visual Identity skill (replaces Hallmark for all Caelus work). Executes Caelus's 3-layer production architecture — Design System Spec (规范) + Starter Template (模板) + Aesthetics-Based Micro-Tuning (审美微调) -> Evaluator Loop — via caelus-brand MCP for any Caelus web page, Mobile App / Desktop Console, executive brief, marketing collateral, print manual, or packaging.
-version: 1.4.0
+version: 1.5.0-alpha.1
 ---
 
 # Caelus Brand — Spec + Template + Aesthetic Micro-Tuning
