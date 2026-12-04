@@ -82,11 +82,11 @@
   --caelus-scrubber-fill-b: rgba(31, 48, 86, 0.34);
 
   /* Unified App Optical Material Tokens — Light: Circadian Liquid Glass */
-  --caelus-sky-top: #EBCBB7;
-  --caelus-sky-mid: #F4EFE9;
-  --caelus-sky-bot: #D4DFEC;
-  --caelus-orb-a: rgba(242, 188, 152, 0.60);
-  --caelus-orb-b: rgba(168, 194, 224, 0.48);
+  --caelus-sky-top: #F4EFE8;
+  --caelus-sky-mid: #F7F5F1;
+  --caelus-sky-bot: #E6ECF3;
+  --caelus-orb-a: rgba(246, 218, 196, 0.36);
+  --caelus-orb-b: rgba(196, 214, 235, 0.34);
 
   --caelus-glass-bg: rgba(255, 253, 250, 0.62);
   --caelus-glass-bg-strong: rgba(255, 253, 250, 0.82);
@@ -100,7 +100,7 @@
   --caelus-glass-shadow-float: 0 18px 40px -10px rgba(31, 48, 86, 0.22), 0 2px 8px rgba(31, 48, 86, 0.08);
   --caelus-sheet-blur: blur(28px) saturate(1.45);
   --caelus-nav-active-bg: rgba(31, 48, 86, 0.11);
-  --caelus-bottom-fade: linear-gradient(180deg, rgba(212, 223, 236, 0) 0%, rgba(212, 223, 236, 0.92) 68%, rgba(212, 223, 236, 0.98) 100%);
+  --caelus-bottom-fade: linear-gradient(180deg, rgba(230, 236, 243, 0) 0%, rgba(230, 236, 243, 0.92) 68%, rgba(230, 236, 243, 0.98) 100%);
   --caelus-code-bg: rgba(239, 236, 230, 0.88);
   --caelus-surface-on-dark: rgba(249, 247, 244, 0.12);
   --caelus-console-wash: var(--caelus-dawn-soft);
@@ -226,21 +226,21 @@
 /* Light-Mode Circadian Sky Shifts (Morning / Focus / Evening) */
 :root[data-caelus-atmosphere="morning"],
 [data-caelus-atmosphere="morning"] {
-  --caelus-sky-top: #F2CDBB;
-  --caelus-sky-mid: #F6F3EE;
-  --caelus-sky-bot: #CFE0EE;
-  --caelus-orb-a: rgba(246, 198, 168, 0.68);
-  --caelus-orb-b: rgba(152, 196, 230, 0.56);
-  --caelus-bottom-fade: linear-gradient(180deg, rgba(207, 224, 238, 0) 0%, rgba(207, 224, 238, 0.92) 68%, rgba(207, 224, 238, 0.98) 100%);
+  --caelus-sky-top: #F5E6DA;
+  --caelus-sky-mid: #F8F5F0;
+  --caelus-sky-bot: #E5EDF5;
+  --caelus-orb-a: rgba(246, 214, 188, 0.44);
+  --caelus-orb-b: rgba(192, 212, 234, 0.36);
+  --caelus-bottom-fade: linear-gradient(180deg, rgba(229, 237, 245, 0) 0%, rgba(229, 237, 245, 0.92) 68%, rgba(229, 237, 245, 0.98) 100%);
 }
 :root[data-caelus-atmosphere="focus"],
 [data-caelus-atmosphere="focus"] {
-  --caelus-sky-top: #CFE0EE;
-  --caelus-sky-mid: #F4F6F9;
-  --caelus-sky-bot: #E3EAF2;
-  --caelus-orb-a: rgba(154, 194, 228, 0.58);
-  --caelus-orb-b: rgba(236, 226, 214, 0.50);
-  --caelus-bottom-fade: linear-gradient(180deg, rgba(227, 234, 242, 0) 0%, rgba(227, 234, 242, 0.92) 68%, rgba(227, 234, 242, 0.98) 100%);
+  --caelus-sky-top: #E6EEF6;
+  --caelus-sky-mid: #F6F8FA;
+  --caelus-sky-bot: #ECEFF4;
+  --caelus-orb-a: rgba(190, 212, 234, 0.36);
+  --caelus-orb-b: rgba(242, 234, 224, 0.34);
+  --caelus-bottom-fade: linear-gradient(180deg, rgba(236, 239, 244, 0) 0%, rgba(236, 239, 244, 0.92) 68%, rgba(236, 239, 244, 0.98) 100%);
 }
 
 /* ============================================================================
@@ -248,7 +248,9 @@
  * Toggle cleanly via a single `data-caelus-theme="dark"` attribute (or `.caelus-dark`).
  * ============================================================================ */
 :root[data-caelus-theme="dark"],
+:root[data-caelus-theme="dark"] [data-caelus-atmosphere],
 [data-caelus-theme="dark"],
+[data-caelus-theme="dark"] [data-caelus-atmosphere],
 .caelus-dark {
   --caelus-ivory: #101824;
   --caelus-surface: #162134;
@@ -384,14 +386,14 @@
 }
 
 /* Caelus Engineering Floor Defaults */
-*, *::before, *::after {
+html *, html *::before, html *::after {
   box-sizing: border-box;
   /* Prevent Tailwind v3 empty ring-shadow slots (#0000) from injecting rgba(0,0,0,0) into computed Dusk shadows */
   --tw-ring-offset-shadow: 0 0 rgba(31, 48, 86, 0);
   --tw-ring-shadow: 0 0 rgba(31, 48, 86, 0);
 }
 html, body { overflow-x: clip; }
-body {
+html body {
   margin: 0;
   background: var(--caelus-ivory);
   color: var(--caelus-ink);
@@ -423,19 +425,16 @@ h1, h2, h3 {
 .caelus-press:active:not(:disabled) {
   transform: scale(0.975);
 }
-.caelus-input {
-  border: 1px solid var(--caelus-input-border);
-  background: var(--caelus-surface);
-  color: var(--caelus-ink);
-}
 .caelus-wordmark {
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
   height: 18px;
   width: auto;
   flex-shrink: 0;
   color: currentColor;
   vertical-align: middle;
 }
+.caelus-wordmark svg { height: 100%; width: auto; display: block; }
 
 /* Unified Circadian App Surface Helper (auto-adapts Light Liquid Glass <-> Dark Nocturnal Velvet) */
 .caelus-circadian-canvas {
@@ -445,14 +444,6 @@ h1, h2, h3 {
     linear-gradient(180deg, var(--caelus-sky-top) 0%, var(--caelus-sky-mid) 44%, var(--caelus-sky-bot) 100%);
   color: var(--caelus-ink);
   transition: background var(--caelus-dur-medium) var(--caelus-ease), color var(--caelus-dur-short) var(--caelus-ease);
-}
-.caelus-glass-panel {
-  background: var(--caelus-glass-bg);
-  backdrop-filter: blur(24px) saturate(1.45);
-  -webkit-backdrop-filter: blur(24px) saturate(1.45);
-  border: 1px solid var(--caelus-glass-border);
-  box-shadow: inset 0 1px 0 var(--caelus-glass-specular), var(--caelus-glass-shadow);
-  color: var(--caelus-ink);
 }
 
 /* Custom Tactile Range Slider (Precision controls & sandboxes — 100% token-driven) */

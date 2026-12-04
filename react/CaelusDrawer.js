@@ -18,6 +18,7 @@ export function CaelusDrawer({
   side = "right",
   contained = false,
   initialFocusRef,
+  closeButtonProps,
   className = "",
   children,
 }) {
@@ -26,6 +27,8 @@ export function CaelusDrawer({
   const panelRef = useRef(null);
   const closeBtnRef = useRef(null);
   const prevFocusRef = useRef(null);
+  const onCloseRef = useRef(onClose);
+  onCloseRef.current = onClose;
   const [entered, setEntered] = useState(false);
 
   useEffect(() => {
@@ -49,7 +52,7 @@ export function CaelusDrawer({
     const onKeyDown = (e) => {
       if (e.key === "Escape") {
         e.stopPropagation();
-        onClose?.();
+        onCloseRef.current?.();
         return;
       }
       if (e.key === "Tab" && panelRef.current) {
@@ -77,7 +80,7 @@ export function CaelusDrawer({
       if (!contained) document.body.style.overflow = prevOverflow;
       prevFocusRef.current?.focus?.();
     };
-  }, [open, onClose, contained, initialFocusRef]);
+  }, [open, contained, initialFocusRef]);
 
   if (!open) return null;
 
@@ -187,10 +190,14 @@ export function CaelusDrawer({
         React.createElement(
           "button",
           {
+            "aria-label": "Close panel",
+            ...closeButtonProps,
             ref: closeBtnRef,
             type: "button",
-            onClick: onClose,
-            "aria-label": "Close panel",
+            onClick: (e) => {
+              closeButtonProps?.onClick?.(e);
+              if (!e.defaultPrevented) onCloseRef.current?.();
+            },
             style: {
               minWidth: "44px",
               minHeight: "44px",
@@ -203,6 +210,7 @@ export function CaelusDrawer({
               justifyContent: "center",
               cursor: "pointer",
               flexShrink: 0,
+              ...(closeButtonProps?.style || {}),
             },
           },
           React.createElement(

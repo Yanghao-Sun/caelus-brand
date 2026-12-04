@@ -10,6 +10,11 @@
 2. **Anti-Card-itis Law (Warm Editorial Paper != Boxed SaaS Dashboard):**
    - Let charts, verbatim quotes, KPI strips, and narrative blocks breathe directly on warm `--caelus-ivory` / `--caelus-stone` paper separated by generous whitespace and crisp `1px` hairlines (`--caelus-border-subtle`) instead of wrapping every chart, quote, and paragraph in nested `1px` rounded SaaS cards.
    - Reserve enclosed surfaces (`.caelus-surface-card` or `.caelus-callout`) sparingly for genuinely interactive sandboxes, executive verdict callouts, or side-by-side comparison options — never nest cards inside cards.
+3. **Medium-Native Variety Law (Break Template Stamping):**
+   - Avoid stamping the identical `"eyebrow -> headline -> full-width rule -> 01/02/03 rows -> rounded callout"` skeleton onto every document. Let each medium read natively:
+     - **Founder emails & notes** read like calm, unadorned letters on warm paper — zero dashboard chrome or artificial numbered-row boxes.
+     - **Analytical reports** avoid sticky top-bar heading overlap by using clean static editorial headers (or explicit `scroll-margin-top`) so headings never hide under a sticky bar when jumping to anchors.
+     - **Keynote slides** use bold typographic contrast, single focal claims, and open negative space (`>= 30%`) rather than shrunken web tables or repeated boxed lists.
 
 ## 2. Scrollytelling & Interactive Information Architecture (`scrollytelling_deck` & Shared Mechanics)
 1. **"One Frame, One Thought" (`scrollytelling_deck` ONLY on Desktop `>= 64rem`):**

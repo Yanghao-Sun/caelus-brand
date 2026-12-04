@@ -5,35 +5,33 @@ const TONE_MAP = {
   warm: {
     arc: "var(--caelus-dial-arc-warm)",
     halo: "var(--caelus-dial-halo-warm)",
-    fill: "var(--caelus-rail-fill-warm)",
   },
   soft: {
     arc: "var(--caelus-dial-arc-soft)",
     halo: "var(--caelus-dial-halo-soft)",
-    fill: "var(--caelus-rail-fill-soft)",
   },
   day: {
     arc: "var(--caelus-dial-arc-day)",
     halo: "var(--caelus-dial-halo-day)",
-    fill: "var(--caelus-rail-fill-day)",
   },
   curtain: {
     arc: "var(--caelus-dial-arc-curtain)",
     halo: "var(--caelus-dial-halo-curtain)",
-    fill: "var(--caelus-rail-fill-curtain)",
   },
 };
 
 /**
  * Signature 270-degree Interactive Rotary Luminance / Curtain Dial (zero dependencies).
  * Works seamlessly across both Light (Circadian Liquid Glass) and Dark (Nocturnal Velvet) themes,
- * with pointer drag, +/- 10% tactile step buttons, and a synced accessible range slider.
+ * with pointer drag, native ARIA slider keyboard navigation directly on the dial, and compact
+ * +/- coarseStep tactile buttons underneath (no duplicate horizontal slider bar).
  */
 export function CaelusRotaryDial({
   value = 0,
   min = 0,
   max = 100,
   step = 1,
+  coarseStep = 10,
   active = true,
   disabled = false,
   tone = "warm",
@@ -79,6 +77,12 @@ export function CaelusRotaryDial({
     return Math.max(min, Math.min(max, Math.round(raw / step) * step));
   };
 
+  const commitValue = (next) => {
+    const bounded = Math.max(min, Math.min(max, next));
+    onChange?.(bounded);
+    onChangeCommitted?.(bounded);
+  };
+
   const handlePointerDown = (e) => {
     if (disabled) return;
     draggingRef.current = true;
@@ -97,11 +101,38 @@ export function CaelusRotaryDial({
     onChangeCommitted?.(valueFromPointer(e.clientX, e.clientY));
   };
 
+  const handleKeyDown = (e) => {
+    if (disabled) return;
+    let next = null;
+    if (e.key === "ArrowRight" || e.key === "ArrowUp") next = displayVal + step;
+    else if (e.key === "ArrowLeft" || e.key === "ArrowDown") next = displayVal - step;
+    else if (e.key === "PageUp") next = displayVal + coarseStep;
+    else if (e.key === "PageDown") next = displayVal - coarseStep;
+    else if (e.key === "Home") next = min;
+    else if (e.key === "End") next = max;
+    if (next !== null) {
+      e.preventDefault();
+      commitValue(next);
+    }
+  };
+
   const stepBy = (delta) => {
     if (disabled) return;
-    const next = Math.max(min, Math.min(max, displayVal + delta));
-    onChange?.(next);
-    onChangeCommitted?.(next);
+    commitValue(displayVal + delta);
+  };
+
+  const stepBtnStyle = {
+    width: "44px",
+    height: "44px",
+    borderRadius: "999px",
+    border: "1px solid var(--caelus-glass-border-strong, var(--caelus-border))",
+    background: "var(--caelus-glass-bg-strong, var(--caelus-surface))",
+    color: "var(--caelus-ink)",
+    display: "inline-flex",
+    alignItems: "center",
+    justifyContent: "center",
+    cursor: disabled ? "not-allowed" : "pointer",
+    flexShrink: 0,
   };
 
   return React.createElement(
@@ -119,13 +150,23 @@ export function CaelusRotaryDial({
       "div",
       {
         ref: dialRef,
+        role: "slider",
+        tabIndex: disabled ? -1 : 0,
+        "aria-label": label,
+        "aria-valuemin": min,
+        "aria-valuemax": max,
+        "aria-valuenow": displayVal,
+        "aria-valuetext": `${displayVal}${unit}`,
+        "aria-disabled": disabled || undefined,
         onPointerDown: handlePointerDown,
         onPointerMove: handlePointerMove,
         onPointerUp: handlePointerUp,
+        onKeyDown: handleKeyDown,
         style: {
           position: "relative",
           width: "208px",
           height: "208px",
+          borderRadius: "999px",
           display: "flex",
           alignItems: "center",
           justifyContent: "center",
@@ -231,10 +272,10 @@ export function CaelusRotaryDial({
       "div",
       {
         style: {
-          width: "100%",
           display: "flex",
           alignItems: "center",
-          gap: "12px",
+          justifyContent: "center",
+          gap: "24px",
         },
       },
       React.createElement(
@@ -242,22 +283,10 @@ export function CaelusRotaryDial({
         {
           type: "button",
           disabled,
-          "aria-label": `Decrease ${label} by 10${unit}`,
-          onClick: () => stepBy(-10),
+          "aria-label": `Decrease ${label} by ${coarseStep}${unit}`,
+          onClick: () => stepBy(-coarseStep),
           className: "caelus-press",
-          style: {
-            width: "44px",
-            height: "44px",
-            borderRadius: "999px",
-            border: "1px solid var(--caelus-glass-border-strong, var(--caelus-border))",
-            background: "var(--caelus-glass-bg-strong, var(--caelus-surface))",
-            color: "var(--caelus-ink)",
-            display: "inline-flex",
-            alignItems: "center",
-            justifyContent: "center",
-            cursor: disabled ? "not-allowed" : "pointer",
-            flexShrink: 0,
-          },
+          style: stepBtnStyle,
         },
         React.createElement(
           "svg",
@@ -275,80 +304,14 @@ export function CaelusRotaryDial({
         )
       ),
       React.createElement(
-        "div",
-        {
-          style: {
-            position: "relative",
-            flex: 1,
-            height: "36px",
-            display: "flex",
-            alignItems: "center",
-          },
-        },
-        React.createElement(
-          "div",
-          {
-            style: {
-              width: "100%",
-              height: "7px",
-              borderRadius: "999px",
-              background: "var(--caelus-rail-track)",
-              overflow: "hidden",
-            },
-          },
-          React.createElement("div", {
-            style: {
-              width: `${pct}%`,
-              height: "100%",
-              borderRadius: "999px",
-              background: palette.fill,
-            },
-          })
-        ),
-        React.createElement("input", {
-          type: "range",
-          min,
-          max,
-          step,
-          value: displayVal,
-          disabled,
-          "aria-label": label,
-          "aria-valuetext": `${displayVal}${unit}`,
-          onChange: (e) => onChange?.(Number(e.target.value)),
-          onPointerUp: (e) => onChangeCommitted?.(Number(e.currentTarget.value)),
-          onKeyUp: (e) => onChangeCommitted?.(Number(e.currentTarget.value)),
-          style: {
-            position: "absolute",
-            inset: 0,
-            width: "100%",
-            height: "100%",
-            margin: 0,
-            opacity: 0,
-            cursor: disabled ? "not-allowed" : "pointer",
-          },
-        })
-      ),
-      React.createElement(
         "button",
         {
           type: "button",
           disabled,
-          "aria-label": `Increase ${label} by 10${unit}`,
-          onClick: () => stepBy(10),
+          "aria-label": `Increase ${label} by ${coarseStep}${unit}`,
+          onClick: () => stepBy(coarseStep),
           className: "caelus-press",
-          style: {
-            width: "44px",
-            height: "44px",
-            borderRadius: "999px",
-            border: "1px solid var(--caelus-glass-border-strong, var(--caelus-border))",
-            background: "var(--caelus-glass-bg-strong, var(--caelus-surface))",
-            color: "var(--caelus-ink)",
-            display: "inline-flex",
-            alignItems: "center",
-            justifyContent: "center",
-            cursor: disabled ? "not-allowed" : "pointer",
-            flexShrink: 0,
-          },
+          style: stepBtnStyle,
         },
         React.createElement(
           "svg",

@@ -199,7 +199,7 @@ export function CaelusThemeToggle({
       "aria-pressed": isDark,
       "aria-label": isDark ? "Switch to Light Circadian Glass theme" : "Switch to Dark Nocturnal Velvet theme",
       title: isDark ? "Switch to Light theme" : "Switch to Dark theme",
-      className: `caelus-press ${className}`.trim(),
+      className: `caelus-press ${isPill ? "caelus-theme-pill" : ""} ${className}`.replace(/\s+/g, " ").trim(),
       style: {
         display: "inline-flex",
         alignItems: "center",
@@ -222,6 +222,6 @@ export function CaelusThemeToggle({
       },
     },
     isDark ? React.createElement(SunGlyph) : React.createElement(MoonGlyph),
-    isPill && React.createElement("span", null, isDark ? "Light" : "Dark")
+    isPill && React.createElement("span", { className: "caelus-theme-pill-label" }, isDark ? "Light" : "Dark")
   );
 }

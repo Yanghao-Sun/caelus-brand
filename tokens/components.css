@@ -5,20 +5,9 @@
  * directly — leaving layout composition & lightweight aesthetic tuning to each screen.
  */
 
-/* Universal B01 Wordmark SVG Scaling Guard (prevents unscaled 495x80 billboard blowups) */
-.caelus-wordmark {
-  display: inline-flex;
-  align-items: center;
-  color: currentColor;
-}
-.caelus-wordmark svg {
-  height: 100%;
-  width: auto;
-  display: block;
-}
-
 /* 16:9 Keynote Deck Stage, Circadian Slide Tones & Non-Occluding Stage Bar */
 .caelus-deck-stage {
+  --caelus-focus: var(--caelus-dawn);
   width: 100%;
   min-height: 100vh;
   display: flex;
@@ -50,6 +39,7 @@
 }
 .caelus-slide.tone-stone { background: var(--caelus-stone); }
 .caelus-slide.tone-night {
+  --caelus-focus: var(--caelus-dawn);
   background: var(--caelus-night);
   color: var(--caelus-ink-on-dark);
   outline: 1px solid var(--caelus-border-on-dark);
@@ -366,6 +356,7 @@
     border-color var(--caelus-dur-short) var(--caelus-ease);
 }
 
+.caelus-tile { position: relative; overflow: hidden; }
 .caelus-tile.is-on {
   background: var(--caelus-glass-bg-strong);
   border-color: var(--caelus-glass-border-strong);
@@ -432,6 +423,7 @@
   align-items: center;
   touch-action: none;
 }
+.caelus-inline-rail:focus-within { outline: 2px solid var(--caelus-focus); outline-offset: 2px; border-radius: var(--caelus-radius-pill); }
 .caelus-inline-track {
   width: 100%;
   height: 7px;
@@ -588,38 +580,25 @@
 }
 
 /* Architectural Operational Table (Desktop Console / Brief Ledgers) */
-.caelus-hairline-table {
-  width: 100%;
-  border-collapse: collapse;
-}
-.caelus-hairline-table th,
-.caelus-hairline-table td {
+.caelus-hairline-table { width: 100%; border-collapse: collapse; }
+.caelus-hairline-table :where(th, td) {
   padding: 12px 16px;
   text-align: left;
   vertical-align: top;
   border-bottom: 1px solid var(--caelus-border-subtle);
 }
-.caelus-hairline-table.is-compact th,
-.caelus-hairline-table.is-compact td { padding: 8px 10px; }
-.caelus-hairline-table.is-flush th:first-child,
-.caelus-hairline-table.is-flush td:first-child { padding-left: 0; }
-.caelus-hairline-table.is-flush th:last-child,
-.caelus-hairline-table.is-flush td:last-child { padding-right: 0; }
-.caelus-hairline-table th {
-  font-size: 0.75rem;
-  font-weight: 500;
-  color: var(--caelus-ink-muted);
-}
+.caelus-hairline-table.is-compact :where(th, td) { padding: 8px 10px; }
+.caelus-hairline-table.is-flush :where(th, td):first-child { padding-left: 0; }
+.caelus-hairline-table.is-flush :where(th, td):last-child { padding-right: 0; }
+.caelus-hairline-table th { font-size: 0.75rem; font-weight: 500; color: var(--caelus-ink-muted); }
 
 /* Collapsed Editorial Appendix (<details class="caelus-details">) */
 .caelus-details { border-top: 1px solid var(--caelus-border); border-bottom: 1px solid var(--caelus-border-subtle); }
 .caelus-details > summary {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
+  position: relative;
+  display: block;
   min-height: 44px;
-  padding: 12px 0;
+  padding: 12px 28px 12px 0;
   font-size: 0.9375rem;
   font-weight: 500;
   color: var(--caelus-ink);
@@ -627,7 +606,11 @@
   cursor: pointer;
 }
 .caelus-details > summary::-webkit-details-marker { display: none; }
-.caelus-details > summary::after { content: "+"; font-family: var(--caelus-font-mono); font-size: 1rem; color: var(--caelus-ink-muted); }
+.caelus-details > summary::after {
+  content: "+";
+  position: absolute; right: 0; top: 50%; transform: translateY(-50%);
+  font-family: var(--caelus-font-mono); font-size: 1rem; color: var(--caelus-ink-muted);
+}
 .caelus-details[open] > summary::after { content: "−"; }
 .caelus-details-body { padding: 4px 0 20px; }
 
@@ -676,14 +659,16 @@
 .oled-telemetry-wave span:nth-child(3) { height: 9px; }
 .oled-telemetry-wave span:nth-child(4) { height: 5px; }
 
-/* Utility: clean hidden scrollbar for edge-to-edge mobile filter strips */
-.caelus-no-scrollbar {
-  scrollbar-width: none;
-  -ms-overflow-style: none;
+/* Utilities: kicker, tabular mono, responsive theme pill collapse, hidden mobile scrollbar */
+.caelus-kicker { font-size: 0.8125rem; font-weight: 600; line-height: 1.3; color: var(--caelus-accent); }
+.tone-night .caelus-kicker { color: var(--caelus-dawn); }
+.caelus-mono { font-family: var(--caelus-font-mono); font-variant-numeric: tabular-nums; }
+@media (max-width: 479px) {
+  .caelus-theme-pill { padding: 0 !important; gap: 0 !important; }
+  .caelus-theme-pill-label { display: none; }
 }
-.caelus-no-scrollbar::-webkit-scrollbar {
-  display: none;
-}
+.caelus-no-scrollbar { scrollbar-width: none; -ms-overflow-style: none; }
+.caelus-no-scrollbar::-webkit-scrollbar { display: none; }
 
 @media (prefers-reduced-transparency: reduce) {
   .caelus-top-bar,

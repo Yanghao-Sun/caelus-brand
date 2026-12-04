@@ -70,6 +70,7 @@ export interface CaelusRotaryDialProps {
   min?: number;
   max?: number;
   step?: number;
+  coarseStep?: number;
   active?: boolean;
   disabled?: boolean;
   tone?: CaelusLightTone;
@@ -100,6 +101,7 @@ export interface CaelusDrawerProps {
   side?: "right" | "bottom";
   contained?: boolean;
   initialFocusRef?: RefObject<HTMLElement | null>;
+  closeButtonProps?: ButtonHTMLAttributes<HTMLButtonElement> & { [key: `data-${string}`]: string | undefined };
   className?: string;
   children?: ReactNode;
 }

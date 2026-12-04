@@ -172,7 +172,7 @@ export function auditVisibleCopy({ visibleText = "", productShellText = null, su
     }
     if (UNAPPROVED_CONTACT_RE.test(visibleText)) {
       const m = visibleText.match(UNAPPROVED_CONTACT_RE);
-      add("FAIL", "TRUTH-02", `Unapproved/fabricated external domain or email (${m[0]}) while public domain DD-02 is open — omit or mark explicitly TBD.`);
+      add("FAIL", "TRUTH-02", `Unapproved/fabricated external domain or email (${m[0]}) — use official caelusagent.com / zhiguo.m@caelusagent.com (never invent @caelus.ai addresses).`);
     }
     if (GLOBAL_EN_CN_LEAK_RE.test(visibleText)) {
       const m = visibleText.match(GLOBAL_EN_CN_LEAK_RE);

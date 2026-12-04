@@ -25,7 +25,7 @@ Caelus's signature visual cue is the **Circadian Sky** — moving naturally from
    - Public Milestone / Launch / Collision Signal: `--caelus-data-signal` (`#A1462A`, warm brick-terracotta — **strictly reserved** for public launch milestones, hard deadlines, or overruns; never paint healthy baseline reserve slices in Brick!)
    - Status feedback chips and executive readiness callouts stay within the warm circadian/paper system (muted sage `#EDF5F0` / `#215740` for crisp small chips only — **never** full-width Tailwind mint-green alert boxes on warm Ivory/Dawn pages; use hairline paper + Dusk/Warm-Ochre/Terracotta emphasis instead).
 3. **Zero WCAG AA Failures (Especially on Night & Photography):**
-   - On `--caelus-ivory` / `--caelus-surface`: body ink (`#1F3056`, 12.6:1), secondary (`#3F4E6E`, 7.6:1), muted (`#596682`, 5.3:1). Never drop muted text below `#596682`.
+   - On `--caelus-ivory` / `--caelus-surface`: body ink (`#1F3056`, 12.6:1), secondary (`#3F4E6E`, 7.6:1), muted (`#4D5B78`, `oklch(47.2% 0.040 258)`, 6.6:1). Never drop muted text below `#4D5B78`.
    - On `--caelus-night`: primary (`#F9F7F4`, 14.3:1), secondary (`#D1D9EA`, 10.6:1), muted/legal/column-heads (`#A9B5CE`, 7.4:1) — **never** use `opacity: 0.55` or `rgba(255,255,255,0.5)` on dark footers!
    - On bright photography: apply a directional Dusk scrim (`rgba(31, 48, 86, 0.72)` fading smoothly) behind text and nav; never leave white display copy crossing sunlit white mullions un-scrimmed.
 
