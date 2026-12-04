@@ -172,7 +172,7 @@ export function CaelusThemeToggle({
             },
             className: "caelus-press",
             style: {
-              minHeight: "40px",
+              minHeight: "44px",
               padding: "0 12px",
               borderRadius: "999px",
               border: 0,
@@ -196,8 +196,9 @@ export function CaelusThemeToggle({
     {
       type: "button",
       onClick: handleToggle,
+      "data-caelus-theme-toggle": "",
       "aria-pressed": isDark,
-      "aria-label": isDark ? "Switch to Light Circadian Glass theme" : "Switch to Dark Nocturnal Velvet theme",
+      "aria-label": isDark ? "Switch to Light theme" : "Switch to Dark theme",
       title: isDark ? "Switch to Light theme" : "Switch to Dark theme",
       className: `caelus-press ${isPill ? "caelus-theme-pill" : ""} ${className}`.replace(/\s+/g, " ").trim(),
       style: {

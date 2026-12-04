@@ -277,6 +277,7 @@
   --caelus-danger-bg: rgba(214, 108, 78, 0.16);
   --caelus-danger-ink: #F2A086;
   --caelus-danger-border: rgba(242, 160, 134, 0.34);
+  --caelus-data-signal: #E88766;
 
   --caelus-border-subtle: rgba(244, 241, 236, 0.11);
   --caelus-border: rgba(244, 241, 236, 0.20);
@@ -362,6 +363,7 @@
   --caelus-shadow-lift: 0 24px 56px rgba(4, 8, 16, 0.62), 0 4px 12px rgba(4, 8, 16, 0.34);
   --caelus-shadow-popover: 0 20px 44px rgba(4, 8, 16, 0.68), 0 2px 8px rgba(4, 8, 16, 0.34);
 }
+[data-caelus-dialect="lamp"] { --caelus-console-wash: transparent; }
 
 /* Graceful Zero-Blur Matte Porcelain / Velvet Fallback for Reduced Transparency or Low-End LAN Browsers */
 @media (prefers-reduced-transparency: reduce) {

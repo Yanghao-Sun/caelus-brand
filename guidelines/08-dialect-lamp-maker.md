@@ -16,4 +16,6 @@
 | **Focal Accent** | Dawn warmth + Slate Blue | Dusk Navy + `IBM Plex Mono` telemetry tags + restrained Warm Terracotta (`#A1462A`) solely for proof-state/limit callouts |
 | **Imagery** | Sunlit living rooms, soft home furniture | Honest maker workbench photos, 5-axis joint kinematics diagrams, Motion Studio / simulator captures (always un-glamorized and truthful) |
 | **Mandatory Proof Banner** | Honest local vs. cloud voice clarity | Every Lamp page/card/sheet MUST visibly carry its **proof-tier disclosure badge** (`Prototype Demo` · `Motion Studio` · `Simulator Capture` · `Scripted Sketch` — never implying retail shipping or autonomous magic!) |
-| **Geometry** | Softer `24px–28px` domestic cards | Crisper `10px–16px` architectural panels with clean tabular spec rows (`DOF`, `Latency`, `Revision`, `Proof Tier`) |
+| **Geometry** | Softer `24px–28px` domestic cards | Crisper `8px–16px` precision-instrument controls & architectural panels (`[data-caelus-dialect="lamp"]`) with clean tabular spec rows (`DOF`, `Latency`, `Revision`, `Proof Tier`) |
+
+- **Authentic Illustration & Register Restraint:** Avoid decorative sci-fi rings, dreamy Dawn washes, stadium-pill nav tabs, or cartoon 2px doodles on Lamp workbenches and technical decks — prefer true time-aligned traces, swept kinematic arcs, and bold scan-anchored comparison cells.

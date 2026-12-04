@@ -15,6 +15,7 @@
      - **Founder emails & notes** read like calm, unadorned letters on warm paper — zero dashboard chrome or artificial numbered-row boxes.
      - **Analytical reports** avoid sticky top-bar heading overlap by using clean static editorial headers (or explicit `scroll-margin-top`) so headings never hide under a sticky bar when jumping to anchors.
      - **Keynote slides** use bold typographic contrast, single focal claims, and open negative space (`>= 30%`) rather than shrunken web tables or repeated boxed lists.
+     - **Authentic Illustration & Register Restraint:** Avoid stadium-pill nav tabs on editorial briefs (use quiet typographic underline tabs instead), and avoid decorative sci-fi rings or cartoon 2px doodles in technical decks — prefer true time-aligned traces, swept kinematic arcs, and bold scan-anchored comparison cells.
 
 ## 2. Scrollytelling & Interactive Information Architecture (`scrollytelling_deck` & Shared Mechanics)
 1. **"One Frame, One Thought" (`scrollytelling_deck` ONLY on Desktop `>= 64rem`):**

@@ -28,7 +28,7 @@
       },
       "components": {
         "top_bar": { "class": ".caelus-top-bar", "logo_height_px": 15, "controls": ["CaelusThemeToggle(icon, 44x44)", "1x CaelusStatusPill"], "glass_tier": 4 },
-        "voice_capsule": { "class": ".caelus-glass-card", "radius_px": 22, "padding": "10px 14px", "hardware_dot_px": 7, "role": "Mandatory Home hardware anchor" },
+        "voice_capsule": { "class": ".caelus-glass-card", "radius_px": 22, "padding": "10px 14px", "hardware_dot_px": 7, "role": "Mandatory Home hardware anchor for wall-mounted Gen-1 Badge (Gen-1 Voice Module)" },
         "room_pill": { "class": ".caelus-pill", "min_height_px": 44, "padding_x_px": 14, "radius_px": 999, "bleed": "-mx-4 px-4" },
         "scene_chip": { "class": ".caelus-scene-chip", "min_height_px": 58, "radius_px": 16, "icon_px": 17 },
         "device_tile": { "class": ".caelus-tile", "min_height_px": 154, "padding_px": 14, "radius_px": 22, "orb_px": 44, "chevron_hit_px": 44, "inline_rail_track_px": 7, "glass_tier": "2 (off) / 3 (on)" },
@@ -237,7 +237,7 @@
       },
       "invariants": [
         "Zero retail supermarket burst badges, shiny spot-UV tech clichés, or unapproved claims.",
-        "Keep hardware photography/line-art faithful to the 2-piece launch kit (pure-gateway Hub + Gen-1 Screened Wall Voice Module)."
+        "Keep hardware photography/line-art faithful to the 2-piece launch kit: pure-gateway Hub + wall-mounted Gen-1 Badge (Gen-1 Voice Module, USB-C powered & magnetic flush mount). Gen-2 battery/portable/wearable Badge remains strictly Concept (HUB-P5 forbidden as shipping SKU)."
       ],
       "aesthetic_levers": [
         "Unboxing reveal sequence, blind-deboss quietness, and sleeve proportion."

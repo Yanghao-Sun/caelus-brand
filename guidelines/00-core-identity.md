@@ -15,7 +15,7 @@ Caelus is built around **privacy, warmth, and tranquility** — domestic poise t
 | Dimension | Caelus Hub (`Tribe B`) | Caelus Lamp (`Tribe A`) |
 | :--- | :--- | :--- |
 | **Audience** | Experienced, burned-out mainstream smart-home owners (Global EN B2C) | Global English Makers, robotics & embodied-AI builders |
-| **Status** | Consumer launch path (2-piece core: pure-gateway Hub + 1× included Gen-1 wall-powered/magnetic Screened Voice Module) | **`demo_only`** (prototypes, Motion Studio, simulator, disclosed sketches; **no** open preorder, retail SKU, or open-hardware/SDK guarantee) |
+| **Status** | Consumer launch path (2-piece core: pure-gateway Hub + 1× included wall-mounted **Gen-1 Badge / Gen-1 Voice Module**, USB-C powered & magnetically mounted) | **`demo_only`** (prototypes, Motion Studio, simulator, disclosed sketches; **no** open preorder, retail SKU, or open-hardware/SDK guarantee) |
 | **Visual Register** | Full Circadian Daylight warmth (`Dawn → Ivory → Dusk → Night`), lived-in rooms, quiet relief | Shared `B01` wordmark + Ivory/Dusk foundation, shifted into crisp workbench/architectural honesty (`08-dialect-lamp-maker.md`) |
 
 **Never conflate Hub and Lamp:** Articulated 5-axis motion belongs strictly to Lamp; Tribe B B2C framing belongs strictly to Hub.
@@ -24,7 +24,7 @@ Caelus is built around **privacy, warmth, and tranquility** — domestic poise t
 Any external-facing page, collateral, packaging, or UI copy MUST obey these verified facts:
 1. **Two Quiet Pieces, One Box (Hub v1 Launch Core):**
    - **Caelus Hub:** Pure local gateway mini-computer — **NO integrated microphone, NO integrated speaker**. Recovery QR is printed on the back of the unit (`hub.md` baseline; confirm final back vs. underside finish at ID lock). *(Ethernet port status: do NOT assert "NO Ethernet port" on external specs until Frank reconciles `workshop-02` vs. QSG Alpha!)*
-   - **Gen-1 Screened Voice Module (1× included):** Wall-powered & magnetically wall-mounted (flush/angled USB-C, 2–3 signature colorways), screen + speaker + microphone + tactile physical control. *(Hardware-Rev Alignment Rule: Keep mic-privacy wording 100% consistent between copy AND artwork in the same piece — check Frank's active L3 `hub.md` vs. QSG Alpha decision on dedicated physical mute vs. single-button rest-mute before printing external hardware specs!)* Reserve *Voice Badge* for Gen-2 portable/battery **concept only**.
+   - **Wall-Mounted Gen-1 Badge / Gen-1 Voice Module (1× included, `DEC-FRANK-GEN1-BADGE-20261204`):** USB-C wall-powered & magnetically flush-mounted (2–3 signature colorways), screen + speaker + microphone + physical mic mute control. *(Hardware-Rev Alignment Rule: Keep mic-privacy wording 100% consistent between copy AND artwork in the same piece — check Frank's active L3 `hub.md` vs. QSG Alpha decision on dedicated physical mute vs. single-button rest-mute before printing external hardware specs!)* **Gen-2 battery / portable / wearable Badge** remains strictly **`Concept`** (`HUB-P5` forbidden as a shipping SKU).
 2. **Three Zero-App Surfaces:** Room Voice Module + existing chat apps (**WhatsApp, Telegram, Slack** in Global EN; keep WeChat strictly off Global EN external copy) + **`$0/mo` offline Local Web UI** in any LAN browser.
 3. **Cloud NL Voice vs. Local Control Honesty:**
    - **All natural-language / LLM voice processing runs in the cloud.** Offline LLM voice is **unsupported**.
