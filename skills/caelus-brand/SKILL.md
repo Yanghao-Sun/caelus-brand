@@ -11,7 +11,7 @@ Every Caelus artifact — Mobile App, Desktop Hub Console, Brand Website, Execut
 1. **Design System Spec (`规范` — Systemic & Universal):** Exact per-surface numeric rules (`brand_get_spec`) + canonical tokens (`tokens.css`) + drop-in component recipes (`components.css`) + zero-build React primitives (`@caelus/brand/react`). Guarantees brand alignment even on brand-new layouts with zero template.
 2. **Canonical Starter Templates (`模板` — Concrete & Fast):** Structurally proven HTML/React starting shells (`brand_get_pattern`) so recurring surfaces start from an 80%-done structural floor.
 3. **Aesthetics-Based Micro-Tuning (`审美微调` — Alive & Non-Dogmatic):** Intentional art-direction refinement strictly inside each surface's declared `aesthetic_levers` (framing, atmospheric wash balance, whitespace cadence, visual focal anchor, copy rhythm) so nothing ever feels stiff or paint-by-numbers.
-4. **Evaluator Verification Loop:** Layer-0 mechanical gate (`brand_audit --render`) enforces Spec invariants automatically; the clean-room 3-Seat Evaluator Panel guards brand DNA (`evaluator-brand`), message clarity (`evaluator-writer`), and aesthetic aliveness (`evaluator-outsider`).
+4. **Evaluator Verification Loop:** Layer-0 mechanical gate (`brand_audit --render`) enforces Spec invariants automatically; the clean-room 4-Seat Evaluator Panel guards brand DNA (`evaluator-brand`), message clarity (`evaluator-writer`), aesthetic aliveness (`evaluator-outsider`), and anti-accretion subtraction (`evaluator-subtractor`).
 
 ---
 
@@ -43,8 +43,9 @@ node /home/frank/caelus-brand/mcp/audit.mjs <file-or-url> --surface <surface> --
 ```
 Fix **every `FAIL`**, resolve unexpected spec-drift `WARN`s (`SPEC-01`, `SPEC-02`, `RENDER-15`, `VI-14`), and visually inspect the `1440×900`, `1280×800`, and `375×812` screenshots directly via `read_file` before presenting work.
 
-### 4. Escalate High-Stakes Work to the 3-Seat Evaluator Panel
-For flagship launches, new app modules, packaging/QSG freezes, CEO decks, or `caelus-brand` `TRAIN` iterations, run the clean-room (`fork=None`) 3-seat review:
+### 4. Escalate High-Stakes & Multi-Round Work to the 4-Seat Evaluator Panel
+For flagship launches, new app modules, packaging/QSG freezes, CEO decks, or `caelus-brand` `TRAIN` iterations, run the clean-room (`fork=None`) 4-seat review (**mandatory:** any multi-round UI/prototype iteration loop MUST run `evaluator-subtractor` at least once before hand-off):
 - **`evaluator-brand`** (`Gemini 4 Neon`): Spec fidelity, Light/Dark cohesion, surface craft, asset seams.
 - **`evaluator-writer`** (`Gemini 4 Neon`, unified with Studio `critic`): Plain-first clarity, voice, progressive disclosure, `L3` truth.
 - **`evaluator-outsider`** (`Cross-model diversity, zero internal dogma`): Guards **Layer 3 (`审美微调`)** — catches rigid template stiffness and enforces world-class studio taste.
+- **`evaluator-subtractor`** (`Blind PNGs + 1-sentence primary_task ONLY; zero numeric scores; subtract-only`): Outputs `PASS | CUT_REQUIRED` via **Occam's Three Questions** (1. Single-task interrogation, 2. Default-guilty deletion trial, 3. `<= 2` interaction primitives per card). Never reads HTML/CSS/specs; forbidden from suggesting additions.

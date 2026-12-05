@@ -1,6 +1,6 @@
 # Caelus Brand & Visual Identity System (`@caelus/brand` · v1.5.0-alpha.1)
 
-> **Single source of truth** implementing Caelus's three-layer production model: **Design System Spec (`specs/*.json` + `tokens/components.css`) + Canonical Starter Templates (`patterns/*`) + Aesthetics-Based Micro-Tuning (`aesthetic_levers`) → Evaluator Loop (`brand_audit` + 3-Seat Panel)**.
+> **Single source of truth** implementing Caelus's three-layer production model: **Design System Spec (`specs/*.json` + `tokens/components.css`) + Canonical Starter Templates (`patterns/*`) + Aesthetics-Based Micro-Tuning (`aesthetic_levers`) → Evaluator Loop (`brand_audit` + 4-Seat Panel)**.
 
 - **Live Visual Guide:** Open [`docs/index.html`](./docs/index.html) locally or via GitHub Pages (`https://yanghao-sun.github.io/caelus-brand/`) — 100% self-contained, zero external CDNs.
 - **Locked Master Wordmark:** **`B01 · Flagship Balanced`** (`logos/caelus-b01-master.svg`, `6.1875:1`, crossbar-less sky-arch `Λ` + orbital period `.`).
@@ -57,6 +57,8 @@ caelus-brand/
 │   ├── react-hub-console.jsx       # React + Tailwind desktop Agent Hub console shell
 │   ├── react-mobile-companion.jsx  # React + Tailwind phone-first mobile companion / PWA shell
 │   └── *.html                      # Website, Local Web UI, Brief, 16:9 Keynote, Pocket Booklet, A4 Swiss, Lamp Maker shells
+├── agents/
+│   └── evaluator-subtractor.md     # Clean-room blind Occam subtraction seat (PNG + primary_task only)
 ├── skills/caelus-brand/SKILL.md    # Agent skill instructions (replaces third-party design skills)
 ├── mcp/
 │   ├── server.mjs                  # Read-only JSON-RPC 2.0 MCP server (stdio + optional HTTP)
@@ -228,9 +230,9 @@ npm test
 
 ---
 
-## 3-Seat Evaluator Architecture
+## 4-Seat Evaluator Architecture
 
-For flagship launches, packaging/QSG freezes, executive decks, and `caelus-brand` iteration rounds, Layer-0 deterministic verification is paired with a clean-room (`fork=None`) **3-Seat Evaluator Panel**:
+For flagship launches, packaging/QSG freezes, executive decks, multi-round UI/prototype loops, and `caelus-brand` iteration rounds, Layer-0 deterministic verification is paired with a clean-room (`fork=None`) **4-Seat Evaluator Panel**:
 
 | Layer / Seat | Role | Model Allocation | Focus |
 | :--- | :--- | :--- | :--- |
@@ -238,6 +240,7 @@ For flagship launches, packaging/QSG freezes, executive decks, and `caelus-brand
 | **Seat 1** | `evaluator-brand` | Gemini 4 Neon | Caelus VI fidelity, surface craft, Circadian atmosphere, asset seams, `B01` discipline |
 | **Seat 2** | `evaluator-writer` | Gemini 4 Neon (unified with Studio critic) | Plain-first clarity, voice (`Brand != Frank`), progressive disclosure, `L3` product truth |
 | **Seat 3** | `evaluator-outsider` | Claude Opus 5.5 High (clean-room) | Zero-dogma 5-second stranger test & external world-class studio taste ceiling |
+| **Seat 4** | `evaluator-subtractor` | Clean-room blind (`PNG + primary_task` only, zero scores) | `PASS \| CUT_REQUIRED` via Occam's 3 Questions: single-task focus, default-guilty deletion trial, `<= 2` interaction primitives/card (subtract-only) |
 
 ---
 

@@ -2,8 +2,8 @@
   "name": "caelus-brand",
   "version": "1.5.0-alpha.1",
   "status": "production",
-  "updated_at": "2026-12-04T08:18:00+08:00",
-  "production_model": "Design System Spec (specs/*.json + tokens/components.css) + Starter Templates (patterns/*) + Aesthetics-Based Micro-Tuning (surface aesthetic_levers) -> Evaluator Loop (Layer-0 brand_audit + 3-Seat Panel)",
+  "updated_at": "2026-12-05T10:15:00+08:00",
+  "production_model": "Design System Spec (specs/*.json + tokens/components.css) + Starter Templates (patterns/*) + Aesthetics-Based Micro-Tuning (surface aesthetic_levers) -> Evaluator Loop (Layer-0 brand_audit + 4-Seat Panel)",
   "themes": {
     "light": "Circadian Liquid Glass (data-caelus-theme=\"light\")",
     "dark": "Nocturnal Velvet & Living Light (data-caelus-theme=\"dark\", rooted in #101824 OLED)",
@@ -39,6 +39,7 @@
     "layer_0": "brand_audit (deterministic static + Chromium CDP render)",
     "seat_1": "evaluator-brand (Gemini 4 Neon)",
     "seat_2": "evaluator-writer (Gemini 4 Neon, unified with Studio critic)",
-    "seat_3": "evaluator-outsider (Claude Opus 5.5 High, clean-room zero-dogma)"
+    "seat_3": "evaluator-outsider (Claude Opus 5.5 High, clean-room zero-dogma)",
+    "seat_4": "evaluator-subtractor (Clean-room blind PNG + primary_task only; PASS | CUT_REQUIRED, zero scores, Occam's 3 Questions)"
   }
 }

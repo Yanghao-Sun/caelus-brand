@@ -18,7 +18,7 @@
       },
       {
         "layer": "4_evaluators",
-        "role": "Layer-0 brand_audit enforces mechanical Spec invariants; 3-Seat Panel (evaluator-brand, evaluator-writer, cross-model evaluator-outsider) grades brand fidelity, message clarity, and aesthetic aliveness."
+        "role": "Layer-0 brand_audit enforces mechanical Spec invariants; 4-Seat Panel (evaluator-brand, evaluator-writer, cross-model evaluator-outsider, blind zero-score evaluator-subtractor) guards brand fidelity, message clarity, aesthetic aliveness, and Occam subtraction."
       }
     ]
   },
