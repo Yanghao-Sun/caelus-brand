@@ -6,7 +6,7 @@
 ## 1. Line & Color Specification
 - **Primary Stroke:** Caelus Dusk (`#1F3056`), uniform monoline weight (`1.5px`–`1.75px` at 1× preview; `>= 0.6pt` in print), rounded stroke caps (`stroke-linecap="round"`) and rounded joins (`stroke-linejoin="round"`).
 - **Secondary / Structural Construction Lines:** Muted Dusk (`#596682`) or `45%` opacity Dusk for background walls, distant furniture, or dashed motion paths.
-- **Interactive / Action Accent:** Caelus Slate (`#3E629C`) ONLY for the specific thing the user touches, hears, or scans (side button press arc, Wi-Fi waves, active checkmark badge, callout leader dot).
+- **Interactive / Action Accent:** Caelus Slate (`#315288`) ONLY for the specific thing the user touches, hears, or scans (side button press arc, Wi-Fi waves, active checkmark badge, callout leader dot).
 - **Warm Highlight Fill (Sparingly):** Subtle `--caelus-dawn` (`#FFE3CC`) fill for warm lamp glow, human account silhouette, or spotlighted active room.
 - **Negative / Warning Cue (Sparingly):** `--caelus-data-signal` (`#A1462A`) for "don't do this" crosses or chaotic flashing comparisons.
 

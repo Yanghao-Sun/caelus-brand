@@ -1,17 +1,19 @@
 #!/usr/bin/env node
 /**
- * Caelus Brand Deterministic Auditor (Layer 0 — v1.1.0)
+ * Caelus Brand Deterministic Auditor (Layer 0 — v1.5.0)
  * Zero external npm dependencies (Node 22+ built-in WebSocket + fetch + local Chrome CDP).
  *
- * Hardened across TRAIN Rounds 1, 2 & 3 (Web, Reports, Print Collaterals, & React Software UI/UX):
+ * Hardened across TRAIN Rounds 1–3, 5x6 RSI Matrix, and K-Lab Motion/Tactile Gates:
  * - True React / SPA hydration support: audits post-hydration document.body.innerText & live DOM
  *   (closing the static `<div id="root"></div>` blind spot for truth, pricing, jargon, B01, and icons)
  * - True browser 1x1 canvas sRGB normalization (oklch(), color-mix(), hsl(), lab()) + gradient contrast
  * - Rendered B01 SVG aspect-ratio (6.1875 ± 0.35), >=88px min-width (desktop + mobile), & 3-anchor geometry
  * - Loaded font assertion (Plus Jakarta Sans + IBM Plex Mono) & <code> monospace verification
- * - Software UI/UX checks: duplicate .status-live pills, missing mobile <h1>, out-of-range sliders,
+ * - Software UI/UX & tactile craft checks: duplicate .status-live pills, missing mobile <h1>, out-of-range sliders,
  *   sticky-header heading occlusion, 44x44px mobile hit width & height, 768px tablet overflow,
- *   demo-control leakage inside product shells, and EE/dev jargon on household UIs
+ *   demo-control leakage inside product shells, EE/dev jargon on household UIs,
+ *   ENG-08 fine-pointer hover gating, ENG-09 100dvh mobile viewport safety, ENG-10 calm reduced-motion
+ *   crossfade preservation, and RENDER-16 live Cumulative Layout Shift (CLS) verification
  * - Print collateral 1-Up, 1280px Spread toggle, @media print clipping, web-card leakage, & <=220w/side
  */
 

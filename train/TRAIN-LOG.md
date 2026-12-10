@@ -109,3 +109,11 @@
 1. **Voice Module Controls:** `vault/L3/products/hub.md` & `proof_matrix.md` (`HUB-P3`) describe a **physical mic mute button** plus wake-word/button trigger, whereas QSG Alpha (`hub_quick_start_manual_alpha.html`) & `hub_ujm_v2.html` describe a **single side button (no mute switch; auto-mutes at rest)**.
 2. **Hub Ethernet Port:** Adopted `vault/workshops/02-hub-product-truth-and-user-journey.md` L65 mentions `(+ Ethernet near router)`, while `hub.md` is silent and QSG Alpha omitted Ethernet. `v1.0.0` guidelines & specs deliberately refrain from asserting `"NO Ethernet"` until Frank settles L3.
 3. **Recovery QR Placement & Finish:** `hub.md` L38 specifies `"printed on the back of the unit"`; confirm back vs. underside (`printed` vs. `etched`) at final ID lock.
+
+---
+
+## 9. `v1.5.0` Stable Graduation & Lifecycle Audit (2026-12-10 BJT)
+
+- **Scope:** Graduated `v1.5.0-alpha.1` (`abc11ef`, 2026-12-05) → **`v1.5.0`** after folding in Seat 4 (`evaluator-subtractor` with protected invariants), pre-CMF `nano-banana` static stand-in policy (`01112e8`), K-Lab Gear 1 (`ENG-08..10`, `RENDER-16` live CLS, fine-pointer hover gating, `100dvh`, calm reduced-motion crossfades, `04-surface-product-ui.md` §7), and K-Lab Gear 2 (`specs/foundations.json#motion_laws`, exposed via `brand_get_spec`).
+- **Layer Purity Kept Strict (`+0` decorative CSS classes):** Consumed universal cross-surface truths (adaptive `full`/`lite` surface tiering, `0 Hz` idle & high-frequency tab-swap invariants, honest offline terracotta dot & read-only sensor semantics, continuous Kelvin control, and CJK Android ASCII-apostrophe hygiene) while keeping React Native responder math, native haptics plugins, and `caelus_app`-specific character/flow choreography strictly outside `caelus-brand`.
+- **Silent Drift Eliminated:** Fixed stale pre-WCAG `#3E629C` → `#315288` Slate Accent across `docs/index.html`, `assets-spec/iconography.md`, and `assets-spec/technical-line-art.md`; fixed `docs/index.html` `ENG-08`/`ENG-10` warnings (`0 FAIL / 0 WARN`, `CLS = 0`); fixed `--caelus-dur-long` → `--caelus-dur-slow` typo in `tokens/tokens.css` reduced-motion block; harmonized motion durations (`140ms`/`240ms` + `--caelus-dur-press: 85ms`); unified all package/manifest/spec/token versions to `1.5.0`; and verified zero unintended token drift against `caelus_app`'s `sync-brand-tokens.mjs`.

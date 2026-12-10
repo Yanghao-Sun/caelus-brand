@@ -6,6 +6,7 @@
 - **Technical / Tabular Mono:** `"IBM Plex Mono"` (`400` & `500`, SIL OFL — ~15 KB each). Always set `font-variant-numeric: tabular-nums` on numbers that align or update.
 - **Monospace Restraint Law:** Use `IBM Plex Mono` **ONLY** for standalone telemetry cells, table columns, codes, IP/network telemetry, timestamps (`BJT`), running folios (`01 / 12`), and code/ID badges. **NEVER** set multi-line prose sentences, descriptive spec text, giant KPI noun phrases (e.g., `24 signals` — keep the number tabular/mono or clean light sans and the noun label in `Plus Jakarta Sans`), or simple status text (e.g., `Off`, `Ready`) in monospace.
 - **Inline Prose Numerals Rule:** When dates (`Dec 30`), measurements (`142 KB`), or voltages (`100–240V USB-C`) sit inline inside running prose sentences, keep them in **`Plus Jakarta Sans` with `font-variant-numeric: tabular-nums`** (`.caelus-num`) instead of switching to `IBM Plex Mono` mid-sentence — eliminating awkward double-width optical gaps inside flowing copy.
+- **Mobile UI ASCII Apostrophe Hygiene:** In English mobile UI labels and short controls, use plain ASCII apostrophes (`'`, `U+0027`) rather than typographic curly `’` (`U+2019`) — CJK-locale Android OEM ROMs often fall back to full-width CJK metrics for curly apostrophes and clip compact buttons.
 - **Forbidden Fonts:** Never use `Inter`, `Roboto`, `Arial`, `Space Grotesk`, or generic serif-italics inside headings.
 
 ## 2. Weight & Optical Scale Discipline

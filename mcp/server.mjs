@@ -86,7 +86,7 @@ const TOOLS = [
   },
   {
     name: "brand_get_spec",
-    description: "Fetch exact machine-readable Design System Specifications (per-surface typography scales, spacing grid, concentric radius ladder, 6-tier Light/Dark glass opacity & blur hierarchy, z-index strata, component anatomy, locked invariants, and permitted aesthetic tuning levers).",
+    description: "Fetch exact machine-readable Design System Specifications (per-surface typography scales, spacing grid, concentric radius ladder, 6-tier Light/Dark glass opacity & blur hierarchy, z-index strata, universal motion_laws, component anatomy, locked invariants, and permitted aesthetic tuning levers).",
     inputSchema: {
       type: "object",
       properties: {
@@ -150,7 +150,7 @@ const TOOLS = [
   },
   {
     name: "brand_get_pattern",
-    description: "List or retrieve canonical Caelus starter HTML/CSS or React patterns (daylight-envelope-page, ceo-chapter-brief, local-web-ui-dashboard, react-hub-console, react-mobile-companion, pocket-booklet-print, a4-swiss-spec-sheet, lamp-maker-sheet).",
+    description: "List or retrieve canonical Caelus starter HTML/CSS or React patterns (daylight-envelope-page, ceo-chapter-brief, keynote-deck, local-web-ui-dashboard, react-hub-console, react-mobile-companion, pocket-booklet-print, a4-swiss-spec-sheet, lamp-maker-sheet).",
     inputSchema: {
       type: "object",
       properties: {
@@ -264,6 +264,7 @@ async function executeTool(name, args = {}) {
           spacing_grid: foundations.spacing_grid,
           radius_ladder: foundations.radius_ladder,
           z_index_strata: foundations.z_index_strata,
+          motion_laws: foundations.motion_laws,
           production_model: foundations.production_model,
         },
       };

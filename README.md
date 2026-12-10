@@ -1,4 +1,4 @@
-# Caelus Brand & Visual Identity System (`@caelus/brand` · v1.5.0-alpha.1)
+# Caelus Brand & Visual Identity System (`@caelus/brand` · v1.5.0)
 
 > **Single source of truth** implementing Caelus's three-layer production model: **Design System Spec (`specs/*.json` + `tokens/components.css`) + Canonical Starter Templates (`patterns/*`) + Aesthetics-Based Micro-Tuning (`aesthetic_levers`) → Evaluator Loop (`brand_audit` + 4-Seat Panel)**.
 
@@ -24,7 +24,7 @@ caelus-brand/
 │   ├── caelus-b01-monogram.svg     # 128×128 square monogram for favicons & <88px targets
 │   └── usage.md                    # Clear-space (0.5× H), min sizes (88px / 18mm), color locks
 ├── specs/                          # Machine-readable Design System Specifications (queried via brand_get_spec)
-│   ├── foundations.json            # 4px grid, concentric radius ladder, 6-tier glass opacity/blur, z-index, 8 states
+│   ├── foundations.json            # 4px grid, concentric radius ladder, 6-tier glass opacity/blur, z-index, 8 states, universal motion_laws
 │   └── surfaces.json               # Per-surface numeric matrices (app_mobile, app_desktop, website, brief_report, keynote, pocket, A4, packaging, lamp)
 ├── tokens/
 │   ├── tokens.css                  # Canonical :root Light/Dark CSS vars (OKLCH+Hex), input borders, reduced-transparency fallback
@@ -156,8 +156,9 @@ export function RoomPanel() {
 ```
 
 Available package exports (`package.json`):
-- `@caelus/brand/react` (7 zero-build ESM primitives + `index.d.ts`)
-- `@caelus/brand/tokens.css`, `@caelus/brand/tokens.json`, `@caelus/brand/tailwind.preset.js`, `@caelus/brand/print-cmyk.json`
+- `@caelus/brand/react` (9 zero-build ESM primitives + `useCaelusTheme` + `index.d.ts`)
+- `@caelus/brand/tokens.css`, `@caelus/brand/components.css`, `@caelus/brand/tokens.json`, `@caelus/brand/tailwind.preset.js`, `@caelus/brand/print-cmyk.json`
+- `@caelus/brand/specs/foundations.json`, `@caelus/brand/specs/surfaces.json`
 - `@caelus/brand/fonts-embedded.css`
 - `@caelus/brand/logos/b01-master.svg`, `b01-dusk.svg`, `b01-ivory.svg`, `b01-monogram.svg`
 
@@ -184,14 +185,15 @@ Or run the local HTTP endpoint (`POST http://127.0.0.1:8791/mcp`, `GET /health`)
 npm run mcp:http
 ```
 
-**Exposed MCP Tools (7 read-only tools):**
+**Exposed MCP Tools (8 read-only tools):**
 1. `brand_status` — Version, locked B01 geometry, typography stack, surfaces, and evaluator roster.
-2. `brand_get_tokens` — Fetch `css`, `tailwind`, `json`, `print_cmyk`, or `fonts_embedded_css`.
-3. `brand_get_logo` — Fetch `master`, `dusk`, `ivory`, `black`, or `monogram` SVG + optional usage rules.
-4. `brand_get_guidelines` — Read guidelines (`core`, `color`, `typography`, `website`, `product_ui`, `brief_report`, `collateral_print`, `packaging`, `lamp_maker`).
-5. `brand_get_pattern` — List or fetch canonical HTML/JSX starter shells (`daylight-envelope-page`, `local-web-ui-dashboard`, `react-hub-console`, `react-mobile-companion`, `ceo-chapter-brief`, `pocket-booklet-print`, `a4-swiss-spec-sheet`, `lamp-maker-sheet`).
-6. `brand_get_asset_spec` — Art-direction rules (`photography`, `technical_line_art`, `iconography`, `logo_usage`, `anatomy_svg`).
-7. `brand_audit` — Run Layer-0 static + optional headless Chrome CDP visual verification.
+2. `brand_get_tokens` — Fetch `css`, `components_css`, `tailwind`, `json`, `print_cmyk`, or `fonts_embedded_css`.
+3. `brand_get_spec` — Fetch machine-readable Design System Specs (`foundations`, per-surface matrices, `motion_laws`, locked `invariants`, and `aesthetic_levers`).
+4. `brand_get_logo` — Fetch `master`, `dusk`, `ivory`, `black`, or `monogram` SVG + optional usage rules.
+5. `brand_get_guidelines` — Read guidelines (`core`, `color`, `typography`, `website`, `product_ui`, `brief_report`, `collateral_print`, `packaging`, `lamp_maker`).
+6. `brand_get_pattern` — List or fetch canonical HTML/JSX starter shells (`daylight-envelope-page`, `ceo-chapter-brief`, `keynote-deck`, `local-web-ui-dashboard`, `react-hub-console`, `react-mobile-companion`, `pocket-booklet-print`, `a4-swiss-spec-sheet`, `lamp-maker-sheet`).
+7. `brand_get_asset_spec` — Art-direction rules (`photography`, `technical_line_art`, `iconography`, `logo_usage`, `anatomy_svg`).
+8. `brand_audit` — Run Layer-0 static + optional headless Chrome CDP visual verification.
 
 ---
 
@@ -214,12 +216,12 @@ node ./mcp/audit.mjs ./sheet.html --surface collateral_print --render
 node ./mcp/audit.mjs ./page.html --surface product_ui --render --json
 ```
 
-**Supported `--surface` targets:** `website` · `product_ui` · `brief_report` · `collateral_print` · `packaging` · `lamp_maker`.
+**Supported `--surface` targets:** `website` · `product_ui` (`app_mobile` / `app_desktop`) · `brief_report` · `keynote` · `collateral_print` (`collateral_a4` / `collateral_pocket`) · `packaging` · `lamp_maker`.
 
-**What Layer-0 (`v1.1.0`) catches automatically:**
-- **Engineering floor:** `transition: all`, layout-reflow transitions (`left/top/width/height/margin/padding`), `overflow-x: hidden`, `100vw`, missing `:focus-visible` or `prefers-reduced-motion`, and external CDN links.
+**What Layer-0 (`v1.5.0`) catches automatically:**
+- **Engineering & tactile craft floor:** `transition: all`, layout-reflow transitions (`left/top/width/height/margin/padding`), `overflow-x: hidden`, `100vw`, missing `:focus-visible` or `prefers-reduced-motion`, ungated `:hover` outside `@media (hover: hover) and (pointer: fine)` (`ENG-08`), bare `100vh` without `100dvh`/`100svh` (`ENG-09`), `0.01ms` reduced-motion feedback wipes (`ENG-10`), and external CDN links.
 - **VI & token hygiene:** Raw hex leaks outside `:root`, corner-horn thick top borders on rounded cards, forbidden fonts (`Inter`/`Roboto`/`Arial`), light body weights (`< 400`), Hardware Aqua (`#3BE5DC`) misuse outside hardware telemetry, plain-text `CAELUS` wordmarks, emoji UI icons, and non-`1.5px` 24×24 SVG icon strokes.
-- **Headless Chrome CDP render & SPA-hydrated auditing (`v1.1.0`):** True React/SPA post-hydration auditing over live `document.body.innerText` & rendered DOM (closing `<div id="root"></div>` blind spots), sRGB/OKLCH WCAG AA contrast verification, `B01` rendered aspect-ratio & min-width lock (`RENDER-12`), `Plus Jakarta Sans` + `IBM Plex Mono` `<code>` font verification (`RENDER-13`), horizontal overflow across desktop/tablet (`768px`)/mobile (`375px`), clipped button/bar text, sub-`10.5px` desktop micro-text, sub-`44×44px` mobile touch targets (`RENDER-10`), duplicate `.status-live` connectivity pills, sticky-header heading occlusion, missing mobile `<h1>`, `product_ui` demo-harness leak & EE-jargon guards, chapter bleed, `@media print` emulation + `1280px` booklet spread clipping guard (`PRINT-06` / `RENDER-11`), and A4 `<= 220` words/side editorial budget (`COPY-03`).
+- **Headless Chrome CDP render & SPA-hydrated auditing (`v1.5.0`):** True React/SPA post-hydration auditing over live `document.body.innerText` & rendered DOM (closing `<div id="root"></div>` blind spots), sRGB/OKLCH WCAG AA contrast verification, live Cumulative Layout Shift (`RENDER-16`), `B01` rendered aspect-ratio & min-width lock (`RENDER-12`), `Plus Jakarta Sans` + `IBM Plex Mono` `<code>` font verification (`RENDER-13`), horizontal overflow across desktop/tablet (`768px`)/mobile (`375px`), clipped button/bar text, sub-`10.5px` desktop micro-text, sub-`44×44px` mobile touch targets (`RENDER-10`), duplicate `.status-live` connectivity pills, sticky-header heading occlusion, missing mobile `<h1>`, `product_ui` demo-harness leak & EE-jargon guards, chapter bleed, `@media print` emulation + `1280px` booklet spread clipping guard (`PRINT-06` / `RENDER-11`), and A4 `<= 220` words/side editorial budget (`COPY-03`).
 - **Public truth guardrails (default external mode):** Sandbox placeholder prices, forbidden `HUB-P5` / `LAMP-P5` claims (negation-aware), unapproved contact domains, dead legal anchors, and consumer jargon leaks.
 
 Run the built-in unit test suite:

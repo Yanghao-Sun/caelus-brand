@@ -1,9 +1,10 @@
 {
-  "version": "1.5.0-alpha.1",
+  "version": "1.5.0",
   "surfaces": {
     "app_mobile": {
       "title": "Mobile Companion / PWA (390×844 primary, 375×812 min)",
       "theme_modes": ["light (Circadian Liquid Glass)", "dark (Nocturnal Velvet #101824)", "auto (prefers-color-scheme)"],
+      "adaptive_surface_tiering": "Single bundle auto-adapts between full (optical glass) and lite (zero-blur matte porcelain/velvet) via prefers-reduced-transparency on web or OS capability detection on native mobile.",
       "css_imports": ["@caelus/brand/fonts-embedded.css", "@caelus/brand/tokens.css", "@caelus/brand/components.css"],
       "css_import_order": "Import @caelus/brand/fonts-embedded.css, @caelus/brand/tokens.css, and @caelus/brand/components.css BEFORE ./index.css (@tailwind) so Tailwind utilities cleanly override .caelus-* without Tailwind v3 @layer breakage.",
       "starter_pattern": "react-mobile-companion",
@@ -38,9 +39,11 @@
       "invariants": [
         "One connectivity pill per viewport.",
         "One-button Light <-> Dark theme toggle flips via data-caelus-theme with zero remount.",
-        "Direct on-tile dimming on lights/curtains; 270-degree CaelusRotaryDial in Bottom Sheet (never duplicate a visible linear slider for the same parameter in one sheet).",
+        "Direct on-tile dimming on lights/curtains; 270-degree CaelusRotaryDial in Bottom Sheet (never duplicate a visible linear brightness slider for the same parameter in one sheet); color-temperature tuning supports continuous Kelvin control.",
+        "Single-device offline/unresponsive state shows a quiet terracotta signal dot (never disguised as 'Off'); read-only sensors omit interactive power orbs.",
         "Enforce >= 128px bottom scroll clearance so cards never clip behind .caelus-floating-nav.",
         "Hardware Aqua strictly on Caelus Hub / Voice Module telemetry; never on Tuya/WhatsApp.",
+        "0 Hz static idle & frequency-gated navigation: settled read-only screens render <= 2 frames over 4s; high-frequency tab swaps omit content transitions; reduced motion preserves calm 140ms crossfades (never 0ms feedback wipes).",
         "Mandatory scroll reset on tab change; zero demo toggles inside [data-product-shell]."
       ],
       "aesthetic_levers": [
@@ -86,6 +89,7 @@
         "Above-the-fold live workspace first — never stack marketing disclaimers or oversized KPI cards above live controls/tables.",
         "Single connectivity pill per viewport; zero duplicated sidebar+header pills.",
         "WCAG 1.4.11 >= 3:1 input/select borders in both Light and Dark.",
+        "Hover states gated to @media (hover: hover) and (pointer: fine); reduced motion preserves calm 140ms non-spatial crossfades (never 0ms wipes).",
         "Zero demo/simulation toggles inside [data-product-shell]."
       ],
       "aesthetic_levers": [

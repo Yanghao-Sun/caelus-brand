@@ -1,4 +1,4 @@
-// Caelus Pattern: react-hub-console (Surface: product_ui, v1.2.0 — React + Tailwind)
+// Caelus Pattern: react-hub-console (Surface: product_ui, v1.5.0 — React + Tailwind)
 // Desktop Agent Hub Hosted Backend & Local Console Shell:
 // - Unified One-Button Light <-> Dark theme via `useCaelusTheme()` + `<CaelusThemeToggle variant="pill" />`
 // - Calm Stone (Light) / Velvet (Dark) left nav rail separated by 1px hairline

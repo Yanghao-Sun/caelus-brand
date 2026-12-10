@@ -4,7 +4,7 @@
 
 ---
 
-## 1. Unified One-Button Light ↔ Dark Theme Contract (`v1.2.0`)
+## 1. Unified One-Button Light ↔ Dark Theme & Adaptive Surface Tiering (`v1.5.0`)
 
 One single React component tree powers both themes with **zero JSX branching** and **< 1ms zero-layout-shift exchange**:
 
@@ -17,8 +17,9 @@ One single React component tree powers both themes with **zero JSX branching** a
   - All semantic badges (`--caelus-ok-*`, `--caelus-warn-*`, `--caelus-danger-*`), switches (`--caelus-switch-*`), drawers, modals, and toasts flip automatically inside `[data-caelus-theme="dark"]`.
 - **One-Button & Auto Switching (`useCaelusTheme` + `<CaelusThemeToggle />`):**
   - Expose a single `44×44px` Sun/Moon toggle (`<CaelusThemeToggle variant="icon" | "pill" />`) in the app header for instant one-tap switching, plus a 3-way `Light · Auto · Dark` segmented rocker (`variant="segmented"`) in Hub/System settings.
-- **Zero-Blur Low-End LAN Fallback:**
-  - `@media (prefers-reduced-transparency: reduce)` automatically swaps optical glass for matte architectural porcelain (Light) / solid velvet (Dark) so old wall tablets and low-power LAN browsers maintain 60fps and AAA contrast.
+- **Zero-Blur Low-End & Single-Bundle Adaptive Tiering (`full` Glass ↔ `lite` Matte):**
+  - On Web, `@media (prefers-reduced-transparency: reduce)` automatically swaps optical glass for matte architectural porcelain (Light) / solid velvet (Dark) so old wall tablets and low-power LAN browsers maintain 60fps and AAA contrast.
+  - On Native Mobile, ship one adaptive bundle (`surfaceStyle="auto"` / `performanceTier="auto"`) that selects `full` optical glass on capable flagships and `lite` zero-blur matte porcelain/velvet on constrained/low-RAM hardware with identical token hierarchy.
 
 ---
 
@@ -57,7 +58,8 @@ One single React component tree powers both themes with **zero JSX branching** a
 
 - **Glanceable Home Signature & Direct Manipulation:**
   - Surface a calm, compact **Gen-1 Voice Module live capsule** right under `Your Home` (`Living Room Voice · Ready` with `--caelus-hw-aqua` live wave or Dawn mute dot) so the app is unmistakably anchored to Caelus's two-piece hardware.
-  - Every light and curtain tile supports **direct on-tile dimming** via an inline horizontal scrub rail + live luminous Kelvin wash — zero sheet-hopping required for everyday adjustments. Tap the glowing icon orb (`44×44px`) to toggle power; tap the tile label or chevron (`44×44px`) to open the **270° Rotary Luminance Dial** Bottom Sheet.
+  - Every dimmable light and curtain tile supports **direct on-tile dimming** via an inline horizontal scrub rail + live luminous Kelvin wash — zero sheet-hopping required for everyday adjustments. Tap the glowing icon orb (`44×44px`) to toggle power; tap the tile to open the **270° Rotary Luminance Dial** Bottom Sheet (color-temperature tuning supports continuous Kelvin control without adding a duplicate linear brightness slider).
+  - **Read-Only & Offline Honesty:** Read-only sensors omit interactive power orbs; single-device offline or unresponsive states display a quiet terracotta signal dot (`--caelus-data-signal`) and are **never** disguised as `"Off"`.
 - **Safe-Area Sticky Header & Floating Glass Capsule Bottom Bar (`0` Occlusion):**
   - Top sticky bar pairs `B01` wordmark left with the **one-button Light ↔ Dark `<CaelusThemeToggle />`** and single `Cloud AI / Local LAN` pill right.
   - Bottom navigation floats gracefully as a translucent frosted/smoked-glass capsule (`4` destinations, `>= 48px` hit height) above a matched bottom gradient fade mask (`pb-32` content clearance ensures zero text ever paints behind the floating bar).

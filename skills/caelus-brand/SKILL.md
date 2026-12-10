@@ -1,7 +1,7 @@
 ---
 name: caelus-brand
 description: Official Caelus Brand & Visual Identity skill (replaces Hallmark for all Caelus work). Executes Caelus's 3-layer production architecture — Design System Spec (规范) + Starter Template (模板) + Aesthetics-Based Micro-Tuning (审美微调) -> Evaluator Loop — via caelus-brand MCP for any Caelus web page, Mobile App / Desktop Console, executive brief, marketing collateral, print manual, or packaging.
-version: 1.5.0-alpha.1
+version: 1.5.0
 ---
 
 # Caelus Brand — Spec + Template + Aesthetic Micro-Tuning
@@ -21,7 +21,7 @@ Every Caelus artifact — Mobile App, Desktop Hub Console, Brand Website, Execut
 Before writing HTML, CSS, React, or art prompts:
 1. Identify the exact surface: `app_mobile` | `app_desktop` | `website` | `brief_report` (`scrollytelling_deck` / `analytical_report` / `one_page_memo`) | `keynote` | `collateral_pocket` | `collateral_a4` | `packaging` | `lamp_maker`.
 2. Query `caelus-brand` MCP (or run `node /home/frank/caelus-brand/mcp/server.mjs`):
-   - `brand_get_spec(target="<surface>")` — exact font sizes, weights, spacing, concentric radii, 6-tier Light/Dark glass opacity & blur, z-index strata, locked `invariants`, and permitted `aesthetic_levers`.
+   - `brand_get_spec(target="<surface>")` — exact font sizes, weights, spacing, concentric radii, 6-tier Light/Dark glass opacity & blur, z-index strata, universal `motion_laws`, locked `invariants`, and permitted `aesthetic_levers`.
    - `brand_get_guidelines(topic="core")` + `brand_get_guidelines(topic="<surface_guideline>")`
    - `brand_get_tokens(format="css")` + `brand_get_tokens(format="components_css")` (or `tailwind` / `print_cmyk` / `fonts_embedded_css`)
    - `brand_get_logo(variant="master")` (or `ivory` on dark surfaces)
@@ -41,7 +41,7 @@ Before writing HTML, CSS, React, or art prompts:
 ```bash
 node /home/frank/caelus-brand/mcp/audit.mjs <file-or-url> --surface <surface> --render
 ```
-Fix **every `FAIL`**, resolve unexpected spec-drift `WARN`s (`SPEC-01`, `SPEC-02`, `RENDER-15`, `VI-14`), and visually inspect the `1440×900`, `1280×800`, and `375×812` screenshots directly via `read_file` before presenting work.
+Fix **every `FAIL`**, resolve unexpected spec-drift or motion/tactile `WARN`s (`SPEC-01`, `SPEC-02`, `ENG-08..10`, `RENDER-15`, `RENDER-16` CLS, `VI-14`), and visually inspect the `1440×900`, `1280×800`, and `375×812` screenshots directly via `read_file` before presenting work.
 
 ### 4. Escalate High-Stakes & Multi-Round Work to the 4-Seat Evaluator Panel
 For flagship launches, new app modules, packaging/QSG freezes, CEO decks, or `caelus-brand` `TRAIN` iterations, run the clean-room (`fork=None`) 4-seat review (**mandatory:** any multi-round UI/prototype iteration loop MUST run `evaluator-subtractor` at least once before hand-off):

@@ -1,4 +1,4 @@
-// Caelus Pattern: react-mobile-companion (Surface: product_ui, v1.2.0 — React + Tailwind Mobile App / PWA)
+// Caelus Pattern: react-mobile-companion (Surface: product_ui, v1.5.0 — React + Tailwind Mobile App / PWA)
 // Unified One-Button Exchange-Ready Light (Circadian Liquid Glass) <-> Dark (Nocturnal Velvet):
 // - Single `useCaelusTheme()` + `<CaelusThemeToggle />` swaps themes instantaneously via `data-caelus-theme`
 // - Floating optical glass / smoked velvet bottom capsule + pb-32 scroll clearance (zero occlusion)

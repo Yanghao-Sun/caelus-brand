@@ -3,7 +3,7 @@
 ## 1. UI & Print Icons
 - **Library Standard:** **Lucide** (or custom SVGs matched strictly to Lucide geometry).
 - **Geometry:** `24×24` viewBox, **`stroke-width: 1.5`** (matching `caelus-ai-hub` header & timeline icons), `stroke-linecap="round"`, `stroke-linejoin="round"`, `fill="none"`.
-- **Color:** Always `stroke="currentColor"` inheriting `--caelus-ink` (`#1F3056`), `--caelus-accent` (`#3E629C`), or `--caelus-ink-on-dark` (`#F9F7F4`).
+- **Color:** Always `stroke="currentColor"` inheriting `--caelus-ink` (`#1F3056`), `--caelus-accent` (`#315288`), or `--caelus-ink-on-dark` (`#F9F7F4`).
 - **Hard Bans:** Never use Unicode emojis (`🔥`, `🚀`, `✅`, `💡`) as UI icons on brand surfaces, reports, or collaterals. Never mix filled solid icons with `1.5px` line icons in the same row.
 
 ## 2. QR Code Standard (Print, Packaging, Setup UI)

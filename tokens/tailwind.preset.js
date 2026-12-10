@@ -1,5 +1,5 @@
 /** @type {import('tailwindcss').Config} */
-// Caelus Brand Canonical Tailwind Preset (v1.2.0)
+// Caelus Brand Canonical Tailwind Preset (v1.5.0)
 // Maps colors, ink hierarchy, semantic statuses, Light/Dark glass tokens, Kelvin physics,
 // Dusk-tinted shadows, WCAG 3:1 input borders, and rings strictly to --caelus-* CSS custom properties.
 export default {

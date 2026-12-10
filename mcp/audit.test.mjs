@@ -8,10 +8,10 @@ import { auditRender, auditStatic, auditVisibleCopy, normalizeSurface } from "./
 
 const CANONICAL_B01_7 = `<svg viewBox="90 58 495 80"><path fill="currentColor" d="M162.86 124.87 M202.95 62 M568.12 127.87"/></svg>`;
 
-test("MCP initialize + tools/list exposes all 8 deterministic brand tools at v1.5.0-alpha.1", async () => {
+test("MCP initialize + tools/list exposes all 8 deterministic brand tools at v1.5.0", async () => {
   const init = await handleRpc({ jsonrpc: "2.0", id: 1, method: "initialize", params: { protocolVersion: "2025-06-18" } });
   assert.equal(init.result.serverInfo.name, "caelus-brand");
-  assert.equal(init.result.serverInfo.version, "1.5.0-alpha.1");
+  assert.equal(init.result.serverInfo.version, "1.5.0");
 
   const list = await handleRpc({ jsonrpc: "2.0", id: 2, method: "tools/list" });
   const names = list.result.tools.map((t) => t.name);
@@ -28,11 +28,12 @@ test("MCP initialize + tools/list exposes all 8 deterministic brand tools at v1.
     assert.ok(names.includes(req), `Missing MCP tool ${req}`);
   }
   const patTool = list.result.tools.find((t) => t.name === "brand_get_pattern");
+  assert.ok(patTool.description.includes("keynote-deck"), "brand_get_pattern should list keynote-deck");
   assert.ok(patTool.description.includes("react-hub-console"), "brand_get_pattern should list react-hub-console");
   assert.ok(patTool.description.includes("react-mobile-companion"), "brand_get_pattern should list react-mobile-companion");
 });
 
-test("MCP brand_get_spec returns formal foundations & per-surface numeric anatomy + aesthetic levers", async () => {
+test("MCP brand_get_spec returns formal foundations, universal motion_laws & per-surface numeric anatomy + aesthetic levers", async () => {
   const foundRes = await handleRpc({
     jsonrpc: "2.0",
     id: 21,
@@ -40,9 +41,13 @@ test("MCP brand_get_spec returns formal foundations & per-surface numeric anatom
     params: { name: "brand_get_spec", arguments: { target: "foundations" } },
   });
   const found = JSON.parse(foundRes.result.content[0].text).spec;
-  assert.equal(found.version, "1.5.0-alpha.1");
+  assert.equal(found.version, "1.5.0");
   assert.equal(found.glass_and_elevation_tiers.tiers.length, 6);
   assert.ok(found.production_model.formula.includes("Design System Spec"));
+  assert.equal(found.motion_laws.press_in_ms, 85);
+  assert.equal(found.motion_laws.reduced_motion_fade_ms, 140);
+  assert.equal(found.motion_laws.spring_programmatic.damping_ratio, 1.0);
+  assert.equal(found.motion_laws.spring_momentum.damping_ratio, 0.82);
 
   const knRes = await handleRpc({
     jsonrpc: "2.0",
@@ -59,10 +64,12 @@ test("MCP brand_get_spec returns formal foundations & per-surface numeric anatom
     method: "tools/call",
     params: { name: "brand_get_spec", arguments: { target: "app_mobile" } },
   });
-  const mob = JSON.parse(mobRes.result.content[0].text).spec;
+  const mobPayload = JSON.parse(mobRes.result.content[0].text);
+  const mob = mobPayload.spec;
   assert.equal(mob.components.device_tile.radius_px, 22);
-  assert.ok(Array.isArray(mob.invariants) && mob.invariants.length >= 4);
+  assert.ok(Array.isArray(mob.invariants) && mob.invariants.length >= 6);
   assert.ok(Array.isArray(mob.aesthetic_levers) && mob.aesthetic_levers.length >= 2);
+  assert.equal(mobPayload.foundations_summary.motion_laws.press_in_ms, 85);
 });
 
 test("MCP brand_get_logo returns canonical B01 SVG with exact path", async () => {
@@ -78,7 +85,7 @@ test("MCP brand_get_logo returns canonical B01 SVG with exact path", async () =>
   assert.ok(payload.usage.includes("B01"));
 });
 
-test("MCP brand_get_tokens returns unified v1.3.0 Light/Dark CSS, components CSS, Tailwind preset, JSON, CMYK, and offline fonts", async () => {
+test("MCP brand_get_tokens returns unified v1.5.0 Light/Dark CSS, components CSS, Tailwind preset, JSON, CMYK, and offline fonts", async () => {
   const payloads = {};
   for (const format of ["css", "components_css", "tailwind", "json", "print_cmyk", "fonts_embedded_css"]) {
     const res = await handleRpc({
@@ -92,9 +99,12 @@ test("MCP brand_get_tokens returns unified v1.3.0 Light/Dark CSS, components CSS
   }
   const tokens = JSON.parse(payloads.json);
   const cmyk = JSON.parse(payloads.print_cmyk);
-  assert.equal(tokens.version, "1.4.0");
-  assert.equal(cmyk.version, "1.4.0");
+  assert.equal(tokens.version, "1.5.0");
+  assert.equal(cmyk.version, "1.5.0");
   assert.equal(tokens.color.accent.slate.$value, "#315288");
+  assert.ok(payloads.css.includes("--caelus-dur-press: 85ms"), "tokens.css should expose --caelus-dur-press");
+  assert.ok(payloads.css.includes("--caelus-dur-slow: 180ms"), "tokens.css reduced-motion should clamp --caelus-dur-slow");
+  assert.ok(!payloads.css.includes("--caelus-dur-long"), "tokens.css should not contain typo --caelus-dur-long");
   assert.ok(payloads.components_css.includes(".caelus-floating-nav"), "components.css should ship canonical floating capsule nav");
   assert.ok(payloads.components_css.includes(".caelus-tile"), "components.css should ship canonical glass tile");
   assert.equal(tokens.color.circadian.dawn.cmyk, cmyk.swatches.dawn_tint.cmyk);
@@ -164,7 +174,7 @@ test("Layer-0 brand_audit catches corner-horn, transition:all, vignette mask, sa
 test("Layer-0 brand_audit v1.1 catches R2/R3 blind spots: SPA copy checks, product_ui demo leaks & jargon, WeChat on product_ui, and CNY holiday vs currency", () => {
   const mixed = `
     <!doctype html><html lang="en"><head><style>
-      :root { --caelus-ivory: #F9F7F4; --caelus-ink: #1F3056; --caelus-focus: #3E629C; --caelus-font-sans: "Plus Jakarta Sans", sans-serif; }
+      :root { --caelus-ivory: #F9F7F4; --caelus-ink: #1F3056; --caelus-focus: #315288; --caelus-font-sans: "Plus Jakarta Sans", sans-serif; }
       html, body { overflow-x: clip; }
       body { font-family: var(--caelus-font-sans); font-weight: 400; }
       .bar { transition: left 200ms ease, width 200ms ease; }
@@ -209,7 +219,7 @@ test("Layer-0 brand_audit catches CNY currency leak while passing clean Caelus H
 
   const goodHtml = `
     <!doctype html><html lang="en"><head><style>
-      :root { --caelus-ivory: #F9F7F4; --caelus-ink: #1F3056; --caelus-focus: #3E629C; --caelus-font-sans: "Plus Jakarta Sans", sans-serif; }
+      :root { --caelus-ivory: #F9F7F4; --caelus-ink: #1F3056; --caelus-focus: #315288; --caelus-font-sans: "Plus Jakarta Sans", sans-serif; }
       html, body { overflow-x: clip; }
       body { font-family: var(--caelus-font-sans); font-weight: 400; background: var(--caelus-ivory); color: var(--caelus-ink); }
       :focus-visible { outline: 2px solid var(--caelus-focus); }
@@ -227,7 +237,7 @@ test("Layer-0 brand_audit catches CNY currency leak while passing clean Caelus H
   // Theme blocks ([data-caelus-theme="dark"]) produce 0 VI-07 false positives, and product_ui checks :active (VI-14)
   const themedUi = `
     <!doctype html><html lang="en"><head><style>
-      :root { --caelus-ivory: #F9F7F4; --caelus-ink: #1F3056; --caelus-focus: #3E629C; --caelus-font-sans: "Plus Jakarta Sans", sans-serif; }
+      :root { --caelus-ivory: #F9F7F4; --caelus-ink: #1F3056; --caelus-focus: #315288; --caelus-font-sans: "Plus Jakarta Sans", sans-serif; }
       [data-caelus-theme="dark"] { --caelus-ivory: #101824; --caelus-ink: #F4F1EC; }
       html, body { overflow-x: clip; }
       body { font-family: var(--caelus-font-sans); font-weight: 400; background: var(--caelus-ivory); color: var(--caelus-ink); }
@@ -369,4 +379,32 @@ test("Kowalski E1/E4: auditStatic catches ENG-08 ungated :hover, ENG-09 bare 100
   const cleanRes = auditStatic({ css: `${tokensCss}\n${componentsCss}`, surface: "product_ui" });
   const kowFindings = cleanRes.findings.filter((f) => /^ENG-0[89]|^ENG-10/.test(f.rule));
   assert.equal(kowFindings.length, 0, `Fixed tokens/components still failed Kowalski checks: ${JSON.stringify(kowFindings)}`);
+});
+
+test("v1.5.0 lifecycle parity: uniform versions across manifests/specs/tokens and zero-warning docs/index.html hygiene", () => {
+  const pkg = JSON.parse(readFileSync(new URL("../package.json", import.meta.url), "utf8"));
+  const manifest = JSON.parse(readFileSync(new URL("../manifest.json", import.meta.url), "utf8"));
+  const foundations = JSON.parse(readFileSync(new URL("../specs/foundations.json", import.meta.url), "utf8"));
+  const surfaces = JSON.parse(readFileSync(new URL("../specs/surfaces.json", import.meta.url), "utf8"));
+  const tokens = JSON.parse(readFileSync(new URL("../tokens/tokens.json", import.meta.url), "utf8"));
+  const cmyk = JSON.parse(readFileSync(new URL("../tokens/print-cmyk.json", import.meta.url), "utf8"));
+  const patterns = JSON.parse(readFileSync(new URL("../patterns/index.json", import.meta.url), "utf8"));
+
+  for (const [label, ver] of [
+    ["package.json", pkg.version],
+    ["manifest.json", manifest.version],
+    ["specs/foundations.json", foundations.version],
+    ["specs/surfaces.json", surfaces.version],
+    ["tokens/tokens.json", tokens.version],
+    ["tokens/print-cmyk.json", cmyk.version],
+    ["patterns/index.json", patterns.version],
+  ]) {
+    assert.equal(ver, "1.5.0", `${label} version drift: expected 1.5.0, got ${ver}`);
+  }
+
+  const docsHtml = readFileSync(new URL("../docs/index.html", import.meta.url), "utf8");
+  assert.ok(!/#3E629C/i.test(docsHtml), "docs/index.html must not contain stale pre-WCAG #3E629C");
+  const docsRes = auditStatic({ html: docsHtml, surface: "website", external: false });
+  assert.equal(docsRes.ok, true, JSON.stringify(docsRes.findings));
+  assert.equal(docsRes.counts.warn, 0, `docs/index.html warnings: ${JSON.stringify(docsRes.findings)}`);
 });

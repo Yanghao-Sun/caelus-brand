@@ -1,5 +1,5 @@
 {
-  "version": "1.5.0-alpha.1",
+  "version": "1.5.0",
   "system": "Caelus Brand & Visual Identity System",
   "production_model": {
     "formula": "Design System Spec (规范) + Starter Template (模板) + Aesthetics-Based Micro-Tuning (审美微调) -> Evaluator Loop",
@@ -130,9 +130,9 @@
     "text_contrast_aa_min": 4.5,
     "states": {
       "default": "Token surface + hairline border",
-      "hover": "Single subtle contrast lift or tonal background shift (220ms --caelus-ease)",
+      "hover": "Single subtle contrast lift or tonal background shift (240ms --caelus-ease, strictly gated inside @media (hover: hover) and (pointer: fine))",
       "focus_visible": "Instant 2px solid var(--caelus-focus), outline-offset: 2px (never animated)",
-      "active": "Tactile micro-press transform: scale(0.975) at 120ms --caelus-ease (.caelus-press)",
+      "active": "Tactile micro-press transform: scale(0.975) (85ms press-in via motion_laws.press_in_ms; 140ms --caelus-dur-micro CSS release)",
       "disabled": "opacity: 0.48, cursor: not-allowed, native disabled attribute",
       "loading": "Shape-matched skeleton or calm inline spinner after 200ms",
       "error": "--caelus-danger-bg / --caelus-danger-ink / --caelus-danger-border with concrete next step",
@@ -140,7 +140,7 @@
     }
   },
   "motion_laws": {
-    "note": "Universal cross-platform motion grammar shared by web CSS and @caelus/ui-kit mobile primitives. Platform-specific touch slop & responder math live strictly inside platform packages.",
+    "note": "Universal cross-platform motion grammar shared by web CSS and @caelus/ui-kit mobile primitives. Platform-specific touch slop & responder math live strictly inside platform packages. High-frequency tab swaps omit transition animations; settled static/read-only views idle at 0 Hz (<= 2 frames / 4s).",
     "reduced_motion_fade_ms": 140,
     "press_in_ms": 85,
     "exit_speedup_ratio": 0.8,

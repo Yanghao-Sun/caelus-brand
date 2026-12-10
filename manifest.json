@@ -1,8 +1,8 @@
 {
   "name": "caelus-brand",
-  "version": "1.5.0-alpha.1",
+  "version": "1.5.0",
   "status": "production",
-  "updated_at": "2026-12-05T10:15:00+08:00",
+  "updated_at": "2026-12-10T14:20:00+08:00",
   "production_model": "Design System Spec (specs/*.json + tokens/components.css) + Starter Templates (patterns/*) + Aesthetics-Based Micro-Tuning (surface aesthetic_levers) -> Evaluator Loop (Layer-0 brand_audit + 4-Seat Panel)",
   "themes": {
     "light": "Circadian Liquid Glass (data-caelus-theme=\"light\")",
