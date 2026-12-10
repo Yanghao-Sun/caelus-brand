@@ -391,9 +391,13 @@
 /* Caelus Engineering Floor Defaults */
 html *, html *::before, html *::after {
   box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
   /* Prevent Tailwind v3 empty ring-shadow slots (#0000) from injecting rgba(0,0,0,0) into computed Dusk shadows */
   --tw-ring-offset-shadow: 0 0 rgba(31, 48, 86, 0);
   --tw-ring-shadow: 0 0 rgba(31, 48, 86, 0);
+}
+a, button, summary, input, select, textarea, [role="button"], [role="tab"], [role="switch"] {
+  touch-action: manipulation;
 }
 html, body { overflow-x: clip; }
 html body {
@@ -494,8 +498,10 @@ input[type="range"].caelus-range:disabled::-webkit-slider-thumb {
   background: var(--caelus-stone);
   box-shadow: none;
 }
-input[type="range"].caelus-range:not(:disabled):hover::-webkit-slider-thumb {
-  transform: scale(1.08);
+@media (hover: hover) and (pointer: fine) {
+  input[type="range"].caelus-range:not(:disabled):hover::-webkit-slider-thumb {
+    transform: scale(1.08);
+  }
 }
 input[type="range"].caelus-range::-moz-range-track {
   height: 6px;
@@ -599,10 +605,20 @@ input[type="range"].caelus-scrubber-input::-moz-range-thumb {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  /* Replace spatial/vestibular motion with calm, short non-spatial fades instead of 0ms visual snaps */
+  :root {
+    --caelus-dur-micro: 90ms;
+    --caelus-dur-short: 140ms;
+    --caelus-dur-medium: 160ms;
+    --caelus-dur-long: 180ms;
+  }
   html { scroll-behavior: auto; scroll-snap-type: none; }
   *, *::before, *::after {
-    animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
+    animation-duration: 140ms !important;
+  }
+  .caelus-press:active:not(:disabled) {
+    transform: none;
+    opacity: 0.84;
   }
 }

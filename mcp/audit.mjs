@@ -239,6 +239,53 @@ export function auditStatic({ html = "", css = "", surface = "website", external
     add("FAIL", "ENG-06", "External CDN dependency detected — Caelus artifacts must be self-hosted/offline-safe.");
   }
 
+  // Kowalski Experiment 4 — Mechanical Web/Touch/Motion Hygiene Checks ("a check beats a sentence")
+  const ungatedHovers = [];
+  const bareVhBlocks = [];
+  let reducedMotionNuke = false;
+  for (const b of blocks) {
+    const isPrint = b.media && /@media\s+print/i.test(b.media);
+    if (isPrint) continue;
+    if (/:hover\b/.test(b.selector)) {
+      const gated = Boolean(b.media && /hover\s*:\s*hover/i.test(b.media));
+      if (!gated) ungatedHovers.push(b.selector.slice(0, 48));
+    }
+    if (/\b100vh\b/i.test(b.body) && !/\b100(?:dvh|svh)\b/i.test(b.body)) {
+      bareVhBlocks.push(b.selector.slice(0, 48));
+    }
+    if (
+      b.media &&
+      /prefers-reduced-motion\s*:\s*reduce/i.test(b.media) &&
+      /\*/.test(b.selector) &&
+      /transition-duration\s*:\s*0(?:\.0+)?1?m?s\s*!important/i.test(b.body)
+    ) {
+      reducedMotionNuke = true;
+    }
+  }
+  if (ungatedHovers.length > 0 && normSurface !== "collateral_print") {
+    add(
+      "WARN",
+      "ENG-08",
+      `${ungatedHovers.length} ungated \`:hover\` rule(s) outside \`@media (hover: hover) and (pointer: fine)\` — causes sticky hover after tap on touch screens.`,
+      ungatedHovers.slice(0, 4).join("; "),
+    );
+  }
+  if (bareVhBlocks.length > 0 && normSurface !== "collateral_print") {
+    add(
+      "WARN",
+      "ENG-09",
+      `${bareVhBlocks.length} bare \`100vh\` block(s) without \`100dvh\` / \`100svh\` — causes mobile browser bar clipping/jump.`,
+      bareVhBlocks.slice(0, 4).join("; "),
+    );
+  }
+  if (reducedMotionNuke) {
+    add(
+      "WARN",
+      "ENG-10",
+      "Global `0.01ms !important` transition wipe inside `prefers-reduced-motion: reduce` — removes state feedback instead of keeping gentle opacity/color crossfades (120–160ms) while removing spatial motion.",
+    );
+  }
+
   // 2. Caelus VI & Token Hygiene Checks
   if (cleanCss.length > 200 && !/--caelus-/.test(cleanCss)) {
     add("FAIL", "VI-01", "No `--caelus-*` canonical design tokens declared or imported.");
@@ -502,10 +549,25 @@ export async function auditRender({ target, surface = "website", external = true
         awaitPromise: true,
         returnByValue: true,
         expression: `(async () => {
+          let clsScore = 0;
+          try {
+            const entries = performance.getEntriesByType('layout-shift') || [];
+            for (const e of entries) {
+              if (!e.hadRecentInput) clsScore += (e.value || 0);
+            }
+          } catch {}
           if (document.fonts && document.fonts.ready) {
             await Promise.race([document.fonts.ready, new Promise(r => setTimeout(r, 2500))]);
           }
           await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
+          try {
+            const entries2 = performance.getEntriesByType('layout-shift') || [];
+            let totalCls = 0;
+            for (const e of entries2) {
+              if (!e.hadRecentInput) totalCls += (e.value || 0);
+            }
+            clsScore = Math.max(clsScore, totalCls);
+          } catch {}
 
           const docOverflow = document.documentElement.scrollWidth - window.innerWidth;
           const brokenImgs = [...document.images].filter(i => !i.complete || i.naturalWidth === 0).map(i => i.alt || i.src.slice(0, 60));
@@ -833,6 +895,7 @@ export async function auditRender({ target, surface = "website", external = true
             hydratedText: window.innerWidth >= 1440 ? hydratedText : '',
             productShellText: window.innerWidth >= 1440 ? productShellText : null,
             scrollHeight: document.documentElement.scrollHeight,
+            clsScore: Number(clsScore.toFixed(4)),
           };
         })()`,
       });
@@ -850,6 +913,11 @@ export async function auditRender({ target, surface = "website", external = true
 
       if (m.docOverflow > 2) {
         findings.push({ severity: "FAIL", rule: "RENDER-01", message: `Horizontal page overflow (+${m.docOverflow}px) at ${vp.tag}.` });
+      }
+      if (typeof m.clsScore === "number" && m.clsScore > 0.1) {
+        findings.push({ severity: "FAIL", rule: "RENDER-16", message: `High Cumulative Layout Shift (CLS=${m.clsScore} > 0.10) at ${vp.tag}.` });
+      } else if (typeof m.clsScore === "number" && m.clsScore > 0.05) {
+        findings.push({ severity: "WARN", rule: "RENDER-16", message: `Elevated Cumulative Layout Shift (CLS=${m.clsScore} > 0.05) at ${vp.tag}.` });
       }
       if (m.brokenImgs.length > 0) {
         findings.push({ severity: "FAIL", rule: "RENDER-02", message: `Broken image(s) at ${vp.tag}: ${m.brokenImgs.join(", ")}` });

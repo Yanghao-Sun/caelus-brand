@@ -77,3 +77,26 @@ One single React component tree powers both themes with **zero JSX branching** a
 
 - **Canvas:** Canonical `--caelus-oled` (`#101824`) — zero bedroom glare and seamless visual continuity with Dark Nocturnal Velvet mode.
 - **Calm States:** *Ready* (`${Room} · Ready` + `--caelus-hw-aqua` wave, never unconfirmed wake words), *Muted* (`Mic Muted` + warm Dawn indicator), *Offline* (`Offline · Local Web UI active`).
+
+---
+
+## 7. Unified Motion, Tactile & Dynamic QA Contract (`k-lab` Long-Run Baseline)
+
+One platform-agnostic physical grammar governs Web (`Local Web UI`, website), Android, iOS, and future HarmonyOS surfaces regardless of animation engine:
+
+1. **Spring & Exit Law:**
+   - Default programmatic UI transitions use **critically damped springs** (`dampingRatio = 1.0`, `response = 0.30–0.36s`, zero overshoot) or calm ease-out curves.
+   - Subtle settle bounce (`dampingRatio ≈ 0.82`) is allowed **only** when handing off physical user momentum from a flick/drag gesture.
+   - Exits run **~20% faster** than entrances (`140–185ms`) and never reverse-stagger.
+2. **Gesture Honesty & Target Forgiveness:**
+   - Interactive drag surfaces (sheets, room stage, swipeable toasts) use **asymptotic rubber-banding** `(overshoot * dim * 0.55) / (dim + 0.55 * |overshoot|)` at boundaries (never dead linear clamps), **exponential-decay momentum projection** `(v / 1000) * d / (1 - d)` to commit flicks by landing point, and **mid-flight re-grab** from the live on-screen value.
+   - Touch surfaces enforce `>= 44×44px` (`48dp` Android) hit zones via `hitSlop`, `pressRetentionOffset` (`16–20dp`) to prevent slight thumb-drift cancels, `@media (hover: hover) and (pointer: fine)` hover gating on web, `touch-action: manipulation`, and `-webkit-tap-highlight-color: transparent`.
+3. **Frequency-Gate Subtraction & `0 Hz` Idle Law:**
+   - High-frequency navigation switches (`100+/day`, e.g., bottom tabs) use `animation: 'none'` on content swaps.
+   - Static/read-only screens must settle to **`0 Hz` idle (`0` frames rendered over 4s)** after arrival — ban infinite `~0.2 Hz` ambient oscillation loops on idle surfaces.
+4. **Reduced Motion = Calm Crossfade, Never `0ms` Wipe:**
+   - Under `prefers-reduced-motion: reduce`, remove spatial travel and infinite loops while preserving short non-spatial opacity/color crossfades (`90–160ms`) so state transitions remain legible.
+5. **Multimodal Causal-Frame Haptics:**
+   - Fire OS-native micro-haptics (`View.performHapticFeedback` on Android, `UIImpactFeedbackGenerator` / `UISelectionFeedbackGenerator` on iOS — zero third-party SDK lock-in) on the **exact causal frame** of detents (dial 5% steps, Kelvin 500K landmarks, tile 25% stops, sheet dismiss threshold, power toggles).
+6. **Dynamic QA Gates (Closing the Static-Screenshot Blind Spot):**
+   - Run **`break-ui` realistic stress fixtures** (`Worst Case` long bilingual names & timeout prose, `Empty`, `One`, `Huge (40)`) and **`interrupt-ui` 30%/70% mid-flight reversal storms** before every UI freeze, alongside Layer-0 mechanical audit rules (`ENG-08` hover gating, `ENG-09` `100dvh`, `ENG-10` reduced-motion wipe guard, `RENDER-16` live CLS).

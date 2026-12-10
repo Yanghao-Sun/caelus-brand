@@ -45,7 +45,6 @@
   border-bottom: 1.5px solid transparent;
   transition: color var(--caelus-dur-short) var(--caelus-ease), border-color var(--caelus-dur-short) var(--caelus-ease);
 }
-.brief-nav a:hover { color: var(--caelus-ink); }
 .brief-nav a[aria-current="true"],
 .brief-nav a.is-active { color: var(--caelus-ink); border-bottom-color: var(--caelus-ink); }
 
@@ -70,7 +69,10 @@
   font-size: var(--caelus-text-sm); font-weight: 500; cursor: pointer;
   transition: background-color var(--caelus-dur-short) var(--caelus-ease), color var(--caelus-dur-short) var(--caelus-ease), border-color var(--caelus-dur-short) var(--caelus-ease);
 }
-.brief-pill:hover { border-color: var(--caelus-dusk); color: var(--caelus-ink); }
+@media (hover: hover) and (pointer: fine) {
+  .brief-nav a:hover { color: var(--caelus-ink); }
+  .brief-pill:hover { border-color: var(--caelus-dusk); color: var(--caelus-ink); }
+}
 .brief-pill[aria-pressed="true"] { background: var(--caelus-dusk); border-color: var(--caelus-dusk); color: var(--caelus-ivory); }
 
 /* Progression Rail for Sequential Gates / Waves (Centered nodes + band-aware halo + aligned subgrid headers) */

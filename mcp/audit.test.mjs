@@ -342,7 +342,31 @@ test("RSI-M2 WCAG 2.1 SC 1.4.3: disabled .caelus-deck-btn does not false-fail RE
     const res = await auditRender({ target: file, surface: "keynote", external: true, shotDir: join(dir, "shots") });
     const render04 = res.findings.filter((f) => f.rule === "RENDER-04");
     assert.equal(render04.length, 0, `Disabled .caelus-deck-btn triggered RENDER-04: ${JSON.stringify(render04)}`);
+    assert.equal(res.metrics["desktop-1440"].clsScore, 0, "Clean keynote deck must report CLS = 0");
   } finally {
     rmSync(dir, { recursive: true, force: true });
   }
+});
+
+test("Kowalski E1/E4: auditStatic catches ENG-08 ungated :hover, ENG-09 bare 100vh, ENG-10 0.01ms reduced-motion nuke — and passes fixed Caelus tokens", () => {
+  const badCss = `
+    :root { --caelus-ink: #1F3056; }
+    .shell { min-height: 100vh; }
+    .btn:hover { opacity: 0.8; }
+    :focus-visible { outline: 2px solid var(--caelus-ink); }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+    }
+  `;
+  const badRes = auditStatic({ css: badCss, surface: "product_ui" });
+  const badRules = new Set(badRes.findings.map((f) => f.rule));
+  assert.ok(badRules.has("ENG-08"), "Expected ENG-08 ungated :hover");
+  assert.ok(badRules.has("ENG-09"), "Expected ENG-09 bare 100vh");
+  assert.ok(badRules.has("ENG-10"), "Expected ENG-10 0.01ms reduced-motion wipe");
+
+  const tokensCss = readFileSync(new URL("../tokens/tokens.css", import.meta.url), "utf8");
+  const componentsCss = readFileSync(new URL("../tokens/components.css", import.meta.url), "utf8");
+  const cleanRes = auditStatic({ css: `${tokensCss}\n${componentsCss}`, surface: "product_ui" });
+  const kowFindings = cleanRes.findings.filter((f) => /^ENG-0[89]|^ENG-10/.test(f.rule));
+  assert.equal(kowFindings.length, 0, `Fixed tokens/components still failed Kowalski checks: ${JSON.stringify(kowFindings)}`);
 });

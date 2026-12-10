@@ -10,6 +10,7 @@
   --caelus-focus: var(--caelus-dawn);
   width: 100%;
   min-height: 100vh;
+  min-height: 100dvh;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -22,6 +23,7 @@
 .caelus-slide {
   display: none;
   width: min(100%, calc((100vh - 96px) * 16 / 9));
+  width: min(100%, calc((100dvh - 96px) * 16 / 9));
   aspect-ratio: 16 / 9;
   position: relative;
   overflow: hidden;
@@ -80,6 +82,7 @@
 }
 .caelus-deck-bar {
   width: min(100%, calc((100vh - 96px) * 16 / 9));
+  width: min(100%, calc((100dvh - 96px) * 16 / 9));
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -254,6 +257,7 @@
   display: grid;
   grid-template-columns: 236px minmax(0, 1fr);
   min-height: 100vh;
+  min-height: 100dvh;
 }
 .caelus-console-rail {
   background: var(--caelus-stone);
@@ -265,6 +269,7 @@
   position: sticky;
   top: 0;
   height: 100vh;
+  height: 100dvh;
 }
 .caelus-console-nav-item {
   width: 100%;
@@ -282,7 +287,9 @@
   white-space: nowrap;
   transition: background-color var(--caelus-dur-short) var(--caelus-ease), color var(--caelus-dur-short) var(--caelus-ease);
 }
-.caelus-console-nav-item:hover { background: var(--caelus-nav-active-bg); color: var(--caelus-ink); }
+@media (hover: hover) and (pointer: fine) {
+  .caelus-console-nav-item:hover { background: var(--caelus-nav-active-bg); color: var(--caelus-ink); }
+}
 .caelus-console-nav-item.is-active {
   background: var(--caelus-surface);
   color: var(--caelus-ink);
@@ -541,7 +548,9 @@
   color: var(--caelus-btn-primary-ink, var(--caelus-ivory));
   border: 1px solid var(--caelus-btn-primary-bg, var(--caelus-accent));
 }
-.caelus-btn-primary:hover { background: var(--caelus-accent-hover); }
+@media (hover: hover) and (pointer: fine) {
+  .caelus-btn-primary:hover { background: var(--caelus-accent-hover); }
+}
 .caelus-btn-secondary {
   background: var(--caelus-glass-bg-strong);
   color: var(--caelus-ink);
