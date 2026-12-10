@@ -138,5 +138,24 @@
       "error": "--caelus-danger-bg / --caelus-danger-ink / --caelus-danger-border with concrete next step",
       "success": "Silent Success — visible state updates require zero toast; reserve toasts for offline blocks, exports, or invisible side-effects"
     }
+  },
+  "motion_laws": {
+    "note": "Universal cross-platform motion grammar shared by web CSS and @caelus/ui-kit mobile primitives. Platform-specific touch slop & responder math live strictly inside platform packages.",
+    "reduced_motion_fade_ms": 140,
+    "press_in_ms": 85,
+    "exit_speedup_ratio": 0.8,
+    "toast_enter_ms": 185,
+    "toast_exit_ms": 140,
+    "sheet_backdrop_in_ms": 210,
+    "sheet_backdrop_out_ms": 175,
+    "sheet_exit_ms": 185,
+    "spring_programmatic": {
+      "damping_ratio": 1.0,
+      "response_s": 0.32
+    },
+    "spring_momentum": {
+      "damping_ratio": 0.82,
+      "response_s": 0.30
+    }
   }
 }
