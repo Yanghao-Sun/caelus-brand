@@ -30,6 +30,8 @@ Before writing HTML, CSS, React, or art prompts:
 
 ### 2. Apply Spec + Template Directly, Then Tune Aesthetics Intentionally
 - **Apply Directly (`规范 + 模板`):** Import `@caelus/brand/tokens.css`, `@caelus/brand/components.css`, and `@caelus/brand/react` primitives (`CaelusWordmark`, `CaelusThemeToggle`, `useCaelusTheme`, `CaelusRotaryDial`, `CaelusSwitch`, `CaelusSlider`, `CaelusStatusPill`, `CaelusDrawer`, `CaelusModal`, `CaelusToast`) instead of hand-coding custom tile blur, border opacity, or button heights.
+- **Mobile Interactive Craft Parity (`app_mobile` / React Native):** Applying `caelus-brand` on mobile governs **both** static tokens and dynamic `foundations.json` interaction laws (`touch_target_min_px: 44`, `press_in_ms: 85`, `spring_programmatic`, `exit_speedup_ratio: 0.8`, `reduced_motion_fade_ms: 140`). Before authoring any new React Native interactive control, inspect the closest gold-standard sibling primitive (`CaelusSwitch`, `CaelusKelvinSlider`, `CaelusPressable`) so motion, GPU transforms, and touch ergonomics never drift behind static styling.
+- **Mobile Interactive Craft Parity (`app_mobile` / React Native):** Applying `caelus-brand` on mobile governs **both** static tokens and dynamic `foundations.json` interaction laws (`touch_target_min_px: 44`, `press_in_ms: 85`, `spring_programmatic`, `exit_speedup_ratio: 0.8`, `reduced_motion_fade_ms: 140`). Before authoring any new React Native interactive control, inspect the closest gold-standard sibling primitive (`CaelusSwitch`, `CaelusKelvinSlider`, `CaelusPressable`) so motion, GPU transforms, and touch ergonomics never drift behind static styling.
 - **Locked Invariants (Never Break):**
   - Exact **`B01` SVG** wordmark (`C Λ E L U S .`), offline `Plus Jakarta Sans` + `IBM Plex Mono`, zero external CDNs.
   - Hardware Aqua (`#3BE5DC`) strictly for Caelus Hub / Voice Module hardware LEDs & OLEDs.
@@ -42,6 +44,8 @@ Before writing HTML, CSS, React, or art prompts:
 node /home/frank/caelus-brand/mcp/audit.mjs <file-or-url> --surface <surface> --render
 ```
 Fix **every `FAIL`**, resolve unexpected spec-drift or motion/tactile `WARN`s (`SPEC-01`, `SPEC-02`, `ENG-08..10`, `RENDER-15`, `RENDER-16` CLS, `VI-14`), and visually inspect the `1440×900`, `1280×800`, and `375×812` screenshots directly via `read_file` before presenting work.
+- **For `app_mobile` (React Native):** Static screenshots cannot verify spring glide, GPU transforms, or touch ergonomics—also run the mobile repo's mechanical invariant suite (`npm test` + `npm run sync:brand:check`) alongside real-device visual inspection.
+- **For `app_mobile` (React Native):** Static screenshots cannot verify spring glide, GPU transforms, or touch ergonomics—also run the mobile repo's mechanical invariant suite (`npm test` + `npm run sync:brand:check`) alongside real-device visual inspection.
 
 ### 4. Escalate High-Stakes & Multi-Round Work to the 4-Seat Evaluator Panel
 For flagship launches, new app modules, packaging/QSG freezes, CEO decks, or `caelus-brand` `TRAIN` iterations, run the clean-room (`fork=None`) 4-seat review (**mandatory:** any multi-round UI/prototype iteration loop MUST run `evaluator-subtractor` at least once before hand-off):
