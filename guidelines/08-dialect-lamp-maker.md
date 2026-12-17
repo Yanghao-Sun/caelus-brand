@@ -1,8 +1,8 @@
-# 08 — Product Dialect: Caelus Lamp (`Tribe A` Global EN Makers)
+# 08 — Product Dialect: Caelus Lamp (`Tribe A` Global EN Makers — In Lab / Pending)
 
-**Authority:** Strictly governed by L1 Audience Separation (`Lamp != Hub`).
+**Authority:** Strictly governed by L1 Audience & Lineup Separation (`Lamp != Commercial 3-Product Core`).
 **Audience:** Global English Makers, robotics hobbyists, and embodied-AI builders.
-**Commercial Status:** **`demo_only`** (`LAMP-P1..P4`; **NO** open pre-order, retail SKU, flashable firmware guarantee, or open-source hardware/SDK commitment — `LAMP-P5` is strictly forbidden).
+**Commercial Status:** **`In Lab / Pending (Commercial Pause — Preserved for Lab Use)`** — preserved untouched in the Lab and excluded from Caelus's 3 commercial launch products (`Caelus App`, 3-tier `Agent Hub`, Fingerprint PTT `Badge`). Whenever Lab artifacts are shown, enforce **`demo_only`** proof-tier honesty (`LAMP-P1..P4`; **NO** open pre-order, retail SKU, flashable firmware guarantee, or open-source hardware/SDK commitment — `LAMP-P5` is strictly forbidden).
 
 ## 1. Shared House DNA (Same Family as Hub)
 - Exact same **`B01` SVG wordmark** (`C Λ E L U S .`).

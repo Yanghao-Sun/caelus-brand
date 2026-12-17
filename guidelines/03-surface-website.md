@@ -1,7 +1,7 @@
 # 03 — Surface A: Brand Website & Campaign Landing Pages
 
 **Anchor:** Evolved from `caelus-ai-hub` (`https://caelus-ai-base.base44.app/`).
-**Job:** Act as the **Tranquil Website Receiver** after Tribe B visitors arrive from creator videos or search — delivering immediate domestic warmth plus crisp 3-part trust clarity (*works with my existing gear → 2 quiet pieces & zero app → `$0/mo` offline Local Web UI & strictly local prefs*).
+**Job:** Act as the **Tranquil Website Receiver** after Tribe B visitors arrive from creator videos or search — delivering immediate domestic warmth plus crisp 3-part trust clarity (*works with existing smart-home ecosystems + `2–3s` local native response → 3 Core Products ONLY: `Caelus App`, 3-tier `Agent Hub` [Entry / Upgrade RK / Offline], and dockless Fingerprint PTT `Badge` → fail-closed biometric privacy & isolated per-person memory*).
 
 ## 1. Two Page Atmospheres
 1. **Flagship Homepage (Full Circadian Journey):**
@@ -16,8 +16,8 @@
 - **Container:** `max-width: 1280px`, generous gutters (`48px` desktop, `24px` tablet, `16px` mobile).
 - **Anti-Card-Stacking Law:** Never stack more than 2 rounded-card grid sections consecutively! Alternate visual registers across the scroll:
   1. Full-bleed or generous **human-scale editorial photography** (hardware clearly visible at `>= 48px` human scale — never a tiny 20px speck across a wide room! Keep hero photo faithful to the headline's two-piece story or explicitly caption a single-piece close-up; colorway finish swatches must show filled active color dots rather than hollow radio rings, and show hardware above the fold on `375px` mobile too!).
-  2. **Borderless hairline architectural layouts** (e.g., 2-column hairline comparison table `Local LAN Forever ($0/mo)` vs. `Honest Vendor Cloud Bridge` instead of 6 identical SaaS cards; borderless horizontal `01 / 02 / 03` setup steps separated by crisp `1px` top hairlines).
-  3. **Tactile interactive product preview** (clean browser-native Local Web UI — do NOT nest fake miniature hardware screens inside a desktop web UI mock; give `.caelus-range` sliders active `--range-pct` Dusk fill and visible track contrast on both Ivory and Dawn-Soft cards).
+  2. **Borderless hairline architectural layouts** (e.g., 3-column hairline configuration comparison for `Agent Hub` [`Entry` · `Upgrade RK` · `Offline Edge Model`] or `Native 2–3s Local` vs. `3rd-Party Cloud Bridge (~10s)` instead of 6 identical SaaS cards; borderless horizontal `01 / 02 / 03` natural-language setup steps separated by crisp `1px` top hairlines).
+  3. **Tactile interactive `Caelus App` preview** (clean App UI preview — never revive retired Local Web UI claims, and do NOT nest fake miniature hardware screens inside a desktop panel; give `.caelus-range` sliders active `--range-pct` Dusk fill and visible track contrast on both Ivory and Dawn-Soft cards).
   4. **Quiet typographic breathing room** and restrained Night closing band.
 - **Header & Mobile Nav:** Left `B01` SVG wordmark (`height: 18px`), centered quiet nav links (`15px`, `400` weight, `gap: 32px`), right utility CTA pill. Keep nav labels **100% identical** between desktop and mobile (`< 768px`), using a compact menu toggle or clean horizontal anchor strip (`>= 44px` hit height, zero crammed wrapping or silently dropped links).
 - **Footer (Night Canvas):** `--caelus-night` background, `B01` reversed Ivory SVG, `#A9B5CE` muted/legal text (`>= 7:1` contrast). Never ship dead `#` or `#waitlist` links for Privacy, Warranty, or Returns — either provide real anchored disclosure sections or omit until published.

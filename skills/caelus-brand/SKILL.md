@@ -1,12 +1,12 @@
 ---
 name: caelus-brand
-description: Official Caelus Brand & Visual Identity skill (replaces Hallmark for all Caelus work). Executes Caelus's 3-layer production architecture — Design System Spec (规范) + Starter Template (模板) + Aesthetics-Based Micro-Tuning (审美微调) -> Evaluator Loop — via caelus-brand MCP for any Caelus web page, Mobile App / Desktop Console, executive brief, marketing collateral, print manual, or packaging.
-version: 1.5.0
+description: Official Caelus Brand & Visual Identity skill (replaces Hallmark for all Caelus work). Executes Caelus's 3-layer production architecture — Design System Spec (规范) + Starter Template (模板) + Aesthetics-Based Micro-Tuning (审美微调) -> Evaluator Loop — via caelus-brand MCP for any Caelus web page, Caelus App (mobile/client — Local Web UI retired), executive brief, marketing collateral, print manual, or packaging.
+version: 1.6.0
 ---
 
 # Caelus Brand — Spec + Template + Aesthetic Micro-Tuning
 
-Every Caelus artifact — Mobile App, Desktop Hub Console, Brand Website, Executive Brief, Print Manual, A4 Spec Sheet, or Retail Box — is built through **three intentional layers governed by Evaluators**:
+Every Caelus artifact — Caelus App (sole software control surface, retaining CSLH's neutral Goose Agent Kernel splash; all browser/Local Web UI consoles retired), Brand Website, Executive Brief, Print Manual, A4 Spec Sheet, or Retail Box — is built through **three intentional layers governed by Evaluators**:
 
 1. **Design System Spec (`规范` — Systemic & Universal):** Exact per-surface numeric rules (`brand_get_spec`) + canonical tokens (`tokens.css`) + drop-in component recipes (`components.css`) + zero-build React primitives (`@caelus/brand/react`). Guarantees brand alignment even on brand-new layouts with zero template.
 2. **Canonical Starter Templates (`模板` — Concrete & Fast):** Structurally proven HTML/React starting shells (`brand_get_pattern`) so recurring surfaces start from an 80%-done structural floor.
@@ -34,8 +34,8 @@ Before writing HTML, CSS, React, or art prompts:
 - **Visual Form Matching (`brief_report` / `website`):** Match visual medium to the persuasion job upfront (bespoke imagery, SVG/flowcharts, charts, or `Three.js` over raw CSS boxes; propose heavy video ops, never default). Use **Contrast-Led Demonstration** (explicit Before-vs-After side-by-side, split curtain, or quiet auto-flip—never buried behind an unclicked tab) when challenging an entrenched paradigm, and **Scenario Picture-Book** visuals (concrete human moment + real product + crisp vector speech bubbles over text-free illustration; chained matched-angle edits for multi-state panels; deduplicated adjacent-chapter framing; ~30% clean upper negative space verified at desktop and `375px` mobile) whenever abstract prose would blur real-world interaction or tone.
 - **Locked Invariants (Never Break):**
   - Exact **`B01` SVG** wordmark (`C Λ E L U S .`), offline `Plus Jakarta Sans` + `IBM Plex Mono`, zero external CDNs.
-  - Hardware Aqua (`#3BE5DC`) strictly for Caelus Hub / Voice Module hardware LEDs & OLEDs.
-  - One-button exchange-ready **Light (`Circadian Liquid Glass`) ↔ Dark (`Nocturnal Velvet #101824`)** on Product UI via `data-caelus-theme`.
+  - Hardware Aqua (`#3BE5DC`) strictly for Caelus Agent Hub / Badge hardware LEDs (never web buttons; Hub is a pure 3-tier gateway [Entry / Upgrade RK / Offline Edge Model] without built-in mic/speaker; Badge is a dockless handheld/magnetic fail-closed Fingerprint PTT private entry).
+  - One-button exchange-ready **Light (`Circadian Liquid Glass`) ↔ Dark (`Nocturnal Velvet #101824`)** on `Caelus App` UI via `data-caelus-theme` (all Web UI / `$0/mo` Local Web UI browser dashboards and 1st-party peripheral SKUs retired; `Caelus Lamp` fenced in Lab / Pending).
   - Zero corner-horn top-borders, zero pure-black shadows, zero rounded web cards on A4 Swiss print paper, zero sandbox prices (`$149`, `$279`, `$39–$89`, `$4.99`, `$9.99`) or forbidden `HUB-P5` / `LAMP-P5` claims.
 - **Tune Within `aesthetic_levers` (`审美微调`):** Once the spec floor is locked, adjust photographic framing, visual focal rhythm, negative space, circadian atmosphere balance, and copy economy for the exact subject so the piece feels art-directed rather than templated.
 

@@ -19,3 +19,6 @@
    - Dusk (`#1F3056`) on Ivory (`#F9F7F4`), Pure Surface (`#FCFBF9`), Warm Stone (`#EFECE6`), or Dawn (`#FFE3CC`).
    - Ivory (`#F9F7F4`) or `#FFFFFF` on Night (`#162344`), Dusk (`#1F3056`), or dark scrimmed photography (`>= 7:1` contrast).
    - Never render the wordmark in Hardware Aqua (`#3BE5DC`), Brick (`#A1462A`), or gradient fills.
+6. **CSLH Neutral Goose (`鹅`) Agent Kernel Mark Relationship (`Caelus App` Boot Splash):**
+   - The abstract **Goose (`鹅`) Agent Kernel Mark** is owned by **CSLH (`承时利和`)** as a neutral multi-brand Agent engine symbol across standard ODM App solutions.
+   - Caelus **chooses to retain** the Goose Kernel mark on the `Caelus App` boot splash (`CaelusBootSplash`), while **`B01` (`C Λ E L U S .`)** and `caelus-b01-monogram.svg` remain Caelus's primary consumer brand identity across all app headers, web pages, print collaterals, and hardware.

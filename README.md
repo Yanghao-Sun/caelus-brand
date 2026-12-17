@@ -54,9 +54,9 @@ caelus-brand/
 ├── assets-spec/                    # Art direction for photography, technical line art & iconography
 ├── guidelines/                     # 00-core-identity through 08-dialect-lamp-maker
 ├── patterns/                       # 9 starter HTML/JSX shells indexed by patterns/index.json
-│   ├── react-hub-console.jsx       # React + Tailwind desktop Agent Hub console shell
-│   ├── react-mobile-companion.jsx  # React + Tailwind phone-first mobile companion / PWA shell
-│   └── *.html                      # Website, Local Web UI, Brief, 16:9 Keynote, Pocket Booklet, A4 Swiss, Lamp Maker shells
+│   ├── react-hub-console.jsx       # React + Tailwind desktop Caelus App shell
+│   ├── react-mobile-companion.jsx  # React + Tailwind mobile Caelus App shell
+│   └── *.html                      # Website, Brief, 16:9 Keynote, Pocket Booklet, A4 Swiss, Lamp Lab shells (+ deprecated legacy web-ui file)
 ├── agents/
 │   └── evaluator-subtractor.md     # Clean-room blind Occam subtraction seat (PNG + primary_task only)
 ├── skills/caelus-brand/SKILL.md    # Agent skill instructions (replaces third-party design skills)
@@ -248,8 +248,8 @@ For flagship launches, packaging/QSG freezes, executive decks, multi-round UI/pr
 
 ## Non-Negotiable House Guardrails
 
-1. **Always inline the `B01` SVG** — never typeset `CAELUS` as plain text. Minimum `88px` digital / `18mm` print; use `caelus-b01-monogram.svg` below `88px`.
-2. **Zero external CDNs** — self-host `Plus Jakarta Sans` + `IBM Plex Mono` (`fonts/fonts-embedded.css`) so offline Local Web UI and standalone HTML/PDF deliverables render identically everywhere.
-3. **Hardware Aqua (`#3BE5DC`) is hardware-only** — strictly physical Hub LED rings, Voice Module OLED expressions (`#101824`), and `<= 12px` live hardware status dots.
+1. **Always inline the `B01` SVG** — never typeset `CAELUS` as plain text. Minimum `88px` digital / `18mm` print; use `caelus-b01-monogram.svg` below `88px`. (`Caelus App` additionally retains CSLH's neutral Goose Agent Kernel mark on the boot splash by choice.)
+2. **Zero external CDNs** — self-host `Plus Jakarta Sans` + `IBM Plex Mono` (`fonts/fonts-embedded.css`) so `Caelus App` and standalone HTML/PDF deliverables render identically everywhere (`Local Web UI` / `$0/mo` browser dashboards are 100% retired).
+3. **Hardware Aqua (`#3BE5DC`) is hardware-only** — strictly physical `Agent Hub` / `Badge` LED telemetry, dark `#101824` hardware indicators, and `<= 12px` live hardware status dots.
 4. **Medium-native craft** — zero corner-horn top borders on rounded cards, zero fuzzy radial vignette masks or grey studio boxes on Dawn, and zero rounded SaaS UI cards on uncoated A4 print paper.
-5. **Product & public truth separation** — keep Caelus Hub (`Tribe B` domestic) distinct from Caelus Lamp (`Tribe A` maker, `demo_only`); never expose staging sandbox prices or unapproved public contact domains.
+5. **Product & public truth separation (Canonical SOT v1.0)** — commercial focus is strictly the **3 Core Products** (`Caelus App`, 3-tier `Agent Hub` [Entry / Upgrade RK / Offline], and dockless fail-closed Fingerprint PTT `Badge`, zero 1st-party peripheral SKUs), keeping `Caelus Lamp` (`Tribe A` maker, `In Lab / Pending`, `demo_only`) untouched in Lab; never expose staging sandbox prices or unapproved public contact domains.

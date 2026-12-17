@@ -151,7 +151,7 @@ test("Layer-0 brand_audit catches corner-horn, transition:all, vignette mask, sa
       .btn { background: var(--caelus-hw-aqua); }
     </style></head><body>
       <span class="wordmark">CAELUS</span>
-      <p>Buy now for $149 with cloud scene backup and offline LLM voice!</p>
+      <p>Buy now for $149 with cloud scene backup, Glow Light Kit, and Local Web UI!</p>
     </body></html>
   `;
   const res = auditStatic({ html: badHtml, surface: "collateral_print", external: true });
@@ -226,13 +226,22 @@ test("Layer-0 brand_audit catches CNY currency leak while passing clean Caelus H
       @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
     </style></head><body>
       ${CANONICAL_B01_7}
-      <h1>Two quiet pieces, one box.</h1>
-      <p>Local Web UI stays $0/mo forever.</p>
+      <h1>Three focused pieces for a quiet home.</h1>
+      <p>Caelus App, the 3-tier Agent Hub with optional Offline Edition edge model, and the portable dockless Fingerprint PTT Badge with personal preference learning.</p>
     </body></html>
   `;
   const res = auditStatic({ html: goodHtml, surface: "website", external: true });
   assert.equal(res.ok, true, JSON.stringify(res.findings));
   assert.equal(res.counts.warn, 0, JSON.stringify(res.findings));
+
+  // Deprecated Local Web UI / $0/mo browser UI claims are rejected on external surfaces under SOT v1.0
+  const deprecatedWebUiHtml = goodHtml.replace(
+    "Caelus App, the 3-tier Agent Hub with optional Offline Edition edge model, and the portable dockless Fingerprint PTT Badge with personal preference learning.",
+    "Browser dashboard stays $0/mo forever."
+  );
+  const depRes = auditStatic({ html: deprecatedWebUiHtml, surface: "website", external: true });
+  assert.equal(depRes.ok, false);
+  assert.ok(depRes.findings.some((f) => f.rule === "TRUTH-01"), "should flag retired $0/mo browser dashboard claim");
 
   // Theme blocks ([data-caelus-theme="dark"]) produce 0 VI-07 false positives, and product_ui checks :active (VI-14)
   const themedUi = `
@@ -263,7 +272,7 @@ test("RSI R4 subtraction: non-scrollytelling brief_report memos pass without fak
       body { font-family: var(--caelus-font-sans); font-weight: 400; background: var(--caelus-ivory); color: var(--caelus-ink); }
       :focus-visible { outline: 2px solid var(--caelus-focus); }
       @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
-    </style></head><body>${CANONICAL_B01_7}<h1>1-Page Decision Memo</h1><p>Local Web UI stays $0/mo.</p></body></html>
+    </style></head><body>${CANONICAL_B01_7}<h1>1-Page Decision Memo</h1><p>Caelus App is the sole software surface across the 3-tier Agent Hub lineup.</p></body></html>
   `;
   const res = auditStatic({ html: memoHtml, surface: "brief_report", external: false });
   assert.equal(res.ok, true);

@@ -25,23 +25,23 @@
     {
       "id": "local-web-ui-dashboard",
       "surface": "product_ui",
-      "title": "Offline $0/mo Local Web UI Room Control Cards",
+      "title": "[DEPRECATED — SOT v1.0] Legacy Minimal Room Control Cards (Use react-mobile-companion / react-hub-console for Caelus App)",
       "file": "patterns/local-web-ui-dashboard.html",
-      "description": "100% offline LAN-safe room dashboard: warm Ivory canvas, subtle Dawn wash, tactile 44px+ room & lamp controls, honest Local LAN / Cloud AI status pill, pure-local JSON export."
+      "description": "DEPRECATED in Canonical SOT v1.0 (browser dashboards retired; Caelus App is the sole user-facing software surface). Retained strictly as a historical HTML/CSS token specimen."
     },
     {
       "id": "react-hub-console",
       "surface": "product_ui",
-      "title": "React + Tailwind Agent Hub Hosted Backend & Local Console Shell",
+      "title": "React + Tailwind Caelus App Desktop Multi-Column Shell",
       "file": "patterns/react-hub-console.jsx",
-      "description": "Desktop multi-view React operational shell using @caelus/brand/react primitives: one-button Light <-> Dark CaelusThemeToggle, calm Stone/Velvet nav rail, hairline density, slide-over inspector drawer with CaelusRotaryDial, and live Local LAN / Cloud AI outage resilience."
+      "description": "Desktop multi-view Caelus App React operational shell using @caelus/brand/react primitives: one-button Light <-> Dark CaelusThemeToggle, calm Stone/Velvet nav rail, hairline density, slide-over inspector drawer with CaelusRotaryDial, and 3-tier Agent Hub connectivity status."
     },
     {
       "id": "react-mobile-companion",
       "surface": "product_ui",
-      "title": "React + Tailwind Phone-First Mobile Companion / PWA Shell",
+      "title": "React + Tailwind Caelus App Mobile Shell (Sole User-Facing Software Surface)",
       "file": "patterns/react-mobile-companion.jsx",
-      "description": "Thumb-zone mobile app React shell (390x844 primary canvas): one-button Circadian Liquid Glass (Light) <-> Nocturnal Velvet (Dark) theme toggle, live shifting circadian sky, floating glass bottom capsule, direct on-tile dimming, and 270-degree CaelusRotaryDial Bottom Sheet."
+      "description": "Thumb-zone Caelus App React shell (390x844 primary canvas; retains CSLH Goose Kernel boot splash): one-button Circadian Liquid Glass (Light) <-> Nocturnal Velvet (Dark) theme toggle, live shifting circadian sky, floating glass bottom capsule, direct on-tile dimming, and 270-degree CaelusRotaryDial Bottom Sheet."
     },
     {
       "id": "pocket-booklet-print",

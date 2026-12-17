@@ -12,12 +12,12 @@
 
 ## 2. Canonical Vector Hardware Asset
 1. **Orthographic Hardware Elevation — `assets/hub-two-piece-anatomy.svg` (`viewBox="0 0 760 320"`, responsive — no fixed width/height):**
-   - Pure orthographic hairline drafting (`1.1 / 0.6 / 0.45px` Dusk `#1F3056` & muted `#596682`, transparent ground, `mix-blend-mode: multiply`-friendly) showing front + rear recovery QR/USB-C/reset pinhole of the Hub and front + wall-mount magnetic section of the wall-mounted **Gen-1 Badge (Gen-1 Voice Module)**, with light-outlined index rings `01`–`04`.
+   - Pure orthographic hairline drafting (`1.1 / 0.6 / 0.45px` Dusk `#1F3056` & muted `#596682`, transparent ground, `mix-blend-mode: multiply`-friendly) showing front + rear QR/USB-C/reset pinhole of the pure-gateway `Agent Hub` alongside the dockless magnetic/handheld **Fingerprint PTT `Badge`**, with light-outlined index rings `01`–`04`.
    - **Canonical `01`–`04` Legend (always match 1-to-1 in live HTML when showing callouts):**
-     - `01` Pure-gateway Caelus Hub (no mic or speaker)
-     - `02` Rear recovery QR plate, USB-C power port & reset pinhole
-     - `03` Wall-mounted Gen-1 Badge (Gen-1 Voice Module) with physical side mic mute toggle
-     - `04` Magnetic flush wall plate & 90° USB-C power channel
+     - `01` Pure-gateway Caelus `Agent Hub` (no mic or speaker; Entry / Upgrade RK / Offline configurations)
+     - `02` Rear pairing/recovery QR plate, USB-C power port & reset pinhole
+     - `03` Dockless portable/magnetic Fingerprint PTT `Badge` (near-field audio, fail-closed biometric PTT)
+     - `04` Magnetic attachment surface & USB-C charging port (zero charging dock)
 
 ## 3. Honest Materiality Boundary, Composition & Bilingual Sharing Rules
 1. **Honest Materiality Boundary (No Fake-3D Vector Mockups):**
@@ -25,4 +25,4 @@
    - Use crisp `0.5pt–1pt` orthographic line art (`assets/hub-two-piece-anatomy.svg`) for technical specs, architecture diagrams, and setup/unboxing port views, pure typographic poise on stationery/inserts until real CMF studio photography lands, and static `nano-banana` stand-in renders (`assets-spec/photography.md` §3) for pre-CMF / pre-motion UI baselines and prototypes.
 2. **Zero Baked-In Words & Zero Dangling Unlabelled Dots:** Never bake English or Chinese prose inside a diagram. Every callout leader line MUST terminate cleanly on a **circled index numeral (`01`, `02`, `03`, `04`)** that matches the live HTML legend 1-to-1 — **never leave floating unlabelled blue dots sticking into empty space!**
 3. **True Transparent Vector First:** Prefer native inline SVG (`assets/hub-two-piece-anatomy.svg`) with `background: transparent` so artwork sits cleanly on Ivory, Pure Surface, Dawn, or Night with **zero raster box seam**. If using legacy raster line art on off-white backgrounds, never apply `filter: brightness()` hacks on Dawn covers — use a true alpha-cutout or native SVG instead.
-4. **Physical Truth Check:** Always verify hardware accuracy against `00-core-identity.md` before approving art — Hub has **NO integrated mic, NO integrated speaker**, QR + reset pinhole on back/underside *(do NOT assert "NO Ethernet port" on external specs until Frank reconciles `workshop-02` vs. QSG Alpha)*; wall-mounted Gen-1 Badge (Voice Module) has magnetic wall plate, flush USB-C cable, and its button/mic depiction MUST match the accompanying copy 1-to-1.
+4. **Physical Truth Check:** Always verify hardware accuracy against `00-core-identity.md` before approving art — `Agent Hub` has **NO integrated mic, NO integrated speaker**, QR + reset pinhole on back/underside; `Badge` is a dockless handheld / magnetically attachable Fingerprint PTT private voice module (zero charging dock, zero public loudspeaker broadcast), and its button/fingerprint PTT depiction MUST match the accompanying copy 1-to-1.

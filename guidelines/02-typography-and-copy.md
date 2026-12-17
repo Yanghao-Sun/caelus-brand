@@ -1,7 +1,7 @@
 # 02 — Typography, Bilingual Harmony & Copy Economy
 
 ## 1. Canonical Font Stack (100% Offline-Capable)
-- **Primary Latin & UI:** `"Plus Jakarta Sans"` (self-hosted Variable WOFF2 `300..700`, SIL OFL — ~27 KB; embed via `fonts/fonts-embedded.css` in standalone HTML reports, QSG manuals, and offline Local Web UI so zero CDN calls are ever needed). Fallback: `"Avenir Next", "Segoe UI", "Helvetica Neue", sans-serif`.
+- **Primary Latin & UI:** `"Plus Jakarta Sans"` (self-hosted Variable WOFF2 `300..700`, SIL OFL — ~27 KB; embed via `fonts/fonts-embedded.css` in standalone HTML reports, QSG manuals, and `Caelus App` shells so zero CDN calls are ever needed). Fallback: `"Avenir Next", "Segoe UI", "Helvetica Neue", sans-serif`.
 - **CJK Stack:** `"PingFang SC", "Noto Sans CJK SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif`.
 - **Technical / Tabular Mono:** `"IBM Plex Mono"` (`400` & `500`, SIL OFL — ~15 KB each). Always set `font-variant-numeric: tabular-nums` on numbers that align or update.
 - **Monospace Restraint Law:** Use `IBM Plex Mono` **ONLY** for standalone telemetry cells, table columns, codes, IP/network telemetry, timestamps (`BJT`), running folios (`01 / 12`), and code/ID badges. **NEVER** set multi-line prose sentences, descriptive spec text, giant KPI noun phrases (e.g., `24 signals` — keep the number tabular/mono or clean light sans and the noun label in `Plus Jakarta Sans`), or simple status text (e.g., `Off`, `Ready`) in monospace.
@@ -25,7 +25,7 @@
    - Lead with the felt human truth or core decision in one clean sentence (`<= 12–16` words in EN, `<= 18–22` chars in ZH).
    - **Ban LLM Copy Clichés & Line-Break Crimes:** Never repeat `"X — never Y"` antithesis formulas across consecutive section headings, and NEVER let an em-dash wrap onto the start of line 2 of a display headline (`—across...` — use clean punctuation or `<span style="white-space:nowrap">` / rewrite concisely).
    - **Consumer vs. Internal Jargon Wall:** On external `website`, `collateral_print`, and `packaging` surfaces targeting Tribe B homeowners, **BAN raw factory/internal terms** (`Tribe A/B`, `Pillar`, `LLM`, `SKU`, `MQTT`, `PCBA`, `BOM`, `CMF`, `SoftAP`, `EVT`, `DVT`, `ODM`, `YAML`, `WAN`, `ID Freeze`, `Pre-freeze`, `Wave 1`, `local-first`, `170gsm`). Translate them into human benefit (*"working hardware prototypes"*, *"matte finishes"*, *"direct browser setup"*, *"initial launch regions"*, *"no config files"*).
-   - Never repeat the same selling-point triad (`$0/mo`, zero app, local prefs) 4–6 times across one page — assign each proof point ONE strong home section.
+   - Never repeat the same selling-point triad (e.g., `2–3s` local response, 3-tier `Agent Hub`, private Fingerprint PTT `Badge`) 4–6 times across one page — assign each proof point ONE strong home section.
    - Qualify pre-launch campaign dates honestly (`"Target: Mar 2, 2027"`) whenever upstream kill-switches remain open.
 2. **Hard Word Budgets & Progressive Disclosure:**
    - **Brief Hero:** `<= 90` visible prose words (excluding compact KPI/chip metadata). **Scrollytelling Beat Card:** strictly `<= 35` prose words EN / `<= 55` chars ZH. **A4 Fact Sheet:** strictly `<= 220` total visible words per side (preventing duplicate spec lists and print crowding).

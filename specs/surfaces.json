@@ -2,7 +2,7 @@
   "version": "1.5.0",
   "surfaces": {
     "app_mobile": {
-      "title": "Mobile Companion / PWA (390×844 primary, 375×812 min)",
+      "title": "Caelus App Mobile (Sole User-Facing Software Surface — 390×844 primary, 375×812 min; retains CSLH Goose Kernel splash)",
       "theme_modes": ["light (Circadian Liquid Glass)", "dark (Nocturnal Velvet #101824)", "auto (prefers-color-scheme)"],
       "adaptive_surface_tiering": "Single bundle auto-adapts between full (optical glass) and lite (zero-blur matte porcelain/velvet) via prefers-reduced-transparency on web or OS capability detection on native mobile.",
       "css_imports": ["@caelus/brand/fonts-embedded.css", "@caelus/brand/tokens.css", "@caelus/brand/components.css"],
@@ -29,7 +29,7 @@
       },
       "components": {
         "top_bar": { "class": ".caelus-top-bar", "logo_height_px": 15, "controls": ["CaelusThemeToggle(icon, 44x44)", "1x CaelusStatusPill"], "glass_tier": 4 },
-        "voice_capsule": { "class": ".caelus-glass-card", "radius_px": 22, "padding": "10px 14px", "hardware_dot_px": 7, "role": "Mandatory Home hardware anchor for wall-mounted Gen-1 Badge (Gen-1 Voice Module)" },
+        "voice_capsule": { "class": ".caelus-glass-card", "radius_px": 22, "padding": "10px 14px", "hardware_dot_px": 7, "role": "Home hardware anchor for dockless Fingerprint PTT Badge & 3-tier Agent Hub" },
         "room_pill": { "class": ".caelus-pill", "min_height_px": 44, "padding_x_px": 14, "radius_px": 999, "bleed": "-mx-4 px-4" },
         "scene_chip": { "class": ".caelus-scene-chip", "min_height_px": 58, "radius_px": 16, "icon_px": 17 },
         "device_tile": { "class": ".caelus-tile", "min_height_px": 154, "padding_px": 14, "radius_px": 22, "orb_px": 44, "chevron_hit_px": 44, "inline_rail_track_px": 7, "glass_tier": "2 (off) / 3 (on)" },
@@ -53,7 +53,7 @@
       ]
     },
     "app_desktop": {
-      "title": "Desktop Agent Hub Web Console & Local LAN Web UI (1024–1440px, responsive down to 375px)",
+      "title": "Caelus App Desktop Multi-Column Operational Shell (1024–1440px, responsive down to 375px; Local Web UI retired)",
       "theme_modes": ["light (Circadian Daylight / Porcelain)", "dark (Nocturnal Velvet #101824)"],
       "css_imports": ["@caelus/brand/fonts-embedded.css", "@caelus/brand/tokens.css", "@caelus/brand/components.css"],
       "css_import_order": "Import @caelus/brand/fonts-embedded.css, @caelus/brand/tokens.css, and @caelus/brand/components.css BEFORE ./index.css (@tailwind) so Tailwind utilities cleanly override .caelus-* without Tailwind v3 @layer breakage.",
@@ -241,19 +241,19 @@
       },
       "invariants": [
         "Zero retail supermarket burst badges, shiny spot-UV tech clichés, or unapproved claims.",
-        "Keep hardware photography/line-art faithful to the 2-piece launch kit: pure-gateway Hub + wall-mounted Gen-1 Badge (Gen-1 Voice Module, USB-C powered & magnetic flush mount). Gen-2 battery/portable/wearable Badge remains strictly Concept (HUB-P5 forbidden as shipping SKU)."
+        "Keep hardware photography/line-art faithful to the 3 Core Products ONLY: pure-gateway 3-tier Agent Hub (Entry / Upgrade RK / Offline, zero mic/speaker) + dockless portable/magnetic Fingerprint PTT Badge (no charging dock, zero 1st-party peripheral SKUs, zero retired Local Web UI claims)."
       ],
       "aesthetic_levers": [
         "Unboxing reveal sequence, blind-deboss quietness, and sleeve proportion."
       ]
     },
     "lamp_maker": {
-      "title": "Caelus Lamp (Tribe A — Makers) Workbench Dialect",
+      "title": "Caelus Lamp (Tribe A — Makers · In Lab / Pending, Commercial Pause)",
       "starter_pattern": "lamp-maker-sheet",
       "invariants": [
         "Share B01 wordmark + Ivory/Dusk foundation, shifted into crisp architectural blueprint/mono telemetry register.",
-        "Mandatory proof-tier disclosure (demo_only / sim_or_render_only) — never imply open retail preorders or SDK/MCP Store guarantees.",
-        "Never conflate Lamp articulated 5-axis motion with Hub Tribe B messaging."
+        "Mandatory Lab / proof-tier disclosure (In Lab / Pending, demo_only / sim_or_render_only) — untouched in Lab, never mixed into the 3 commercial products, never imply open retail preorders or SDK/MCP Store guarantees.",
+        "Never conflate Lamp articulated 5-axis motion with commercial smart-home core messaging."
       ],
       "aesthetic_levers": [
         "Subtle architectural blueprint grid density, schematic callouts, and maker-grade telemetry tables."

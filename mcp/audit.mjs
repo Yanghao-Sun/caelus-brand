@@ -34,15 +34,24 @@ const CHROME_CANDIDATES = [
 
 const FORBIDDEN_FONTS = /\b(Inter|Roboto|Arial|Comic Sans|Space Grotesk|Poppins)\b/i;
 
-const NEGATION_PREFIX = /(?:no|zero|never|not|without|don't|doesn't|unsupported|exclude|excluding|free\s+of)\s+(?:[\w/-]+\s+){0,4}$/i;
+const NEGATION_PREFIX = /(?:no|zero|never|not|without|don't|doesn't|unsupported|exclude|excluding|free\s+of|retired|deprecated)\s+(?:[\w/-]+\s+){0,4}$/i;
 
 const HUB_P5_PATTERNS = [
-  { re: /\boffline\s+(?:llm|ai|natural[- ]language)\s+voice\b/gi, msg: "HUB-P5 forbidden claim: offline LLM voice is unsupported (all NL/LLM voice runs in the cloud)." },
+  {
+    re: /\blocal\s+web\s+ui\b|\$0\/mo\s+(?:offline\s+)?(?:local\s+)?(?:web|browser)\b|\bbrowser\s+(?:dashboard|ui)\s+(?:stays\s+)?\$0\/mo\b|\bzero[- ]app\s+browser\b/gi,
+    msg: "SOT v1.0 deprecation: Local Web UI / $0/mo browser dashboards are 100% retired; Caelus App is the sole user-facing software surface.",
+  },
   { re: /\bcloud\s+scene\s+backup\b|\bbacked[- ]up\s+scenes\s+carry\s+over\b/gi, msg: "HUB-P5 forbidden claim: preferences and scenes stay strictly local on Hub (no cloud scene backup)." },
   { re: /\bcross[- ]hub\s+preference\s+sync\b/gi, msg: "HUB-P5 forbidden claim: no cross-Hub preference sync." },
-  { re: /\badaptive\s+routines\b|\blearns\s+how\s+you\s+live\b|\badaptive\s+habit[- ]learning\b/gi, msg: "HUB-P5 forbidden claim: unverified adaptive habit-learning/routines." },
-  { re: /\bDial\s+Controller\b|\bSense\s+Pair\b/gi, msg: "HUB-P5 sandbox fixture leak: Dial Controller / Sense Pair are NOT v1 launch hardware." },
-  { re: /\bzero\s+bytes\s+ever\s+leave\b|\b100%\s+offline\s+ai\b/gi, msg: "PRD §4.4 overclaim: avoid absolute 'zero bytes ever leave' or '100% offline AI' claims." },
+  {
+    re: /\bDial\s+Controller\b|\bSense\s+Pair\b|\bGlow\s+Light\s+Kit\b|\bDrift\s+Curtain\s+Motor\b/gi,
+    msg: "SOT v1.0 boundary leak: Caelus ships strictly 3 Core Products (Caelus App, 3-tier Agent Hub, Fingerprint PTT Badge) — zero 1st-party peripheral SKUs (Glow Light Kit / Drift Curtain Motor / Dial Controller / Sense Pair).",
+  },
+  {
+    re: /\bcharging\s+dock\s+included\b|\balways[- ]on\s+wake[- ]word\s+speaker\b|\banonymous\s+guest\s+voice\b/gi,
+    msg: "SOT v1.0 Badge violation: Badge is a dockless, fail-closed Fingerprint PTT private voice module with near-field social-distance audio (no charging dock, no public room broadcast, no anonymous guest bypass).",
+  },
+  { re: /\bzero\s+bytes\s+ever\s+leave\b/gi, msg: "PRD §4.4 overclaim: avoid absolute 'zero bytes ever leave' claims." },
   { re: /\bproactive\s+(?:health|eldercare|weather)\s+alert/gi, msg: "HUB-P5 forbidden claim: proactive health/eldercare/weather alerts." },
   { re: /\bbypass(?:es|ing)?\s+vendor\s+cloud\s+gate/gi, msg: "HUB-P5 / HA-honesty violation: never claim Caelus bypasses vendor cloud gates." },
 ];
@@ -156,8 +165,8 @@ export function auditVisibleCopy({ visibleText = "", productShellText = null, su
   }
 
   if (normSurface === "lamp_maker") {
-    if (!/(demo[_ ]only|prototype|motion studio|simulator|scripted)/i.test(visibleText)) {
-      add("FAIL", "LAMP-01", "Caelus Lamp (`Tribe A`) surface MUST explicitly state its proof tier (`demo_only` / prototype / Motion Studio / simulator).");
+    if (!/(demo[_ ]only|in\s+lab|lab\s+use|commercial\s+pause|prototype|motion studio|simulator|scripted)/i.test(visibleText)) {
+      add("FAIL", "LAMP-01", "Caelus Lamp (`Tribe A`) surface MUST explicitly state its status (`In Lab / Pending` / `demo_only` / prototype / Motion Studio / simulator).");
     }
     if (/pre-?order\s+now|buy\s+now|add\s+to\s+cart|open[- ]source\s+hardware/i.test(visibleText)) {
       add("FAIL", "LAMP-02", "LAMP-P5 violation: Lamp has no open preorder, retail SKU, or open-source hardware/SDK commitment.");
