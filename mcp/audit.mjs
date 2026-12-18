@@ -34,7 +34,8 @@ const CHROME_CANDIDATES = [
 
 const FORBIDDEN_FONTS = /\b(Inter|Roboto|Arial|Comic Sans|Space Grotesk|Poppins)\b/i;
 
-const NEGATION_PREFIX = /(?:no|zero|never|not|without|don't|doesn't|unsupported|exclude|excluding|free\s+of|retired|deprecated)\s+(?:[\w/-]+\s+){0,4}$/i;
+const NEGATION_PREFIX =
+  /(?:(?:\b(?:no|zero|never|not|neither|nor|without|don't|doesn't|unsupported|exclude|excluding|free\s+of|retired|deprecated)\b|无|零|没有|不含|不设|严禁)(?:\s+|(?=[\u4e00-\u9fff])))(?:(?!\b(?:but|however|yet)\b)[\w/-]+[,]?\s+){0,8}$/i;
 
 const HUB_P5_PATTERNS = [
   {
@@ -51,6 +52,10 @@ const HUB_P5_PATTERNS = [
     re: /\bcharging\s+dock\s+included\b|\balways[- ]on\s+wake[- ]word\s+speaker\b|\banonymous\s+guest\s+voice\b/gi,
     msg: "SOT v1.0 Badge violation: Badge is a dockless, fail-closed Fingerprint PTT private voice module with near-field social-distance audio (no charging dock, no public room broadcast, no anonymous guest bypass).",
   },
+  {
+    re: /\bmute\s+switch\b|\bphysical\s+(?:mic\s+)?mute\b|\bbuilt[- ]in\s+mic(?:rophone)?s?\b|内置麦克风|物理静音(?:键|开关)/gi,
+    msg: "SOT v1.1 hardware truth violation: Agent Hub is a pure gateway with zero built-in mic/speaker or physical mute switch, and Badge uses dockless Fingerprint PTT.",
+  },
   { re: /\bzero\s+bytes\s+ever\s+leave\b/gi, msg: "PRD §4.4 overclaim: avoid absolute 'zero bytes ever leave' claims." },
   { re: /\bproactive\s+(?:health|eldercare|weather)\s+alert/gi, msg: "HUB-P5 forbidden claim: proactive health/eldercare/weather alerts." },
   { re: /\bbypass(?:es|ing)?\s+vendor\s+cloud\s+gate/gi, msg: "HUB-P5 / HA-honesty violation: never claim Caelus bypasses vendor cloud gates." },
@@ -58,10 +63,35 @@ const HUB_P5_PATTERNS = [
 
 const SANDBOX_PRICE_PATTERNS = [
   {
-    re: /\$149\b|\$279\b|\$4\.99\b|\$9\.99\b|\$39\s*[–-]\s*\$?89\b|\$(?:39|49|59|69|79|89)\b|\b(?:149|279)\s*USD\b/i,
-    msg: "Sandbox placeholder pricing detected ($149/$279/$39–$89/$4.99/$9.99) — never expose staging test prices externally (FB-20261126-003).",
+    re: /\$149\b|\$279\b|\$99(?:\.\d{2})?\b|[¥￥]\s*680\b|\b680\s*(?:RMB|CNY)\b|\$4\.99\b|\$9\.99\b|\$39\s*[–-]\s*\$?89\b|\$(?:39|49|59|69|79|89)\b|\b(?:149|279|99)\s*USD\b/i,
+    msg: "Sandbox or unapproved paywall pricing detected ($149/$279/$99/¥680/$39–$89/$4.99/$9.99) — never expose staging or premature paywall prices externally (FB-20261126-003 / SOT v1.1).",
   },
 ];
+
+const DTC_CHECKOUT_RE = /\b(?:add\s+to\s+cart|buy\s+now|proceed\s+to\s+checkout|checkout)\b|加入购物车|立即购买|去结算/gi;
+const B2B_GOOSE_CSLH_LEAK_RE =
+  /\bGoose\s+Agent\s+Kernel\b|鹅\s*(?:\(\s*Goose\s*\)|（\s*Goose\s*）)?\s*Agent\s*内核|\bCSLH\b|承时利和|付费去(?:内核)?标|\bdeep[- ]custom(?:ization)?\b/i;
+const CERT_ENDORSEMENT_PATTERNS = [
+  {
+    re: /\bWorks\s+with\s+(?:Amazon\s+)?Alexa\b|\bWorks\s+with\s+Matter\b|\bMatter\s+Certified\b|\bAlexa\s+Certified\b/gi,
+    msg: "SOT v1.1 certification-mark violation: never display uncertified 'Works with Alexa' or 'Works with Matter' claims; use plain-text referential compatibility wording.",
+  },
+  {
+    re: /\bofficial\s+(?:[\w-]+\s+){0,3}partner\b[^.!?\n]{0,65}\b(?:OpenAI|Meta\s+Muse|Claude|Xiaomi|Midea|Tuya|Aqara|Alexa)\b|\b(?:OpenAI|Meta\s+Muse|Claude|Xiaomi|Midea|Tuya|Aqara|Alexa)\b(?![^.!?\n]{0,65}\b(?:not|never|no|neither|nor)\b)[^.!?\n]{0,65}\bofficial\s+(?:[\w-]+\s+){0,3}partner\b/gi,
+    msg: "SOT v1.1 endorsement violation: never claim 'official partner' status with third-party ecosystems (OpenAI, Meta Muse, Claude, Xiaomi, Midea, Tuya, Aqara, Alexa).",
+  },
+];
+const THIRD_PARTY_LOGO_BRAND_RE = /\b(?:openai|meta|claude|xiaomi|midea|alexa|aqara|tuya)\b|小米|美的|涂鸦/i;
+const FIXTURE_LABEL_RE = /(?:illustrative|preview|示意|占位)/i;
+const FIXTURE_PRICE_RE = /[$¥￥€£]/;
+
+function findQualityLedLeak(text) {
+  if (!text) return null;
+  const m1 = /(?<![-\w])(?:Quality|QUALITY)[- ]LED\b/.exec(text);
+  if (m1) return m1[0];
+  const m2 = /\bquality-led\.com\b|\baihomestyle(?:\.com)?\b/i.exec(text);
+  return m2 ? m2[0] : null;
+}
 
 const UNAPPROVED_CONTACT_RE = /\b(?:press|partners|hello|support|sales|media)@caelus\.ai\b|\bcaelus\.ai\/[a-z0-9_-]+/i;
 const CONSUMER_JARGON_HARD_RE = /\b(Tribe\s+[AB]|Pillar\s+[1-4]|PCBA|PCBAs|BOM|CMF|SoftAP|EVT|DVT|ODM|ID\s+Freeze|Pre-freeze|\d{2,3}gsm)\b/gi;
@@ -134,10 +164,122 @@ function hasNonNegatedMatch(text, globalRe) {
   globalRe.lastIndex = 0;
   let m;
   while ((m = globalRe.exec(text)) !== null) {
-    const before = text.slice(Math.max(0, m.index - 45), m.index);
+    const before = text.slice(Math.max(0, m.index - 80), m.index);
     if (!NEGATION_PREFIX.test(before)) return m[0];
   }
   return null;
+}
+
+const VOID_HTML_TAGS = new Set(["area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "param", "source", "track", "wbr"]);
+
+function findBalancedTagEnd(html, tag, afterOpenIdx) {
+  if (VOID_HTML_TAGS.has(tag)) return afterOpenIdx;
+  const tagTokenRe = new RegExp(`<\\/?${tag}\\b[^>]*>`, "gi");
+  tagTokenRe.lastIndex = afterOpenIdx;
+  let depth = 1;
+  let tm;
+  while ((tm = tagTokenRe.exec(html)) !== null) {
+    if (tm[0].startsWith("</")) {
+      depth--;
+      if (depth === 0) return tm.index + tm[0].length;
+    } else if (!tm[0].endsWith("/>")) {
+      depth++;
+    }
+  }
+  return html.length;
+}
+
+function stripOnsiteBlocks(html) {
+  if (!html) return "";
+  if (/<(?:html|body)\b[^>]*\bdata-channel-mode\s*=\s*(?:"onsite"|'onsite')/i.test(html)) {
+    return "";
+  }
+  const openRe = /<([a-z0-9-]+)\b[^>]*\bdata-channel-mode\s*=\s*(?:"onsite"|'onsite')[^>]*>/i;
+  let out = html;
+  let guard = 0;
+  while (guard++ < 60) {
+    const m = openRe.exec(out);
+    if (!m) break;
+    const tag = m[1].toLowerCase();
+    const startIdx = m.index;
+    const endIdx = m[0].endsWith("/>") ? startIdx + m[0].length : findBalancedTagEnd(out, tag, startIdx + m[0].length);
+    out = out.slice(0, startIdx) + " " + out.slice(endIdx);
+  }
+  return out;
+}
+
+function stripHiddenHtmlElements(html) {
+  const hiddenRe =
+    /<([a-z0-9-]+)\b[^>]*(?:\bhidden(?:\s*=|\s|>)|\baria-hidden\s*=\s*(?:"true"|'true')|\bstyle\s*=\s*(?:"[^"]*(?:display\s*:\s*none|visibility\s*:\s*hidden)[^"]*"|'[^']*(?:display\s*:\s*none|visibility\s*:\s*hidden)[^']*'))[^>]*>/i;
+  let out = html;
+  let guard = 0;
+  while (guard++ < 60) {
+    const m = hiddenRe.exec(out);
+    if (!m) break;
+    const tag = m[1].toLowerCase();
+    const startIdx = m.index;
+    const endIdx = m[0].endsWith("/>") ? startIdx + m[0].length : findBalancedTagEnd(out, tag, startIdx + m[0].length);
+    out = out.slice(0, startIdx) + " " + out.slice(endIdx);
+  }
+  return out;
+}
+
+function auditFixturesFromHtml(html, add) {
+  if (!html || !/\bdata-fixture\b/i.test(html)) return;
+  const openRe = /<([a-z0-9-]+)\b[^>]*\bdata-fixture(?:\s*=\s*(?:"[^"]*"|'[^']*'|[^\s>]+))?(?=\s|>|\/)[^>]*>/gi;
+  const blocks = [];
+  let m;
+  while ((m = openRe.exec(html)) !== null) {
+    const tag = m[1].toLowerCase();
+    const startIdx = m.index;
+    const endIdx = m[0].endsWith("/>") ? startIdx + m[0].length : findBalancedTagEnd(html, tag, startIdx + m[0].length);
+    const slice = html.slice(startIdx, endIdx);
+    const visText = extractVisibleText(stripHiddenHtmlElements(slice));
+    blocks.push({ startIdx, endIdx, visText });
+  }
+  for (let i = 0; i < blocks.length; i++) {
+    const b = blocks[i];
+    if (FIXTURE_PRICE_RE.test(b.visText)) {
+      add(
+        "FAIL",
+        "FIXTURE-01",
+        "Element with `data-fixture` must not contain retail prices (`$`, `¥`, `€`, `£`).",
+        b.visText.slice(0, 64)
+      );
+    }
+    const parentHasLabel = blocks.some(
+      (p, j) => j !== i && p.startIdx <= b.startIdx && p.endIdx >= b.endIdx && FIXTURE_LABEL_RE.test(p.visText)
+    );
+    if (!FIXTURE_LABEL_RE.test(b.visText) && !parentHasLabel) {
+      add(
+        "FAIL",
+        "FIXTURE-01",
+        "Element with `data-fixture` must include a visible preview label (`Illustrative` / `Preview` / `示意` / `占位`).",
+        b.visText.slice(0, 64) || "<empty>"
+      );
+    }
+  }
+}
+
+function auditThirdPartyLogosFromHtml(html, add) {
+  if (!html) return;
+  const hits = [];
+  for (const m of html.matchAll(/<img\b[^>]*\balt\s*=\s*(?:"([^"]*)"|'([^']*)')[^>]*>/gi)) {
+    const alt = (m[1] ?? m[2] ?? "").trim();
+    if (alt && THIRD_PARTY_LOGO_BRAND_RE.test(alt)) hits.push(`img[alt="${alt.slice(0, 40)}"]`);
+  }
+  for (const m of html.matchAll(/<svg\b[^>]*\baria-label\s*=\s*(?:"([^"]*)"|'([^']*)')[^>]*>/gi)) {
+    const label = (m[1] ?? m[2] ?? "").trim();
+    if (label && THIRD_PARTY_LOGO_BRAND_RE.test(label)) hits.push(`svg[aria-label="${label.slice(0, 40)}"]`);
+  }
+  if (hits.length > 0) {
+    const uniq = [...new Set(hits)];
+    add(
+      "FAIL",
+      "LOGO-01",
+      `Unauthorized third-party ecosystem logo mark detected (${uniq.slice(0, 4).join(", ")}) — use plain-text typographic wordmarks only per SOT v1.1.`
+    );
+  }
 }
 
 export function normalizeSurface(s) {
@@ -152,7 +294,14 @@ export function normalizeSurface(s) {
  * Runs statically on HTML AND again on hydrated `document.body.innerText` inside `auditRender()`
  * so compiled React / Vite SPAs receive full Layer-0 protection!
  */
-export function auditVisibleCopy({ visibleText = "", productShellText = null, surface = "website", external = true, add }) {
+export function auditVisibleCopy({
+  visibleText = "",
+  nonOnsiteText = null,
+  productShellText = null,
+  surface = "website",
+  external = true,
+  add,
+}) {
   if (!visibleText) return;
   const normSurface = normalizeSurface(surface);
 
@@ -180,6 +329,39 @@ export function auditVisibleCopy({ visibleText = "", productShellText = null, su
     }
     for (const p of SANDBOX_PRICE_PATTERNS) {
       if (p.re.test(visibleText)) add("FAIL", "PRICE-01", p.msg);
+    }
+    if (normSurface === "website") {
+      const dtcTargetText = nonOnsiteText === null ? visibleText : nonOnsiteText;
+      if (dtcTargetText) {
+        const dtcHit = hasNonNegatedMatch(dtcTargetText, DTC_CHECKOUT_RE);
+        if (dtcHit) {
+          add(
+            "FAIL",
+            "DTC-01",
+            `SOT v1.1 zero-DTC hardware violation: "${dtcHit}" found on external website outside an explicit \`[data-channel-mode="onsite"]\` container — route hardware via pre-launch alerts or regional Where to Buy.`
+          );
+        }
+      }
+    }
+    if (B2B_GOOSE_CSLH_LEAK_RE.test(visibleText)) {
+      const m = visibleText.match(B2B_GOOSE_CSLH_LEAK_RE);
+      add(
+        "FAIL",
+        "TRUTH-04",
+        `SOT v1.1 B2B Goose/CSLH licensing prose leaked onto Caelus consumer surface ("${m[0]}") — keep internal ODM/kernel licensing terms off consumer pages.`
+      );
+    }
+    const qledHit = findQualityLedLeak(visibleText);
+    if (qledHit) {
+      add(
+        "FAIL",
+        "TRUTH-05",
+        `SOT v1.1 parent-company affiliation leak ("${qledHit}") — never expose Quality LED / Aihomestyle affiliation on Caelus consumer surfaces.`
+      );
+    }
+    for (const p of CERT_ENDORSEMENT_PATTERNS) {
+      const certHit = hasNonNegatedMatch(visibleText, p.re);
+      if (certHit) add("FAIL", "TRUTH-06", p.msg, `Matched: "${certHit}"`);
     }
     if (UNAPPROVED_CONTACT_RE.test(visibleText)) {
       const m = visibleText.match(UNAPPROVED_CONTACT_RE);
@@ -388,6 +570,10 @@ export function auditStatic({ html = "", css = "", surface = "website", external
         add("FAIL", "WEB-01", `Dead or misleading policy/legal link(s) pointing to placeholder anchor (\`#\` / \`#waitlist\`): ${deadMatches.length} found.`);
       }
     }
+    auditFixturesFromHtml(html, add);
+    if (external && normSurface !== "brief_report") {
+      auditThirdPartyLogosFromHtml(html, add);
+    }
   }
 
   // 3. Surface-Specific Mechanical Checks
@@ -427,7 +613,9 @@ export function auditStatic({ html = "", css = "", surface = "website", external
 
   // 4. Static copy checks (for non-SPA HTML; hydrated React SPAs run this again post-render!)
   if (!isEmptySpaShell) {
-    auditVisibleCopy({ visibleText, surface, external, add });
+    const nonOnsiteText =
+      html && normSurface === "website" ? extractVisibleText(stripOnsiteBlocks(html)) : visibleText;
+    auditVisibleCopy({ visibleText, nonOnsiteText, surface, external, add });
   }
 
   const fails = findings.filter((f) => f.severity === "FAIL").length;
@@ -873,6 +1061,33 @@ export async function auditRender({ target, surface = "website", external = true
           }
 
           const hydratedText = (document.body?.innerText || '').replace(/\\s+/g, ' ').trim();
+          let nonOnsiteHydratedText = hydratedText;
+          if (window.innerWidth >= 1440 && document.body) {
+            if (
+              document.documentElement.matches('[data-channel-mode="onsite"]') ||
+              document.body.matches('[data-channel-mode="onsite"]')
+            ) {
+              nonOnsiteHydratedText = '';
+            } else if (document.querySelector('[data-channel-mode="onsite"]')) {
+              const clone = document.body.cloneNode(true);
+              clone.querySelectorAll('[data-channel-mode="onsite"]').forEach((n) => n.remove());
+              nonOnsiteHydratedText = (clone.innerText || clone.textContent || '').replace(/\\s+/g, ' ').trim();
+            }
+          }
+          const liveFixtures = window.innerWidth >= 1440
+            ? [...document.querySelectorAll('[data-fixture]')].map((el) => {
+                const txt = (el.innerText || '').replace(/\\s+/g, ' ').trim();
+                const anc = el.parentElement?.closest('[data-fixture]');
+                const ancTxt = anc ? (anc.innerText || '').replace(/\\s+/g, ' ').trim() : '';
+                return { txt, ancTxt };
+              })
+            : [];
+          const liveLogoLabels = window.innerWidth >= 1440
+            ? [
+                ...[...document.querySelectorAll('img[alt]')].map((i) => ({ kind: 'img', val: (i.getAttribute('alt') || '').trim() })),
+                ...[...document.querySelectorAll('svg[aria-label]')].map((s) => ({ kind: 'svg', val: (s.getAttribute('aria-label') || '').trim() })),
+              ].filter((x) => x.val)
+            : [];
           const shellEl = document.querySelector('[data-product-shell]');
           const productShellText = shellEl ? (shellEl.innerText || '').replace(/\\s+/g, ' ').trim() : null;
 
@@ -904,6 +1119,9 @@ export async function auditRender({ target, surface = "website", external = true
             a4WordCounts,
             a4WebCards,
             hydratedText: window.innerWidth >= 1440 ? hydratedText : '',
+            nonOnsiteHydratedText: window.innerWidth >= 1440 ? nonOnsiteHydratedText : '',
+            liveFixtures,
+            liveLogoLabels,
             productShellText: window.innerWidth >= 1440 ? productShellText : null,
             scrollHeight: document.documentElement.scrollHeight,
             clsScore: Number(clsScore.toFixed(4)),
@@ -917,8 +1135,14 @@ export async function auditRender({ target, surface = "website", external = true
       const m = evalRes.result.value;
       // Avoid dumping giant hydrated text into returned metrics JSON
       const hydratedText = m.hydratedText;
+      const nonOnsiteHydratedText = m.nonOnsiteHydratedText;
+      const liveFixtures = m.liveFixtures || [];
+      const liveLogoLabels = m.liveLogoLabels || [];
       const productShellText = m.productShellText;
       delete m.hydratedText;
+      delete m.nonOnsiteHydratedText;
+      delete m.liveFixtures;
+      delete m.liveLogoLabels;
       delete m.productShellText;
       metrics[vp.tag] = m;
 
@@ -973,13 +1197,46 @@ export async function auditRender({ target, surface = "website", external = true
       }
       if (vp.tag === "desktop-1440") {
         // Run full truth/pricing/jargon/demo-leak checks on hydrated SPA copy!
+        const addRenderFinding = (severity, rule, message, detail = "") =>
+          findings.push({ severity, rule, message, detail });
         auditVisibleCopy({
           visibleText: hydratedText,
+          nonOnsiteText: nonOnsiteHydratedText,
           productShellText,
           surface,
           external,
-          add: (severity, rule, message, detail = "") => findings.push({ severity, rule, message, detail }),
+          add: addRenderFinding,
         });
+        for (const lf of liveFixtures) {
+          if (FIXTURE_PRICE_RE.test(lf.txt)) {
+            addRenderFinding(
+              "FAIL",
+              "FIXTURE-01",
+              "Element with `data-fixture` must not contain retail prices (`$`, `¥`, `€`, `£`).",
+              lf.txt.slice(0, 64)
+            );
+          }
+          if (!FIXTURE_LABEL_RE.test(lf.txt) && !FIXTURE_LABEL_RE.test(lf.ancTxt)) {
+            addRenderFinding(
+              "FAIL",
+              "FIXTURE-01",
+              "Element with `data-fixture` must include a visible preview label (`Illustrative` / `Preview` / `示意` / `占位`).",
+              lf.txt.slice(0, 64) || "<empty>"
+            );
+          }
+        }
+        if (external && normSurface !== "brief_report") {
+          const liveLogoHits = liveLogoLabels
+            .filter((x) => THIRD_PARTY_LOGO_BRAND_RE.test(x.val))
+            .map((x) => `${x.kind}[${x.kind === "img" ? "alt" : "aria-label"}="${x.val.slice(0, 40)}"]`);
+          if (liveLogoHits.length > 0) {
+            addRenderFinding(
+              "FAIL",
+              "LOGO-01",
+              `Unauthorized third-party ecosystem logo mark detected (${[...new Set(liveLogoHits)].slice(0, 4).join(", ")}) — use plain-text typographic wordmarks only per SOT v1.1.`
+            );
+          }
+        }
         if (m.visibleB01Count === 0) {
           findings.push({ severity: "WARN", rule: "VI-09", message: "No visible canonical `B01` SVG wordmark found in rendered DOM." });
         }

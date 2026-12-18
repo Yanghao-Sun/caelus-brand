@@ -417,3 +417,157 @@ test("v1.5.0 lifecycle parity: uniform versions across manifests/specs/tokens an
   assert.equal(docsRes.ok, true, JSON.stringify(docsRes.findings));
   assert.equal(docsRes.counts.warn, 0, `docs/index.html warnings: ${JSON.stringify(docsRes.findings)}`);
 });
+
+test("SOT v1.1 caelus-brand gates: $99/¥680 PRICE-01, zero-DTC DTC-01, Hub mic/mute TRUTH-01, B2B Goose/CSLH TRUTH-04, Quality LED TRUTH-05, cert/endorsement TRUTH-06, FIXTURE-01, and LOGO-01", () => {
+  const baseCss = `
+    :root { --caelus-ivory: #F9F7F4; --caelus-ink: #1F3056; --caelus-focus: #315288; --caelus-font-sans: "Plus Jakarta Sans", sans-serif; }
+    html, body { overflow-x: clip; }
+    body { font-family: var(--caelus-font-sans); font-weight: 400; background: var(--caelus-ivory); color: var(--caelus-ink); }
+    :focus-visible { outline: 2px solid var(--caelus-focus); }
+    @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+  `;
+  const wrap = (body, bodyAttr = "") =>
+    `<!doctype html><html lang="en"><head><style>${baseCss}</style></head><body ${bodyAttr}>${CANONICAL_B01_7}${body}</body></html>`;
+
+  // 1a. $99 and ¥680 unapproved paywall prices trigger PRICE-01
+  const price99 = auditStatic({ html: wrap("<p>Annual Pro tier $99 per year.</p>"), surface: "website", external: true });
+  assert.ok(price99.findings.some((f) => f.rule === "PRICE-01"), "should flag $99 paywall price");
+  const price680 = auditStatic({ html: wrap("<p>Annual membership ¥680.</p>"), surface: "website", external: true });
+  assert.ok(price680.findings.some((f) => f.rule === "PRICE-01"), "should flag ¥680 paywall price");
+
+  // 1b. Zero-DTC hardware enforcement on external website surfaces (DTC-01)
+  const dtcBad = auditStatic({ html: wrap("<h1>Agent Hub</h1><button>Add to cart</button>"), surface: "website", external: true });
+  assert.ok(dtcBad.findings.some((f) => f.rule === "DTC-01"), "should flag Add to cart on external website");
+  const dtcBuyNow = auditStatic({ html: wrap("<a href='/buy'>Buy now</a>"), surface: "website", external: true });
+  assert.ok(dtcBuyNow.findings.some((f) => f.rule === "DTC-01"), "should flag Buy now on external website");
+  const dtcCheckout = auditStatic({ html: wrap("<a href='/checkout'>Checkout</a>"), surface: "website", external: true });
+  assert.ok(dtcCheckout.findings.some((f) => f.rule === "DTC-01"), "should flag Checkout on external website");
+
+  // Allowed when explicitly inside [data-channel-mode="onsite"] or properly negated
+  const dtcOnsiteContainer = auditStatic({
+    html: wrap(`<div data-channel-mode="onsite"><button>Add to cart</button><a href="/checkout">Checkout</a></div>`),
+    surface: "website",
+    external: true,
+  });
+  assert.ok(!dtcOnsiteContainer.findings.some((f) => f.rule === "DTC-01"), "onsite container should allow checkout CTA");
+  const dtcOnsiteBody = auditStatic({
+    html: wrap(`<button>Buy now</button>`, `data-channel-mode="onsite"`),
+    surface: "website",
+    external: true,
+  });
+  assert.ok(!dtcOnsiteBody.findings.some((f) => f.rule === "DTC-01"), "onsite body should allow Buy now");
+  const dtcNegated = auditStatic({
+    html: wrap(`<p>Zero add to cart or onsite checkout — order through regional dealers.</p>`),
+    surface: "website",
+    external: true,
+  });
+  assert.equal(dtcNegated.ok, true, JSON.stringify(dtcNegated.findings));
+
+  // 1c-1. Hub mute switch / built-in mic / physical mute (TRUTH-01), with negation exemption
+  for (const leak of ["Side mute switch on the gateway.", "Hub includes a built-in mic.", "Tap the physical mute toggle."]) {
+    const r = auditStatic({ html: wrap(`<p>${leak}</p>`), surface: "website", external: true });
+    assert.ok(r.findings.some((f) => f.rule === "TRUTH-01"), `Expected TRUTH-01 for: ${leak}`);
+  }
+  const cleanZeroMic = auditStatic({
+    html: wrap(`<p>Agent Hub is a pure gateway with zero built-in mic, speaker, or physical mute switch.</p>`),
+    surface: "website",
+    external: true,
+  });
+  assert.equal(cleanZeroMic.ok, true, JSON.stringify(cleanZeroMic.findings));
+
+  // 1c-2. B2B Goose / CSLH licensing prose leak on Caelus consumer surfaces (TRUTH-04)
+  for (const b2bLeak of [
+    "Retains the Goose Agent Kernel boot splash.",
+    "Built on the CSLH platform.",
+    "采用承时利和内核方案。",
+    "支持付费去标高阶服务。",
+    "Optional deep-custom unbranded tier.",
+  ]) {
+    const r = auditStatic({ html: wrap(`<p>${b2bLeak}</p>`), surface: "website", external: true });
+    assert.ok(r.findings.some((f) => f.rule === "TRUTH-04"), `Expected TRUTH-04 for: ${b2bLeak}`);
+  }
+
+  // 1c-3. Quality LED public affiliation leak (TRUTH-05) without false-matching "high-quality LED"
+  const qledBad = auditStatic({ html: wrap(`<p>A consumer brand backed by Quality LED.</p>`), surface: "website", external: true });
+  assert.ok(qledBad.findings.some((f) => f.rule === "TRUTH-05"), "should flag Quality LED affiliation leak");
+  const qledClean = auditStatic({
+    html: wrap(`<p>Pairs cleanly with high-quality LED architectural downlights.</p>`),
+    surface: "website",
+    external: true,
+  });
+  assert.equal(qledClean.ok, true, JSON.stringify(qledClean.findings));
+
+  // 1c-4. Certification-mark & unauthorized endorsement misuse (TRUTH-06) + disclaimer negation exemption
+  for (const certLeak of [
+    "Certified Works with Alexa out of the box.",
+    "Official Works with Matter badge.",
+    "Caelus is an official partner of OpenAI and Meta Muse.",
+    "Xiaomi and Aqara official ecosystem partner.",
+  ]) {
+    const r = auditStatic({ html: wrap(`<p>${certLeak}</p>`), surface: "website", external: true });
+    assert.ok(r.findings.some((f) => f.rule === "TRUTH-06"), `Expected TRUTH-06 for: ${certLeak}`);
+  }
+  const legalDisclaimer = auditStatic({
+    html: wrap(
+      `<p>Compatible with Xiaomi, Midea, Alexa, Aqara, Tuya, OpenAI, Meta Muse, and Claude (Planned). Caelus is not endorsed by, affiliated with, or an official partner of OpenAI or Xiaomi. Become a regional dealer or official partner in Europe.</p>`
+    ),
+    surface: "website",
+    external: true,
+  });
+  assert.equal(legalDisclaimer.ok, true, JSON.stringify(legalDisclaimer.findings));
+
+  // 1d. FIXTURE-01: visible preview label required + zero retail prices
+  const fixtureNoLabel = auditStatic({
+    html: wrap(`<article data-fixture><h3>Partner Brand A — Tunable Light</h3></article>`),
+    surface: "website",
+    external: true,
+  });
+  assert.ok(fixtureNoLabel.findings.some((f) => f.rule === "FIXTURE-01"), "fixture without label must fail FIXTURE-01");
+
+  const fixtureHiddenLabel = auditStatic({
+    html: wrap(`<article data-fixture><span style="display:none">Illustrative Preview</span><h3>Partner Brand A</h3></article>`),
+    surface: "website",
+    external: true,
+  });
+  assert.ok(fixtureHiddenLabel.findings.some((f) => f.rule === "FIXTURE-01"), "fixture with hidden label must fail FIXTURE-01");
+
+  for (const badPrice of ["$45", "¥299", "€55", "£39"]) {
+    const fp = auditStatic({
+      html: wrap(`<article data-fixture><span>Illustrative Preview</span><p>Partner Light ${badPrice}</p></article>`),
+      surface: "website",
+      external: true,
+    });
+    assert.ok(fp.findings.some((f) => f.rule === "FIXTURE-01"), `fixture with ${badPrice} must fail FIXTURE-01`);
+  }
+
+  const fixtureClean = auditStatic({
+    html: wrap(
+      `<section data-fixture data-nosnippet><span>Illustrative Preview</span><article data-fixture><h3>Partner Brand A — Architectural Light</h3><p>2–3s pure local response</p></article></section>`
+    ),
+    surface: "website",
+    external: true,
+  });
+  assert.equal(fixtureClean.ok, true, JSON.stringify(fixtureClean.findings));
+
+  // 1e. LOGO-01: 3rd-party ecosystem names in <img alt> or <svg aria-label>
+  const logoImgBad = auditStatic({
+    html: wrap(`<img src="/icons/badge.svg" alt="Xiaomi Smart Home" width="32" height="32">`),
+    surface: "website",
+    external: true,
+  });
+  assert.ok(logoImgBad.findings.some((f) => f.rule === "LOGO-01"), "should flag Xiaomi in <img alt>");
+
+  const logoSvgBad = auditStatic({
+    html: wrap(`<svg viewBox="0 0 24 24" stroke-width="1.5" aria-label="OpenAI logo"><circle cx="12" cy="12" r="9"/></svg>`),
+    surface: "website",
+    external: true,
+  });
+  assert.ok(logoSvgBad.findings.some((f) => f.rule === "LOGO-01"), "should flag OpenAI in <svg aria-label>");
+
+  const logoMetadataClean = auditStatic({
+    html: wrap(`<img src="/room.webp" alt="Warm daylight room metadata diagram" width="400" height="300">`),
+    surface: "website",
+    external: true,
+  });
+  assert.equal(logoMetadataClean.ok, true, JSON.stringify(logoMetadataClean.findings));
+});
