@@ -35,7 +35,7 @@ const CHROME_CANDIDATES = [
 const FORBIDDEN_FONTS = /\b(Inter|Roboto|Arial|Comic Sans|Space Grotesk|Poppins)\b/i;
 
 const NEGATION_PREFIX =
-  /(?:(?:\b(?:no|zero|never|not|neither|nor|without|don't|doesn't|unsupported|exclude|excluding|free\s+of|retired|deprecated)\b|无|零|没有|不含|不设|严禁|绝不|禁止|不做|已退役|已淘汰|已废止)(?:\s+|(?=[\u4e00-\u9fff])))(?:(?!\b(?:but|however|yet)\b)(?:[\w/-]+[,]?\s+|[\u4e00-\u9fff、]{1,12})){0,8}$/i;
+  /(?:(?:\b(?:no|zero|never|not|neither|nor|without|don't|doesn't|unsupported|exclude|excluding|free\s+of|retired|deprecated|prohibit(?:s|ed|ing)?|ban(?:s|ned|ning)?|forbid(?:s|den|ding)?)\b|无|零|没有|不含|不设|严禁|绝不|禁止|不做|不往|不向|拒绝|已退役|已淘汰|已废止)(?:\s+|(?=[\u4e00-\u9fff])))(?:(?!\b(?:but|however|yet)\b|但|然而)(?:[\w/-]+[,]?\s+|[\u4e00-\u9fff、]{1,12})){0,8}$/i;
 
 const HUB_P5_PATTERNS = [
   {
@@ -44,7 +44,7 @@ const HUB_P5_PATTERNS = [
   },
   {
     re: /\bcloud\s+(?:scene|memory|preference)s?\s+backup\b|\bbacked[- ]up\s+scenes\s+carry\s+over\b|\bcloud[- ]stored\s+(?:personal\s+|user\s+|family\s+|member\s+)?(?:memory|memories|preferences?)\b|\b(?:stores?|keeps?|saves?|syncs?|backs?\s+up|hosts?)\s+(?:your\s+|user\s+|family\s+|member\s+)?(?:personal\s+)?(?:memory|memories|preferences?)\s+(?:in|to|on)\s+(?:the\s+|our\s+|third[- ]party\s+)?cloud\b|\b(?:personal\s+|user\s+|member\s+)?(?:memory|memories|preferences?)\s+(?:(?:is|are)\s+)?(?:stored|saved|kept|hosted|backed\s+up)\s+(?:in|on)\s+(?:the\s+|our\s+|third[- ]party\s+)?cloud\b|云端(?:存储|保存|留存|备份)(?:个人|家庭|用户)?(?:记忆|偏好|场景)|(?:个人|用户)(?:记忆|偏好)(?:存|保存在?|留存在?|上传至?|备份至?)云端/gi,
-    msg: "HUB-P5 / SOT v1.3 forbidden claim: personal memory, preferences, and scenes live strictly locally on the user's Home Agent Hub (zero third-party cloud storage, no cloud scene/memory backup, Crypto-Erase on factory reset).",
+    msg: "HUB-P5 / SOT v1.4 forbidden claim: personal memory, preferences, and scenes live strictly locally on the user's Home Agent Hub (zero third-party cloud storage, no cloud scene/memory backup, Crypto-Erase on factory reset).",
   },
   { re: /\bcross[- ]hub\s+preference\s+sync\b/gi, msg: "HUB-P5 forbidden claim: no cross-Hub preference sync." },
   {
@@ -61,27 +61,43 @@ const HUB_P5_PATTERNS = [
   },
   {
     re: /多人一机|多人共享(?:同一枚|一枚|一个)?(?:指纹)?(?:对讲)?徽章|指纹动态(?:记忆)?路由|多人独立记忆路由|\bshare\s+one\s+badge\b|\bshared\s+(?:household\s+|family\s+)?badge\b|\bone\s+badge\s+for\s+(?:the\s+)?(?:whole\s+|entire\s+)?(?:family|household)\b|\bmulti[- ](?:member|user|person)\s+(?:fingerprint\s+|ptt\s+|voice\s+)?badge\b|\bshared[- ]device\s+multi[- ]user(?:\s+memory)?\b|\bdynamic\s+biometric\s+(?:memory\s+|voice\s+)?routing\b/gi,
-    msg: "SOT v1.3 Bucket-1 retirement: shared-Badge multi-user routing (`多人一机` / share one Badge / multi-member Badge / shared-device multi-user) is retired; each family member connects their own Phone + optional Personal BLE Badge to the Home Agent Hub.",
+    msg: "SOT v1.4 Bucket-1 retirement: shared-Badge multi-user routing (`多人一机` / share one Badge / multi-member Badge / shared-device multi-user) is retired; each family member connects their own Phone + optional Personal BLE Badge to the Home Agent Hub.",
   },
   {
     re: /\bHousehold\s+Admin(?:istrator)?s?\b|家庭管理员|\bfamily_invite_qr\b/gi,
-    msg: "SOT v1.3 Bucket-1 retirement: Household Admin (`家庭管理员` / `family_invite_qr`) is permanently retired; family phones connect as peers with per-member local memory isolation on the Home Agent Hub.",
+    msg: "SOT v1.4 Bucket-1 retirement: Household Admin (`家庭管理员` / `family_invite_qr`) is permanently retired; family phones connect as peers with per-member local memory isolation on the Home Agent Hub.",
   },
   {
-    re: /\bpre[- ]?installed\s+(?:(?!\b(?:on[- ]demand|user[- ]consented|optional|jit|no|zero|never|not|without)\b)[\w/&-]+,?\s+){0,5}\b(?:Tuya|Xiaomi|Aqara|Shelly|Midea|Alexa|Matter|unofficial|third[- ]party|3rd[- ]party)\b(?:\s+(?:[\w/-]+\s+){0,3}plugins?)?|\b(?:Tuya|Xiaomi|Aqara|Shelly|Midea|Alexa|Matter|unofficial(?:\s+(?:third[- ]party|3rd[- ]party))?|third[- ]party|3rd[- ]party)\s+(?:(?!\b(?:never|not|no|zero|aren't|are\s+not|isn't|is\s+not)\b)[\w/,&+-]+\s+){0,4}plugins?\s+(?:are\s+|come\s+)?(?:pre[- ]?installed|built[- ]in|bundled\s+out\s+of\s+the\s+box)\b|(?:出厂)?预装(?:了)?[^。；，,.;\n]{0,16}(?:涂鸦|Tuya|小米|Xiaomi|Aqara|绿米|Shelly|美的|Midea|Matter|Alexa|非官方|第三方)(?:生态|品牌|兼容|逆向)?(?:插件|驱动)?|(?:涂鸦|Tuya|小米|Xiaomi|Aqara|绿米|Shelly|美的|Midea|非官方|第三方)(?:生态|品牌|兼容|逆向)?插件(?:出厂)?预装/gi,
-    msg: "SOT v1.3 Bucket-1 compliance violation: Agent Hub pre-installs ONLY Caelus Native Protocol + Standard Local Zigbee (lean EU CRA SBOM); third-party ecosystem plugins (Shelly, Aqara, Tuya, Xiaomi, Midea, Matter) install on-demand onto the Hub only after explicit user consent in Caelus App.",
+    re: /\b(?:pre[- ]?installed|(?:factory[- ])?bundled|(?:factory[- ])?hosted|mirrored)\s+(?:(?!\b(?:on[- ]demand|user[- ]consented|optional|jit|no|zero|never|not|without)\b)[\w/&-]+,?\s+){0,5}\b(?:Tuya|Smart\s+Life|Xiaomi|Mi\s+Home|Aqara|Shelly|Midea|Gree|Alexa|Matter|HomeKit|HACS|localtuya|xiaomi_miot|custom_components|unofficial|reverse[- ]engineered|third[- ]party|3rd[- ]party)\b(?:\s+(?:[\w/-]+\s+){0,3}(?:plugins?|integrations?|components?|wheels?))?|\b(?:Tuya|Smart\s+Life|Xiaomi|Mi\s+Home|Aqara|Shelly|Midea|Gree|Alexa|Matter|HomeKit|HACS|localtuya|xiaomi_miot|custom_components|unofficial(?:\s+(?:third[- ]party|3rd[- ]party|OEM(?:\s+cloud)?))?|reverse[- ]engineered|third[- ]party|3rd[- ]party)\s+(?:(?!\b(?:never|not|no|zero|aren't|are\s+not|isn't|is\s+not)\b)[\w/,&+-]+\s+){0,4}(?:plugins?|integrations?|components?)\s+(?:are\s+|come\s+)?(?:pre[- ]?installed|built[- ]in|bundled\s+out\s+of\s+the\s+box|hosted\s+on\s+Caelus|mirrored\s+on\s+Caelus)\b|(?:出厂)?(?:预装|打包|托管|镜像)(?:了)?[^。；，,.;\n]{0,18}(?:涂鸦|Tuya|小米|米家|Xiaomi|Aqara|绿米|Shelly|美的|格力|Midea|Matter|Alexa|HomeKit|HACS|非官方|逆向|第三方)(?:生态|品牌|兼容|逆向|云端)?(?:插件|驱动|集成|组件)?|(?:涂鸦|Tuya|小米|米家|Xiaomi|Aqara|绿米|Shelly|美的|格力|Midea|HomeKit|HACS|非官方|第三方)(?:生态|品牌|兼容|逆向|云端)?(?:插件|集成|组件)(?:出厂)?(?:预装|打包|托管|镜像)/gi,
+    msg: "SOT v1.4 Bucket-1 compliance violation: Agent Hub ships with slimmed embedded HA Core (Apache 2.0) pre-installing ONLY Caelus Native Protocol + Standard Local Zigbee (lean EU CRA SBOM); NEVER pre-install, bundle, host, or mirror unofficial OEM clouds, HACS/custom_components, or uncertified Matter/HomeKit.",
+  },
+  {
+    re: /\b(?:Caelus\s+)?official(?:ly)?\s+(?:add|connect|link|pair|integrate)\s+(?:Tuya|Smart\s+Life|Xiaomi|Mi\s+Home|Aqara(?:\s+cloud)?|Midea|Gree|HACS|HomeKit)\b|\bwhite[- ]label(?:ed|ing)?\s+(?:[\w/-]+\s+){0,4}(?:Tuya|Smart\s+Life|Xiaomi|Mi\s+Home|Aqara|Midea|Gree|HACS|unofficial\s+OEM)\b|\bnative\s+(?:Caelus\s+)?(?:App\s+)?(?:UI\s+|flow\s+|button\s+|wizard\s+|integration\s+)?(?:for|to\s+add)\s+(?:Tuya(?:\s+Smart\s+Life)?(?:\s+Cloud)?|Xiaomi(?:\s+Mi\s+Home)?|Mi\s+Home|Aqara\s+cloud(?:-only)?|Midea|Gree|HACS)\b|\bone[- ]tap\s+(?:official\s+)?(?:add|connect|login)\s+(?:to\s+)?(?:Tuya|Smart\s+Life|Xiaomi|Mi\s+Home|Aqara\s+cloud|Midea|Gree)\b|(?:Caelus\s*)?官方(?:原生|一键)?(?:添加|接入|绑定|直连)(?:涂鸦|Tuya|小米|米家|Xiaomi|Aqara\s*纯云端|美的|格力|HACS)|(?:App\s*内)?白牌(?:封装|包装)[^。；，,.;\n]{0,18}(?:涂鸦|Tuya|小米|米家|Xiaomi|Aqara|美的|格力|HACS|未授权|第三方云)/gi,
+    msg: "SOT v1.4 Channel-B legal firewall violation: never wrap or white-label unauthorized OEM Wi-Fi clouds (Tuya Smart Life, Xiaomi Mi Home, Aqara cloud-only, Midea/Gree) or HACS plugins as a native 'Caelus Official Add' flow inside Caelus App; route strictly through the separated LAN-only local HA Open-Bridge hand-off.",
+  },
+  {
+    re: /\bpiggyback(?:s|ing)?\s+(?:on\s+)?(?:Nabu\s+Casa|Home\s+Assistant(?:\s+community)?\s+OAuth|HA\s+community\s+OAuth)\b|\b(?:uses?|using|via|through|bundled\s+with|leverages?)\s+(?:Nabu\s+Casa(?:\s+Cloud|\s+Account\s+Linking)?|Home\s+Assistant\s+community\s+OAuth|HA\s+community\s+OAuth)\b|\b(?:shared|community|HA)\s+OAuth\s+credentials\s+as\s+a\s+commercial\b|蹭用\s*(?:Nabu\s*Casa|HA\s*社区\s*OAuth|Home\s*Assistant\s*社区)/gi,
+    msg: "SOT v1.4 legal firewall violation: never piggyback Nabu Casa Account Linking or Home Assistant community OAuth credentials as a commercial service.",
+  },
+  {
+    re: /\b(?:Caelus\s+|AI\s+)?Agent\s+(?:auto(?:matically)?|autonomously|silently)\s+(?:installs?|downloads?|adds?|activates?|configures?|accepts?|clicks?\s+through)\s+(?:[\w/-]+\s+){0,4}(?:plugins?|integrations?|HACS|custom_components|OEM\s+ToS|terms(?:\s+of\s+service)?|OAuth)\b|\bautonomous(?:ly)?\s+(?:Agent\s+)?(?:plugin|integration)\s+install(?:ation|ing|s)?\b|\bauto[- ]install(?:s|ed|ing)?\s+(?:[\w/-]+\s+){0,4}(?:third[- ]party|3rd[- ]party|Tuya|Xiaomi|Mi\s+Home|Aqara|Shelly|Midea|Gree|HACS|OEM)\s+(?:plugins?|integrations?)\b|\bsilent(?:ly)?\s+(?:factory\s+)?(?:pre[- ]?install|activat(?:e|es|ing|ion))\s+(?:[\w/-]+\s+){0,4}(?:third[- ]party|3rd[- ]party|cloud|OEM|HACS)\b|\bAgent\s+(?:accepts?|signs?|clicks?\s+through)\s+(?:OEM\s+)?(?:ToS|terms\s+of\s+service|OAuth)\b|(?:AI\s*)?Agent\s*(?:自动|静默|自主|代(?:替)?用户)(?:下载|安装|配置|激活|点击|代点|接受){1,2}(?:第三方|三方|外部|OEM)?(?:云)?(?:插件|集成|服务条款|条款|OAuth)|出厂静默(?:预装|激活)(?:第三方|外部|OEM)?(?:云)?(?:插件|集成)/gi,
+    msg: "SOT v1.4 Iron Law violation (`准入必经人手，绑完归 Agent 自治`): onboarding, 3rd-party plugin installation, and OEM ToS/OAuth acceptance MUST be 100% manual user actions — never autonomous Agent installs or silent factory activation.",
+  },
+  {
+    re: /\bcloud[- ]prox(?:y|ied|ying)\s+(?:Home\s+Assistant|HA\b|:8123)\b|\bdownloads?\s+executable\s+plugin\s+code\s+(?:onto|to)\s+(?:iOS|Android|your\s+phone|the\s+phone)\b|经\s*(?:Caelus\s*)?云(?:端)?(?:代理|中转)\s*(?:访问\s*)?(?:Home\s*Assistant|HA|:8123)|向手机端?下载可执行插件代码/gi,
+    msg: "SOT v1.4 Apple 2.5.2 / Channel-B boundary violation: Caelus App downloads zero executable plugin code onto iOS/Android (all integrations execute on external Agent Hub) and local HA Open-Bridge hand-off is strictly LAN-only (never cloud-proxied).",
   },
   {
     re: /\bWall\s+Voice\s+Module\b|\bwall[- ]mounted\s+(?:Gen-1\s+)?(?:Voice\s+Module|Badge)\b|\bGen-1\s+(?:Screened\s+)?(?:Wall\s+)?Voice\s+Module\b|墙面语音模块/gi,
-    msg: "SOT v1.3 Bucket-1 retirement: Wall Voice Module (`墙面语音模块`) is permanently retired; Badge is a dockless Personal BLE peripheral paired strictly to the user's Phone.",
+    msg: "SOT v1.4 Bucket-1 retirement: Wall Voice Module (`墙面语音模块`) is permanently retired; Badge is a dockless Personal BLE peripheral paired strictly to the user's Phone.",
   },
   {
     re: /\bBadge\s+(?:connects?|pairs?|links?|streams?|talks?)\s+(?:directly\s+(?:to|with|over)\s+(?:the\s+)?(?:(?:Agent\s+)?Hub|home\s+(?:LAN|Wi-?Fi)|LAN|Wi-?Fi)|(?:to|with|over)\s+(?:the\s+)?(?:(?:Agent\s+)?Hub\s+)?(?:LAN|Wi-?Fi))\b|\b(?:LAN|Wi-?Fi)[- ]connected\s+Badge\b|徽章(?:通过\s*(?:Wi-?Fi|局域网|LAN)\s*)?直连\s*(?:Agent\s*)?(?:Hub|网关|局域网|Wi-?Fi)|徽章连入家庭局域网/gi,
-    msg: "SOT v1.3 Bucket-1 retirement: Personal BLE Badge connects exclusively via BLE to its paired Phone (never directly to Agent Hub / LAN / Wi-Fi) and stays inert out of BLE range.",
+    msg: "SOT v1.4 Bucket-1 retirement: Personal BLE Badge connects exclusively via BLE to its paired Phone (never directly to Agent Hub / LAN / Wi-Fi) and stays inert out of BLE range.",
   },
   {
     re: /\bwithout\s+another\s+app\b/gi,
-    msg: "SOT v1.3 Bucket-1 retirement: 'without another app' Web-UI era phrasing is retired; Caelus App is the sole user-facing software surface.",
+    msg: "SOT v1.4 Bucket-1 retirement: 'without another app' Web-UI era phrasing is retired; Caelus App is the sole user-facing software surface.",
   },
   { re: /\bzero\s+bytes\s+ever\s+leave\b/gi, msg: "PRD §4.4 overclaim: avoid absolute 'zero bytes ever leave' claims." },
   { re: /\bproactive\s+(?:health|eldercare|weather)\s+alert/gi, msg: "HUB-P5 forbidden claim: proactive health/eldercare/weather alerts." },
@@ -120,15 +136,16 @@ const B2B_GOOSE_CSLH_LEAK_RE =
   /\bGoose\s+Agent\s+Kernel\b|鹅\s*(?:\(\s*Goose\s*\)|（\s*Goose\s*）)?\s*Agent\s*内核|\bCSLH\b|承时利和|付费去(?:内核)?标|\bdeep[- ]custom(?:ization)?\b/i;
 const CERT_ENDORSEMENT_PATTERNS = [
   {
-    re: /\bWorks\s+with\s+(?:Amazon\s+)?Alexa\b|\bWorks\s+with\s+Matter\b|\bMatter\s+Certified\b|\bAlexa\s+Certified\b|\b(?:CSA\s+)?Matter\s+(?:certification\s+|certified\s+|box\s+|packaging\s+)?(?:logo|badge|seal)s?\b/gi,
-    msg: "SOT v1.1–v1.3 certification-mark violation: never display uncertified 'Works with Alexa' / 'Works with Matter' claims or uncertified Matter box/page logos; use plain-text referential compatibility wording.",
+    re: /\bWorks\s+with\s+(?:Amazon\s+)?Alexa\b|\bWorks\s+with\s+Matter\b|\bWorks\s+with\s+(?:Apple\s+)?HomeKit\b|\bWorks\s+with\s+Home\s+Assistant\b|\bPowered\s+by\s+Home\s+Assistant\b|\b(?:Matter|Alexa|(?:Apple\s+)?HomeKit|Home\s+Assistant|Apple\s+MFi)\s+Certified\b|\bNabu\s+Casa\s+Account\s+Linking\b|\b(?:CSA\s+)?Matter\s+(?:certification\s+|certified\s+|box\s+|packaging\s+)?(?:logo|badge|seal)s?\b|\b(?:Apple\s+)?HomeKit\s+(?:certification\s+|certified\s+|box\s+|packaging\s+)?(?:logo|badge|seal)s?\b|\b(?:Home\s+Assistant|Nabu\s+Casa)\s+(?:certification\s+|certified\s+|brand\s+|box\s+|packaging\s+)?(?:logo|badge|seal)s?\b/gi,
+    msg: "SOT v1.1–v1.4 certification/trademark violation: never display uncertified 'Works with Alexa/Matter/HomeKit', 'HomeKit Certified', 'Powered by Home Assistant', 'Nabu Casa Account Linking', or unauthorized Matter/HomeKit/Home Assistant/Nabu Casa logos or endorsement claims; use plain-text compatibility & Apache 2.0 attribution wording.",
   },
   {
-    re: /\bofficial\s+(?:[\w-]+\s+){0,3}partner\b[^.!?\n]{0,65}\b(?:OpenAI|Meta\s+Muse|Claude|Xiaomi|Midea|Tuya|Aqara|Shelly|Alexa|Matter)\b|\b(?:OpenAI|Meta\s+Muse|Claude|Xiaomi|Midea|Tuya|Aqara|Shelly|Alexa|Matter)\b(?![^.!?\n]{0,65}\b(?:not|never|no|neither|nor)\b)[^.!?\n]{0,65}\bofficial\s+(?:[\w-]+\s+){0,3}partner\b/gi,
-    msg: "SOT v1.1–v1.3 endorsement violation: never claim 'official partner' status with third-party ecosystems (OpenAI, Meta Muse, Claude, Xiaomi, Midea, Tuya, Aqara, Shelly, Alexa, Matter).",
+    re: /\bofficial\s+(?:[\w-]+\s+){0,3}partner\b[^.!?\n]{0,65}\b(?:OpenAI|Meta\s+Muse|Claude|Xiaomi|Mi\s+Home|Midea|Gree|Tuya|Smart\s+Life|Aqara|Shelly|Alexa|Matter|(?:Apple\s+)?HomeKit|Home\s+Assistant|Nabu\s+Casa)\b|\b(?:OpenAI|Meta\s+Muse|Claude|Xiaomi|Mi\s+Home|Midea|Gree|Tuya|Smart\s+Life|Aqara|Shelly|Alexa|Matter|(?:Apple\s+)?HomeKit|Home\s+Assistant|Nabu\s+Casa)\b(?![^.!?\n]{0,65}\b(?:not|never|no|neither|nor)\b)[^.!?\n]{0,65}\bofficial\s+(?:[\w-]+\s+){0,3}partner\b/gi,
+    msg: "SOT v1.1–v1.4 endorsement violation: never claim 'official partner' status with third-party ecosystems (OpenAI, Meta Muse, Claude, Xiaomi/Mi Home, Midea/Gree, Tuya/Smart Life, Aqara, Shelly, Alexa, Matter, Apple HomeKit, Home Assistant, Nabu Casa).",
   },
 ];
-const THIRD_PARTY_LOGO_BRAND_RE = /\b(?:openai|meta|claude|xiaomi|midea|alexa|aqara|tuya|shelly|matter)\b|小米|美的|涂鸦|绿米/i;
+const THIRD_PARTY_LOGO_BRAND_RE =
+  /\b(?:openai|meta|claude|xiaomi|mi\s+home|midea|gree|alexa|aqara|tuya|smart\s+life|shelly|matter|homekit|home\s+assistant|nabu\s+casa|hacs|philips\s+hue)\b|小米|米家|美的|格力|涂鸦|绿米/i;
 const FIXTURE_LABEL_RE = /(?:illustrative|preview|示意|占位)/i;
 const FIXTURE_PRICE_RE = /[$¥￥€£]/;
 
@@ -324,7 +341,7 @@ function auditThirdPartyLogosFromHtml(html, add) {
     add(
       "FAIL",
       "LOGO-01",
-      `Unauthorized third-party ecosystem logo mark detected (${uniq.slice(0, 4).join(", ")}) — use plain-text typographic wordmarks only per SOT v1.1.`
+      `Unauthorized third-party ecosystem logo mark detected (${uniq.slice(0, 4).join(", ")}) — use plain-text typographic wordmarks only per SOT v1.1–v1.4 (no Tuya/Xiaomi/Aqara/Matter/HomeKit/Home Assistant/Nabu Casa logos).`
     );
   }
 }
@@ -379,7 +396,7 @@ export function auditVisibleCopy({
       add(
         "FAIL",
         "TRUTH-01",
-        "SOT v1.3 Bucket-1 retirement: unqualified 'offline voice' / 'multimodal edge LLM' claim detected — Offline Edition provides local outage continuity via built-in local compute & edge model (text-only local inference in Phase 1; lightweight local ASR / multimodal edge are R&D roadmap).",
+        "SOT v1.4 Bucket-1 retirement: unqualified 'offline voice' / 'multimodal edge LLM' claim detected — Offline Edition provides local outage continuity via built-in local compute & edge model (text-only local inference in Phase 1; lightweight local ASR / multimodal edge are R&D roadmap).",
         `Matched: "${offlineHit}"`
       );
     }
@@ -775,11 +792,21 @@ async function launchChromeCDP() {
   return { send, close };
 }
 
+export function resolveAuditTargetPaths(target, shotDir = null) {
+  const isHttp = /^https?:\/\//.test(target);
+  const url = isHttp ? target : pathToFileURL(resolve(target)).href;
+  const slug = isHttp
+    ? target.replace(/^https?:\/\//, "").replace(/[^\w-]+/g, "-").replace(/^-+|-+$/g, "") || "live"
+    : basename(target).replace(/\.[^.]+$/, "").replace(/[^\w-]+/g, "-") || "page";
+  const outDir = shotDir
+    ? resolve(shotDir)
+    : join(isHttp ? "/tmp/caelus-audit-shots" : dirname(resolve(target)), isHttp ? "" : ".caelus-audit-shots");
+  return { isHttp, url, slug, outDir };
+}
+
 export async function auditRender({ target, surface = "website", external = true, shotDir = null }) {
   const normSurface = normalizeSurface(surface);
-  const url = /^https?:\/\//.test(target) ? target : pathToFileURL(resolve(target)).href;
-  const slug = basename(target).replace(/\.[^.]+$/, "").replace(/[^\w-]+/g, "-") || "page";
-  const outDir = shotDir ? resolve(shotDir) : join(dirname(resolve(target)), ".caelus-audit-shots");
+  const { url, slug, outDir } = resolveAuditTargetPaths(target, shotDir);
   mkdirSync(outDir, { recursive: true });
 
   const cdp = await launchChromeCDP();
@@ -1295,7 +1322,7 @@ export async function auditRender({ target, surface = "website", external = true
             addRenderFinding(
               "FAIL",
               "LOGO-01",
-              `Unauthorized third-party ecosystem logo mark detected (${[...new Set(liveLogoHits)].slice(0, 4).join(", ")}) — use plain-text typographic wordmarks only per SOT v1.1.`
+              `Unauthorized third-party ecosystem logo mark detected (${[...new Set(liveLogoHits)].slice(0, 4).join(", ")}) — use plain-text typographic wordmarks only per SOT v1.1–v1.4 (no Tuya/Xiaomi/Aqara/Matter/HomeKit/Home Assistant/Nabu Casa logos).`
             );
           }
         }

@@ -14,7 +14,7 @@
 1. **Orthographic Hardware Elevation — `assets/hub-two-piece-anatomy.svg` (`viewBox="0 0 760 320"`, responsive — no fixed width/height):**
    - Pure orthographic hairline drafting (`1.1 / 0.6 / 0.45px` Dusk `#1F3056` & muted `#596682`, transparent ground, `mix-blend-mode: multiply`-friendly) showing front + rear QR/USB-C/reset pinhole of the pure-gateway Home `Agent Hub` alongside the dockless magnetic/handheld **`Personal BLE Badge`**, with light-outlined index rings `01`–`04`.
    - **Canonical `01`–`04` Legend (always match 1-to-1 in live HTML when showing callouts):**
-     - `01` Pure-gateway Caelus Home `Agent Hub` (no mic, no speaker; local 24/7 Agent System & Crypto-Erase memory; Entry / Upgrade RK / Offline configurations)
+     - `01` Pure-gateway Caelus Home `Agent Hub` (no mic, no speaker; local 24/7 Agent System, slimmed embedded HA Core Apache 2.0 & Crypto-Erase memory; Entry / Upgrade RK / Offline configurations)
      - `02` Rear `Caelus App` pairing/recovery QR plate, USB-C power port & reset pinhole
      - `03` Dockless portable/magnetic `Personal BLE Badge` (BLE-only to paired phone, Match-on-Chip fail-closed fingerprint PTT, discreet near-field audio, recessed pairing/reset pinhole)
      - `04` Magnetic attachment surface & USB-C charging port (zero charging dock, zero `Wall Voice Module`)

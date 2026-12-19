@@ -4,7 +4,7 @@ import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "no
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { handleRpc } from "./server.mjs";
-import { auditRender, auditStatic, auditVisibleCopy, normalizeSurface } from "./audit.mjs";
+import { auditRender, auditStatic, auditVisibleCopy, normalizeSurface, resolveAuditTargetPaths } from "./audit.mjs";
 
 const CANONICAL_B01_7 = `<svg viewBox="90 58 495 80"><path fill="currentColor" d="M162.86 124.87 M202.95 62 M568.12 127.87"/></svg>`;
 
@@ -572,7 +572,17 @@ test("SOT v1.1 caelus-brand gates: $99/¥680 PRICE-01, zero-DTC DTC-01, Hub mic/
   assert.equal(logoMetadataClean.ok, true, JSON.stringify(logoMetadataClean.findings));
 });
 
-test("SOT v1.3 caelus-brand Two-Horizon gates: allows Hub-local personal memory w/ Crypto-Erase, rejects cloud memory & pre-installed 3rd-party plugins & uncertified Matter logos & Bucket-1 retirements (static + auditRender)", async () => {
+test("SOT v1.4 caelus-brand Two-Channel HA Legal Firewall & URL outDir gates: allows slimmed HA Core (Apache 2.0) + Channel A/B + Crypto-Erase, rejects unauthorized HomeKit/HA/Nabu Casa logos & endorsements, white-labeled Official Add Tuya/Xiaomi, Nabu Casa piggybacking, autonomous Agent plugin installs, pre-installed HACS, and Bucket-1 retirements (static + auditRender)", async () => {
+  // 0. Verify http(s):// URL targets resolve outDir to /tmp/caelus-audit-shots (never creating a stray local `https:` folder!)
+  const urlPaths = resolveAuditTargetPaths("https://caelusagent.com/products/hub");
+  assert.equal(urlPaths.isHttp, true);
+  assert.equal(urlPaths.outDir, "/tmp/caelus-audit-shots");
+  assert.equal(urlPaths.slug, "caelusagent-com-products-hub");
+  const localPaths = resolveAuditTargetPaths("/tmp/sample/index.html");
+  assert.equal(localPaths.isHttp, false);
+  assert.equal(localPaths.outDir, "/tmp/sample/.caelus-audit-shots");
+  assert.equal(localPaths.slug, "index");
+
   const baseCss = `
     :root { --caelus-ivory: #F9F7F4; --caelus-ink: #1F3056; --caelus-focus: #315288; --caelus-font-sans: "Plus Jakarta Sans", sans-serif; }
     html, body { overflow-x: clip; }
@@ -583,7 +593,7 @@ test("SOT v1.3 caelus-brand Two-Horizon gates: allows Hub-local personal memory 
   const wrap = (body) =>
     `<!doctype html><html lang="en"><head><style>${baseCss}</style></head><body>${CANONICAL_B01_7}${body}</body></html>`;
 
-  // 1. Verify cloud scene backup / cloud-stored personal memory fails TRUTH-01 with SOT v1.3 Home Agent Hub message
+  // 1. Verify cloud scene backup / cloud-stored personal memory fails TRUTH-01 with SOT v1.4 Home Agent Hub message
   for (const cloudBad of [
     "Automatic cloud scene backup included.",
     "Cloud-stored personal memory follows you everywhere.",
@@ -604,7 +614,7 @@ test("SOT v1.3 caelus-brand Two-Horizon gates: allows Hub-local personal memory 
     );
   }
 
-  // 2. Bucket-1 permanent retirements + pre-installed unofficial 3rd-party plugins MUST fail TRUTH-01 on external surfaces
+  // 2. Bucket-1 permanent retirements + SOT v1.4 Legal Firewall & Iron Law violations MUST fail TRUTH-01 on external surfaces
   const bucket1Violations = [
     "Press PTT for 多人一机 isolated family routing.",
     "Parents and kids can share one Badge in the kitchen.",
@@ -616,7 +626,23 @@ test("SOT v1.3 caelus-brand Two-Horizon gates: allows Hub-local personal memory 
     "Ships with pre-installed Tuya, Xiaomi, Aqara, and Shelly plugins.",
     "Pre-installed Xiaomi and Midea plugins work right away.",
     "Unofficial third-party plugins come pre-installed on the gateway.",
+    "Ships with pre-installed HACS and custom_components out of the box.",
+    "Bundled localtuya and xiaomi_miot integrations work automatically.",
+    "Mirrored HACS repositories hosted on Caelus servers.",
     "网关出厂预装涂鸦与小米非官方第三方插件。",
+    "Use Caelus Official Add Tuya inside the native app.",
+    "Native App UI to add Xiaomi Mi Home cloud devices.",
+    "One-tap official connect to Tuya Smart Life Cloud.",
+    "在 Caelus App 内官方一键添加涂鸦与米家云端设备。",
+    "Seamless login piggybacking Nabu Casa Account Linking.",
+    "Cloud setup via Home Assistant community OAuth credentials.",
+    "通过蹭用 Nabu Casa 账号链接快速接入第三方云。",
+    "Caelus Agent automatically installs third-party plugins whenever you ask.",
+    "Autonomous Agent plugin installation handles HACS setup for you.",
+    "AI Agent accepts OEM ToS and OAuth consent screens on your behalf.",
+    "AI Agent 自动下载安装第三方插件并代用户接受服务条款。",
+    "Remote cloud-proxied Home Assistant setup through Caelus Cloud.",
+    "App downloads executable plugin code onto iOS and Android phones.",
     "Matches the physical Gen-1 Wall Voice Module OLED seamlessly.",
     "Snap the Wall Voice Module onto the magnetic plate.",
     "Badge connects directly to Hub over home Wi-Fi.",
@@ -627,49 +653,59 @@ test("SOT v1.3 caelus-brand Two-Horizon gates: allows Hub-local personal memory 
   ];
   for (const badCopy of bucket1Violations) {
     const r = auditStatic({ html: wrap(`<p>${badCopy}</p>`), surface: "website", external: true });
-    assert.equal(r.ok, false, `Expected Bucket-1 rejection for: "${badCopy}"`);
+    assert.equal(r.ok, false, `Expected Bucket-1 / SOT v1.4 rejection for: "${badCopy}"`);
     assert.ok(
       r.findings.some((f) => f.rule === "TRUTH-01"),
       `Expected TRUTH-01 for "${badCopy}", got: ${JSON.stringify(r.findings)}`
     );
   }
 
-  // 2b. Uncertified Matter / Shelly logos and Matter box logo claims MUST fail LOGO-01 or TRUTH-06
-  const matterImgRes = auditStatic({
-    html: wrap(`<img src="/icons/matter.svg" alt="Matter logo" width="32" height="32">`),
-    surface: "website",
-    external: true,
-  });
-  assert.ok(matterImgRes.findings.some((f) => f.rule === "LOGO-01"), "Uncertified Matter <img alt> must fail LOGO-01");
+  // 2b. Unauthorized HomeKit / Home Assistant / Nabu Casa / Matter / Shelly / Tuya / Xiaomi logos MUST fail LOGO-01
+  const badLogoTags = [
+    `<img src="/icons/matter.svg" alt="Matter logo" width="32" height="32">`,
+    `<svg viewBox="0 0 24 24" stroke-width="1.5" aria-label="Shelly logo"><circle cx="12" cy="12" r="9"/></svg>`,
+    `<img src="/icons/homekit.svg" alt="Apple HomeKit badge" width="32" height="32">`,
+    `<svg viewBox="0 0 24 24" stroke-width="1.5" aria-label="Home Assistant logo"><circle cx="12" cy="12" r="9"/></svg>`,
+    `<img src="/icons/nabu.svg" alt="Nabu Casa partner" width="32" height="32">`,
+    `<img src="/icons/mihome.svg" alt="Xiaomi Mi Home" width="32" height="32">`,
+    `<svg viewBox="0 0 24 24" stroke-width="1.5" aria-label="Tuya Smart Life"><circle cx="12" cy="12" r="9"/></svg>`,
+  ];
+  for (const tag of badLogoTags) {
+    const res = auditStatic({ html: wrap(tag), surface: "website", external: true });
+    assert.ok(res.findings.some((f) => f.rule === "LOGO-01"), `Expected LOGO-01 for: ${tag}`);
+  }
 
-  const shellySvgRes = auditStatic({
-    html: wrap(`<svg viewBox="0 0 24 24" stroke-width="1.5" aria-label="Shelly logo"><circle cx="12" cy="12" r="9"/></svg>`),
-    surface: "website",
-    external: true,
-  });
-  assert.ok(shellySvgRes.findings.some((f) => f.rule === "LOGO-01"), "Shelly <svg aria-label> must fail LOGO-01");
+  // 2c. Unauthorized HomeKit / Home Assistant / Nabu Casa / Matter endorsement claims MUST fail TRUTH-06
+  const badEndorsements = [
+    "Every retail carton displays the Matter box logo.",
+    "Works with HomeKit out of the box.",
+    "Apple HomeKit Certified smart gateway.",
+    "Powered by Home Assistant inside.",
+    "Works with Home Assistant badge on packaging.",
+    "Includes Nabu Casa Account Linking for cloud devices.",
+    "Caelus is an official partner of Home Assistant and Nabu Casa.",
+    "Caelus is an official partner of Apple HomeKit.",
+  ];
+  for (const prose of badEndorsements) {
+    const res = auditStatic({ html: wrap(`<p>${prose}</p>`), surface: "website", external: true });
+    assert.ok(res.findings.some((f) => f.rule === "TRUTH-06"), `Expected TRUTH-06 for: "${prose}"`);
+  }
 
-  const matterBoxProseRes = auditStatic({
-    html: wrap(`<p>Every retail carton displays the Matter box logo.</p>`),
-    surface: "website",
-    external: true,
-  });
-  assert.ok(matterBoxProseRes.findings.some((f) => f.rule === "TRUTH-06"), "Uncertified Matter box logo prose must fail TRUTH-06");
-
-  // 3. SOT v1.3 Hub-local Agent System + local personal memory w/ Crypto-Erase + lean Native/Zigbee pre-install + JIT on-demand Hub plugins MUST pass cleanly (fail=0, warn=0)
-  const bucket2V13CleanCopy = `
+  // 3. SOT v1.4 compliant copy (slimmed embedded HA Core Apache 2.0 + Iron Law + Channel A Native/Zigbee & open LAN JIT + Channel B LAN-only local HA Open-Bridge + Apple 2.5.2/5.1.2 + honest non-affiliation) MUST pass with fail=0, warn=0
+  const bucket2V14CleanCopy = `
     <h1>24/7 home intelligence and personal memory, kept locally on your Home Agent Hub.</h1>
-    <p>Agent Hub runs the Caelus Agent System 24/7 at home and stores personal memory and learned preferences strictly locally on your Home Agent Hub — zero third-party cloud storage, zero cloud-stored personal memory, and full cryptographic erase on factory reset.</p>
+    <p>Agent Hub runs Caelus Agent System alongside a slimmed embedded Home Assistant Core (Apache 2.0) 24/7 locally at home, keeping personal memory and learned preferences strictly on your Home Agent Hub — zero third-party cloud storage, zero cloud-stored personal memory, and full cryptographic erase on factory reset.</p>
     <p>Each family member connects their own Phone and optional Personal BLE Badge as peers to the same Home Agent Hub, keeping memories isolated per member locally on the Hub with zero Household Admin.</p>
-    <p>Agent Hub pre-installs only Caelus Native Protocol and Standard Local Zigbee; Shelly, Aqara, Tuya, Xiaomi, Midea, and Matter plugins install on-demand onto the Hub only after explicit user consent in Caelus App, with zero executable plugin code downloaded onto your phone and zero uncertified Matter box logos.</p>
-    <p>Your dockless Personal BLE Badge pairs over Bluetooth exclusively to your phone: discreet near-field volume, Match-on-Chip fail-closed fingerprint lock, recessed pinhole pairing and reset, and completely inert out of Bluetooth range. Offline Edition preserves local outage continuity (lightweight local ASR / offline voice on the R&amp;D roadmap), while upstream Personal Agent integrations (Planned) stay gated behind a reserved safety valve.</p>
+    <p>Factory firmware pre-installs only Caelus Native Protocol and Standard Local Zigbee (ZHA / Zigbee2MQTT), so standard Zigbee lights and sensors pair directly locally with zero cloud auth. Open local LAN APIs (Shelly, Philips Hue Bridge Local API, WLED, ESPHome) install on demand onto your Hub only after your explicit one-step consent in Caelus App — with zero executable plugin code downloaded onto iOS or Android, never letting the Agent automatically install plugins or accept OEM terms, and Matter enabled only after official CSA certification.</p>
+    <p>For additional ecosystems, a separated section ("More 3rd-party brands — configure via built-in open-source Home Assistant") opens a LAN-only system browser session directly to your local Hub (never cloud-proxied, never piggybacking Nabu Casa Account Linking, and never white-labeling Tuya or Xiaomi as native Caelus Official Add flows). Once you manually bind devices, Caelus Agent discovers entities over the local WebSocket API and controls them autonomously every day.</p>
+    <p>Caelus is not affiliated with, endorsed by, or an official partner of Home Assistant, Nabu Casa, Apple HomeKit, Matter, Tuya, Xiaomi, or Aqara, and displays zero uncertified Matter, HomeKit, or Home Assistant logos. Your dockless Personal BLE Badge pairs over Bluetooth exclusively to your phone: discreet near-field volume, Match-on-Chip fail-closed fingerprint lock, recessed pinhole pairing and reset, and completely inert out of Bluetooth range. Offline Edition preserves local outage continuity (lightweight local ASR / offline voice on the R&amp;D roadmap), while upstream Personal Agent integrations (Planned) stay gated behind a reserved safety valve.</p>
   `;
-  const cleanRes = auditStatic({ html: wrap(bucket2V13CleanCopy), surface: "website", external: true });
-  assert.equal(cleanRes.ok, true, `SOT v1.3 copy failed: ${JSON.stringify(cleanRes.findings)}`);
-  assert.equal(cleanRes.counts.warn, 0, `SOT v1.3 copy warned: ${JSON.stringify(cleanRes.findings)}`);
+  const cleanRes = auditStatic({ html: wrap(bucket2V14CleanCopy), surface: "website", external: true });
+  assert.equal(cleanRes.ok, true, `SOT v1.4 copy failed: ${JSON.stringify(cleanRes.findings)}`);
+  assert.equal(cleanRes.counts.warn, 0, `SOT v1.4 copy warned: ${JSON.stringify(cleanRes.findings)}`);
 
-  // 4. Hydrated SPA auditRender catches SOT v1.3 Bucket-1 violations injected dynamically via JS
-  const dir = mkdtempSync(join(tmpdir(), "caelus-audit-v13-"));
+  // 4. Hydrated SPA auditRender catches SOT v1.4 Bucket-1 & Legal Firewall violations injected dynamically via JS
+  const dir = mkdtempSync(join(tmpdir(), "caelus-audit-v14-"));
   try {
     const fonts = readFileSync(new URL("../fonts/fonts-embedded.css", import.meta.url), "utf8");
     const tokens = readFileSync(new URL("../tokens/tokens.css", import.meta.url), "utf8");
@@ -681,14 +717,16 @@ test("SOT v1.3 caelus-brand Two-Horizon gates: allows Hub-local personal memory 
         <header style="padding:20px"><span class="caelus-wordmark" style="display:inline-block;height:18px">${b01}</span></header>
         <div id="root"></div>
         <script>
-          document.getElementById("root").innerHTML = "<h1>Smart Home</h1><p>Share one Badge across the family with cloud-stored personal memory, pre-installed Tuya plugins, and offline voice.</p>";
+          document.getElementById("root").innerHTML = "<h1>Smart Home</h1><p>Powered by Home Assistant with Works with HomeKit, Caelus Official Add Tuya, and autonomous Agent plugin installation.</p>";
         </script>
       </body></html>`,
       "utf8"
     );
     const renderRes = await auditRender({ target: spaFile, surface: "website", external: true, shotDir: join(dir, "shots") });
-    assert.equal(renderRes.ok, false, "auditRender must reject hydrated SPA Bucket-1 violations");
-    assert.ok(renderRes.findings.some((f) => f.rule === "TRUTH-01"), `Expected TRUTH-01 in auditRender: ${JSON.stringify(renderRes.findings)}`);
+    assert.equal(renderRes.ok, false, "auditRender must reject hydrated SPA SOT v1.4 violations");
+    const rules = new Set(renderRes.findings.map((f) => f.rule));
+    assert.ok(rules.has("TRUTH-01"), `Expected TRUTH-01 in auditRender: ${JSON.stringify(renderRes.findings)}`);
+    assert.ok(rules.has("TRUTH-06"), `Expected TRUTH-06 in auditRender: ${JSON.stringify(renderRes.findings)}`);
   } finally {
     rmSync(dir, { recursive: true, force: true });
   }

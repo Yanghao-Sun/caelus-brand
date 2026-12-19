@@ -25,7 +25,7 @@
       <article class="caelus-card">
         <div class="caelus-media-frame"><!-- 1:1 warm-oat studio shot or crisp line art --></div>
         <h3>Home Agent Hub (3 Editions)</h3>
-        <p>Runs Caelus Agent System and personal memory locally in Entry, Upgrade RK, and Offline editions with cryptographic erase on reset. Native 2–3s local execution and Zigbee built in; third-party plugins install onto Hub with your consent.</p>
+        <p>Runs Caelus Agent System, slimmed embedded Home Assistant Core (Apache 2.0), and personal memory locally in Entry, Upgrade RK, and Offline editions with cryptographic erase on reset. Caelus Native 2–3s local execution and Standard Local Zigbee come built in, with open local Home Assistant compatibility.</p>
       </article>
     </section>
   </main>
@@ -60,9 +60,10 @@
   backdrop-filter: blur(12px);
   border-bottom-color: var(--caelus-border-subtle);
 }
-.caelus-nav-inner { height: var(--caelus-nav-h); display: flex; align-items: center; justify-content: space-between; gap: var(--caelus-space-lg); }
-.caelus-nav-links { display: flex; gap: var(--caelus-space-xl); font-size: 0.9375rem; color: var(--caelus-ink-2); }
-.caelus-nav-links a { color: inherit; text-decoration: none; transition: color var(--caelus-dur-short) var(--caelus-ease); }
+.caelus-nav-inner { min-height: var(--caelus-nav-h); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--caelus-space-sm) var(--caelus-space-lg); padding-block: 8px; }
+.caelus-brand-link { display: inline-flex; align-items: center; min-height: 44px; }
+.caelus-nav-links { display: flex; flex-wrap: wrap; gap: var(--caelus-space-md); font-size: 0.9375rem; color: var(--caelus-ink-2); }
+.caelus-nav-links a { display: inline-flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; padding-inline: 4px; color: inherit; text-decoration: none; white-space: nowrap; transition: color var(--caelus-dur-short) var(--caelus-ease); }
 .caelus-btn-primary {
   display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 22px;
   border-radius: var(--caelus-radius-pill); background: var(--caelus-dusk); color: var(--caelus-ivory);
