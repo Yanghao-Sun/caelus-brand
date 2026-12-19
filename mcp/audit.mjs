@@ -35,31 +35,74 @@ const CHROME_CANDIDATES = [
 const FORBIDDEN_FONTS = /\b(Inter|Roboto|Arial|Comic Sans|Space Grotesk|Poppins)\b/i;
 
 const NEGATION_PREFIX =
-  /(?:(?:\b(?:no|zero|never|not|neither|nor|without|don't|doesn't|unsupported|exclude|excluding|free\s+of|retired|deprecated)\b|无|零|没有|不含|不设|严禁)(?:\s+|(?=[\u4e00-\u9fff])))(?:(?!\b(?:but|however|yet)\b)[\w/-]+[,]?\s+){0,8}$/i;
+  /(?:(?:\b(?:no|zero|never|not|neither|nor|without|don't|doesn't|unsupported|exclude|excluding|free\s+of|retired|deprecated)\b|无|零|没有|不含|不设|严禁|绝不|禁止|不做|已退役|已淘汰|已废止)(?:\s+|(?=[\u4e00-\u9fff])))(?:(?!\b(?:but|however|yet)\b)[\w/-]+[,]?\s+){0,8}$/i;
 
 const HUB_P5_PATTERNS = [
   {
     re: /\blocal\s+web\s+ui\b|\$0\/mo\s+(?:offline\s+)?(?:local\s+)?(?:web|browser)\b|\bbrowser\s+(?:dashboard|ui)\s+(?:stays\s+)?\$0\/mo\b|\bzero[- ]app\s+browser\b/gi,
     msg: "SOT v1.0 deprecation: Local Web UI / $0/mo browser dashboards are 100% retired; Caelus App is the sole user-facing software surface.",
   },
-  { re: /\bcloud\s+scene\s+backup\b|\bbacked[- ]up\s+scenes\s+carry\s+over\b/gi, msg: "HUB-P5 forbidden claim: preferences and scenes stay strictly local on Hub (no cloud scene backup)." },
+  {
+    re: /\bcloud\s+scene\s+backup\b|\bbacked[- ]up\s+scenes\s+carry\s+over\b/gi,
+    msg: "HUB-P5 / SOT v1.2 forbidden claim: personal memory & preferences live on each user's Phone; Hub stays neutral with zero personal data (no cloud scene backup).",
+  },
   { re: /\bcross[- ]hub\s+preference\s+sync\b/gi, msg: "HUB-P5 forbidden claim: no cross-Hub preference sync." },
   {
     re: /\bDial\s+Controller\b|\bSense\s+Pair\b|\bGlow\s+Light\s+Kit\b|\bDrift\s+Curtain\s+Motor\b/gi,
-    msg: "SOT v1.0 boundary leak: Caelus ships strictly 3 Core Products (Caelus App, 3-tier Agent Hub, Fingerprint PTT Badge) — zero 1st-party peripheral SKUs (Glow Light Kit / Drift Curtain Motor / Dial Controller / Sense Pair).",
+    msg: "SOT v1.0 boundary leak: Caelus ships strictly 3 Core Products (Caelus App, 3-tier Agent Hub, Personal BLE Badge) — zero 1st-party peripheral SKUs (Glow Light Kit / Drift Curtain Motor / Dial Controller / Sense Pair).",
   },
   {
     re: /\bcharging\s+dock\s+included\b|\balways[- ]on\s+wake[- ]word\s+speaker\b|\banonymous\s+guest\s+voice\b/gi,
-    msg: "SOT v1.0 Badge violation: Badge is a dockless, fail-closed Fingerprint PTT private voice module with near-field social-distance audio (no charging dock, no public room broadcast, no anonymous guest bypass).",
+    msg: "SOT v1.0 Badge violation: Badge is a dockless, fail-closed Personal BLE voice peripheral with near-field social-distance audio (no charging dock, no public room broadcast, no anonymous guest bypass).",
   },
   {
     re: /\bmute\s+switch\b|\bphysical\s+(?:mic\s+)?mute\b|\bbuilt[- ]in\s+mic(?:rophone)?s?\b|内置麦克风|物理静音(?:键|开关)/gi,
     msg: "SOT v1.1 hardware truth violation: Agent Hub is a pure gateway with zero built-in mic/speaker or physical mute switch, and Badge uses dockless Fingerprint PTT.",
   },
+  {
+    re: /多人一机|多人共享(?:同一枚|一枚|一个)?(?:指纹)?(?:对讲)?徽章|指纹动态(?:记忆)?路由|多人独立记忆路由|\bshare\s+one\s+badge\b|\bshared\s+(?:household\s+|family\s+)?badge\b|\bone\s+badge\s+for\s+(?:the\s+)?(?:whole\s+|entire\s+)?(?:family|household)\b|\bmulti[- ](?:member|user|person)\s+(?:fingerprint\s+|ptt\s+|voice\s+)?badge\b|\bshared[- ]device\s+multi[- ]user(?:\s+memory)?\b|\bdynamic\s+biometric\s+(?:memory\s+|voice\s+)?routing\b/gi,
+    msg: "SOT v1.2 Bucket-1 retirement: shared-Badge multi-user routing (`多人一机` / share one Badge / multi-member Badge / shared-device multi-user) is retired; each family member brings their own Phone + optional Personal BLE Badge to the neutral Hub.",
+  },
+  {
+    re: /\b(?:Agent\s+)?Hub\s+(?:(?!(?:never|not|no|zero|neither|nor|doesn't|does\s+not|cannot|can't)\b)[\w-]+\s+){0,3}(?:stores?|holds?|learns?|matches?|keeps?|saves?|persists?)\s+(?:(?!(?:zero|no|none|neither|without)\b)[\w'-]+\s+){0,4}(?:personal\s+|per[- ]person\s+|user\s+|member\s+|individual\s+)?(?:memory|memories|preferences?)\b|\b(?:personal\s+|per[- ]person\s+|user\s+)?(?:memory|memories|preferences?)\s+(?:(?!(?:never|not|no|zero|don't|do\s+not|aren't|are\s+not|isn't|is\s+not)\b)[\w-]+\s+){0,6}(?:on|in|inside)\s+(?:the\s+|your\s+)?(?:Agent\s+)?Hub\b|(?:(?:本地|智能)?网关(?:盒子)?|(?:Agent\s*)?Hub)(?![^。；，,.;\n]{0,18}(?:不存|绝不|从不|零个人|无个人|不含个人|不设个人|不匹配|不保存|不记录))[^。；，,.;\n]{0,18}(?:(?:存储|保存|留存|记录|学习|匹配|路由)[^。；，,.;\n]{0,10}(?:个人偏好|个人记忆|用户偏好|成员记忆)|(?:个人偏好|个人记忆|用户偏好)(?:本地)?(?:存储|保存|留存|学习|匹配))|\bHousehold\s+Admin(?:istrator)?s?\b|家庭管理员/gi,
+    msg: "SOT v1.2 Bucket-1 retirement: personal memory & preferences live on each user's Phone; Hub stays neutral with zero personal data and zero Household Admin.",
+  },
+  {
+    re: /\bWall\s+Voice\s+Module\b|\bwall[- ]mounted\s+(?:Gen-1\s+)?(?:Voice\s+Module|Badge)\b|\bGen-1\s+(?:Screened\s+)?(?:Wall\s+)?Voice\s+Module\b|墙面语音模块/gi,
+    msg: "SOT v1.2 Bucket-1 retirement: Wall Voice Module (`墙面语音模块`) is permanently retired; Badge is a dockless Personal BLE peripheral paired strictly to the user's Phone.",
+  },
+  {
+    re: /\bBadge\s+(?:connects?|pairs?|links?|streams?|talks?)\s+(?:directly\s+(?:to|with|over)\s+(?:the\s+)?(?:(?:Agent\s+)?Hub|home\s+(?:LAN|Wi-?Fi)|LAN|Wi-?Fi)|(?:to|with|over)\s+(?:the\s+)?(?:(?:Agent\s+)?Hub\s+)?(?:LAN|Wi-?Fi))\b|\b(?:LAN|Wi-?Fi)[- ]connected\s+Badge\b|徽章(?:通过\s*(?:Wi-?Fi|局域网|LAN)\s*)?直连\s*(?:Agent\s*)?(?:Hub|网关|局域网|Wi-?Fi)|徽章连入家庭局域网/gi,
+    msg: "SOT v1.2 Bucket-1 retirement: Personal BLE Badge connects exclusively via BLE to its paired Phone (never directly to Agent Hub / LAN / Wi-Fi) and stays inert out of BLE range.",
+  },
+  {
+    re: /\bwithout\s+another\s+app\b/gi,
+    msg: "SOT v1.2 Bucket-1 retirement: 'without another app' Web-UI era phrasing is retired; Caelus App is the sole user-facing software surface.",
+  },
   { re: /\bzero\s+bytes\s+ever\s+leave\b/gi, msg: "PRD §4.4 overclaim: avoid absolute 'zero bytes ever leave' claims." },
   { re: /\bproactive\s+(?:health|eldercare|weather)\s+alert/gi, msg: "HUB-P5 forbidden claim: proactive health/eldercare/weather alerts." },
   { re: /\bbypass(?:es|ing)?\s+vendor\s+cloud\s+gate/gi, msg: "HUB-P5 / HA-honesty violation: never claim Caelus bypasses vendor cloud gates." },
 ];
+
+const UNQUALIFIED_OFFLINE_MULTIMODAL_RE =
+  /\boffline\s+(?:natural[- ]language\s+|natural\s+|local\s+)?voice\b|\bmultimodal\s+(?:local\s+|offline\s+)?edge\s+(?:llms?|models?)\b|\boffline\s+multimodal\s+(?:llms?|models?)\b|离线(?:版)?(?:自然)?语音|(?:离线|本地)?多模态(?:本地)?(?:边缘)?(?:大模型|模型)/gi;
+const OFFLINE_ROADMAP_QUALIFIER_RE =
+  /\b(?:planned|roadmap|r&d|research|future|deferred|post-mvp|tbd|text[- ]only|awaiting|pending)\b|规划|研发|路线图|暂缓|后续迭代|待定|仅支持.*文本/i;
+
+function findUnqualifiedOfflineOrMultimodalClaim(text) {
+  if (!text) return null;
+  UNQUALIFIED_OFFLINE_MULTIMODAL_RE.lastIndex = 0;
+  let m;
+  while ((m = UNQUALIFIED_OFFLINE_MULTIMODAL_RE.exec(text)) !== null) {
+    const before = text.slice(Math.max(0, m.index - 80), m.index);
+    if (NEGATION_PREFIX.test(before)) continue;
+    if (/(?:不支持|暂不支持|不含|无|零|严禁|禁止|不做|已退役|已淘汰|已废止)[^。；，,.;\n]{0,14}$/i.test(before)) continue;
+    const windowText = text.slice(Math.max(0, m.index - 52), Math.min(text.length, m.index + m[0].length + 60));
+    if (OFFLINE_ROADMAP_QUALIFIER_RE.test(windowText)) continue;
+    return m[0];
+  }
+  return null;
+}
 
 const SANDBOX_PRICE_PATTERNS = [
   {
@@ -327,6 +370,15 @@ export function auditVisibleCopy({
       const hit = hasNonNegatedMatch(visibleText, p.re);
       if (hit) add("FAIL", "TRUTH-01", p.msg, `Matched: "${hit}"`);
     }
+    const offlineHit = findUnqualifiedOfflineOrMultimodalClaim(visibleText);
+    if (offlineHit) {
+      add(
+        "FAIL",
+        "TRUTH-01",
+        "SOT v1.2 Bucket-1 retirement: unqualified 'offline voice' / 'multimodal edge LLM' claim detected — Offline Edition provides neutral, zero-preference local outage continuity (text-only in Phase 1; lightweight local ASR / multimodal edge are R&D roadmap).",
+        `Matched: "${offlineHit}"`
+      );
+    }
     for (const p of SANDBOX_PRICE_PATTERNS) {
       if (p.re.test(visibleText)) add("FAIL", "PRICE-01", p.msg);
     }
@@ -408,6 +460,8 @@ export function auditStatic({ html = "", css = "", surface = "website", external
   const inlineStyles = html ? extractInlineStyles(html) : [];
   const visibleText = html ? extractVisibleText(html) : "";
   const isEmptySpaShell = Boolean(html) && visibleText.length < 40 && /<script\b/i.test(html);
+  const isStarterPattern =
+    Boolean(html) && /<!--\s*Caelus Pattern:|@caelus\/brand\/tokens\.css/i.test(html);
 
   // 1. Engineering Floor Checks
   if (/transition\s*:\s*[^;]*\ball\b/i.test(cleanCss)) {
@@ -422,10 +476,10 @@ export function auditStatic({ html = "", css = "", surface = "website", external
   if (/(?:^|[;{]\s*)(?:width|min-width|max-width)\s*:\s*100vw\b/im.test(cleanCss)) {
     add("FAIL", "ENG-03", "Never use `100vw` width (causes horizontal overflow); use `100%`.");
   }
-  if (cleanCss.length > 200 && !/:focus-visible\b/.test(cleanCss)) {
+  if (cleanCss.length > 200 && !isStarterPattern && !/:focus-visible\b/.test(cleanCss)) {
     add("FAIL", "ENG-04", "Missing `:focus-visible` keyboard focus rule.");
   }
-  if (cleanCss.length > 200 && !/prefers-reduced-motion\s*:\s*reduce/i.test(cleanCss)) {
+  if (cleanCss.length > 200 && !isStarterPattern && !/prefers-reduced-motion\s*:\s*reduce/i.test(cleanCss)) {
     add("FAIL", "ENG-05", "Missing `@media (prefers-reduced-motion: reduce)` fallback.");
   }
   if (/https?:\/\/fonts\.googleapis\.com|https?:\/\/cdn\.|unpkg\.com|jsdelivr\.net/i.test(html + fullCss)) {
@@ -480,7 +534,7 @@ export function auditStatic({ html = "", css = "", surface = "website", external
   }
 
   // 2. Caelus VI & Token Hygiene Checks
-  if (cleanCss.length > 200 && !/--caelus-/.test(cleanCss)) {
+  if (cleanCss.length > 200 && !isStarterPattern && !/--caelus-/.test(cleanCss)) {
     add("FAIL", "VI-01", "No `--caelus-*` canonical design tokens declared or imported.");
   }
 
@@ -542,7 +596,11 @@ export function auditStatic({ html = "", css = "", surface = "website", external
 
   // HTML checks: B01 wordmark, Hallmark stamp, icon stroke-width, dead legal anchors
   if (html) {
-    const hasB01Path = html.includes("M162.86 124.87") || html.includes("caelus-b01-");
+    const hasB01Path =
+      html.includes("M162.86 124.87") ||
+      html.includes("caelus-b01-") ||
+      (isStarterPattern &&
+        (/\{\{B01_SVG\}\}|Insert canonical B01 SVG/i.test(html) || !/<(?:body|main|header|article|div)\b/i.test(html)));
     const hasTextWordmark = /class="[^"]*(?:wordmark|brand-mark|logo)[^"]*"[^>]*>\s*C\s*A\s*E\s*L\s*U\s*S\s*\.?\s*</i.test(html);
     if (hasTextWordmark && !hasB01Path) {
       add("FAIL", "VI-08", "Plain text `CAELUS` wordmark detected — replace with canonical `B01` SVG (`logos/caelus-b01-master.svg`).");

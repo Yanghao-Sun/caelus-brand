@@ -12,12 +12,12 @@
 
 ## 2. Canonical Vector Hardware Asset
 1. **Orthographic Hardware Elevation — `assets/hub-two-piece-anatomy.svg` (`viewBox="0 0 760 320"`, responsive — no fixed width/height):**
-   - Pure orthographic hairline drafting (`1.1 / 0.6 / 0.45px` Dusk `#1F3056` & muted `#596682`, transparent ground, `mix-blend-mode: multiply`-friendly) showing front + rear QR/USB-C/reset pinhole of the pure-gateway `Agent Hub` alongside the dockless magnetic/handheld **Fingerprint PTT `Badge`**, with light-outlined index rings `01`–`04`.
+   - Pure orthographic hairline drafting (`1.1 / 0.6 / 0.45px` Dusk `#1F3056` & muted `#596682`, transparent ground, `mix-blend-mode: multiply`-friendly) showing front + rear QR/USB-C/reset pinhole of the neutral pure-gateway `Agent Hub` alongside the dockless magnetic/handheld **`Personal BLE Badge`**, with light-outlined index rings `01`–`04`.
    - **Canonical `01`–`04` Legend (always match 1-to-1 in live HTML when showing callouts):**
-     - `01` Pure-gateway Caelus `Agent Hub` (no mic or speaker; Entry / Upgrade RK / Offline configurations)
-     - `02` Rear pairing/recovery QR plate, USB-C power port & reset pinhole
-     - `03` Dockless portable/magnetic Fingerprint PTT `Badge` (near-field audio, fail-closed biometric PTT)
-     - `04` Magnetic attachment surface & USB-C charging port (zero charging dock)
+     - `01` Neutral pure-gateway Caelus `Agent Hub` (no mic, no speaker, zero personal data; Entry / Upgrade RK / Offline configurations)
+     - `02` Rear `Caelus App` pairing/recovery QR plate, USB-C power port & reset pinhole
+     - `03` Dockless portable/magnetic `Personal BLE Badge` (BLE-only to paired phone, Match-on-Chip fail-closed fingerprint PTT, discreet near-field audio, recessed pairing/reset pinhole)
+     - `04` Magnetic attachment surface & USB-C charging port (zero charging dock, zero `Wall Voice Module`)
 
 ## 3. Honest Materiality Boundary, Composition & Bilingual Sharing Rules
 1. **Honest Materiality Boundary (No Fake-3D Vector Mockups):**

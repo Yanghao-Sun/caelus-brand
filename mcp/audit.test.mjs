@@ -571,3 +571,109 @@ test("SOT v1.1 caelus-brand gates: $99/¥680 PRICE-01, zero-DTC DTC-01, Hub mic/
   });
   assert.equal(logoMetadataClean.ok, true, JSON.stringify(logoMetadataClean.findings));
 });
+
+test("SOT v1.2 caelus-brand Two-Horizon gates: rejects Bucket-1 retirements (static + auditRender) while passing Bucket-2 Phase-3 marketing and all patterns/", async () => {
+  const baseCss = `
+    :root { --caelus-ivory: #F9F7F4; --caelus-ink: #1F3056; --caelus-focus: #315288; --caelus-font-sans: "Plus Jakarta Sans", sans-serif; }
+    html, body { overflow-x: clip; }
+    body { font-family: var(--caelus-font-sans); font-weight: 400; background: var(--caelus-ivory); color: var(--caelus-ink); }
+    :focus-visible { outline: 2px solid var(--caelus-focus); }
+    @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+  `;
+  const wrap = (body) =>
+    `<!doctype html><html lang="en"><head><style>${baseCss}</style></head><body>${CANONICAL_B01_7}${body}</body></html>`;
+
+  // 1. Verify updated cloud scene backup message reflects SOT v1.2 phone-owned personal memory & neutral Hub
+  const cloudBackupRes = auditStatic({
+    html: wrap("<p>Automatic cloud scene backup included.</p>"),
+    surface: "website",
+    external: true,
+  });
+  const cloudFinding = cloudBackupRes.findings.find((f) => f.rule === "TRUTH-01");
+  assert.ok(cloudFinding, "Expected TRUTH-01 on cloud scene backup");
+  assert.ok(
+    cloudFinding.message.includes("personal memory & preferences live on each user's Phone; Hub stays neutral with zero personal data"),
+    `Stale L45 HUB-P5 message: ${cloudFinding.message}`
+  );
+
+  // 2. Bucket-1 permanent retirements MUST fail TRUTH-01 on external surfaces
+  const bucket1Violations = [
+    "Press PTT for 多人一机 isolated family routing.",
+    "Parents and kids can share one Badge in the kitchen.",
+    "One multi-member Badge recognizes everyone in the house.",
+    "Built with shared-device multi-user memory routing.",
+    "Simultaneous scan enables dynamic biometric routing across users.",
+    "Agent Hub stores personal preferences locally.",
+    "The Hub matches user preferences automatically.",
+    "Your personal preferences stay strictly local on Hub.",
+    "The Household Admin can revoke family members.",
+    "Matches the physical Gen-1 Wall Voice Module OLED seamlessly.",
+    "Snap the Wall Voice Module onto the magnetic plate.",
+    "Badge connects directly to Hub over home Wi-Fi.",
+    "Badge connects to Hub LAN for instant room control.",
+    "Offline Edition supports offline voice out of the box.",
+    "Powered by a multimodal local edge LLM inside the gateway.",
+    "A quieter smart home. Without another app.",
+  ];
+  for (const badCopy of bucket1Violations) {
+    const r = auditStatic({ html: wrap(`<p>${badCopy}</p>`), surface: "website", external: true });
+    assert.equal(r.ok, false, `Expected Bucket-1 rejection for: "${badCopy}"`);
+    assert.ok(
+      r.findings.some((f) => f.rule === "TRUTH-01"),
+      `Expected TRUTH-01 for "${badCopy}", got: ${JSON.stringify(r.findings)}`
+    );
+  }
+
+  // 3. Bucket-2 progressive Phase-3 marketing under SOT v1.2 physics MUST pass cleanly (fail=0, warn=0)
+  const bucket2CleanCopy = `
+    <h1>Whole-family personal memory, kept on each person's own phone.</h1>
+    <p>Each family member brings their own Phone and optional Personal BLE Badge to the same neutral Agent Hub. Personal memory and preferences stay strictly on each person's own Phone — zero Household Admin, zero personal data stored on the Hub.</p>
+    <p>Your dockless Personal BLE Badge acts as a Bluetooth mic and speaker extension of your paired phone: discreet near-field volume, Match-on-Chip fail-closed fingerprint lock, recessed pinhole pairing and reset that wipes templates and bond, and completely inert out of Bluetooth range.</p>
+    <p>Offline Edition preserves neutral, zero-preference local outage continuity when internet service drops (lightweight local ASR / offline voice on the R&amp;D roadmap), while upstream Personal Agent integrations (Planned) stay protected behind a reserved authorization safety valve.</p>
+  `;
+  const cleanRes = auditStatic({ html: wrap(bucket2CleanCopy), surface: "website", external: true });
+  assert.equal(cleanRes.ok, true, `Bucket-2 v1.2 copy failed: ${JSON.stringify(cleanRes.findings)}`);
+  assert.equal(cleanRes.counts.warn, 0, `Bucket-2 v1.2 copy warned: ${JSON.stringify(cleanRes.findings)}`);
+
+  // 4. Hydrated SPA auditRender catches Bucket-1 violations injected dynamically via JS
+  const dir = mkdtempSync(join(tmpdir(), "caelus-audit-v12-"));
+  try {
+    const fonts = readFileSync(new URL("../fonts/fonts-embedded.css", import.meta.url), "utf8");
+    const tokens = readFileSync(new URL("../tokens/tokens.css", import.meta.url), "utf8");
+    const b01 = readFileSync(new URL("../logos/caelus-b01-master.svg", import.meta.url), "utf8");
+    const spaFile = join(dir, "spa.html");
+    writeFileSync(
+      spaFile,
+      `<!doctype html><html lang="en"><head><meta charset="utf-8"><style>${fonts}\n${tokens}</style></head><body>
+        <header style="padding:20px"><span class="caelus-wordmark" style="display:inline-block;height:18px">${b01}</span></header>
+        <div id="root"></div>
+        <script>
+          document.getElementById("root").innerHTML = "<h1>Smart Home</h1><p>Share one Badge across the family while Agent Hub stores personal preferences and runs offline voice.</p>";
+        </script>
+      </body></html>`,
+      "utf8"
+    );
+    const renderRes = await auditRender({ target: spaFile, surface: "website", external: true, shotDir: join(dir, "shots") });
+    assert.equal(renderRes.ok, false, "auditRender must reject hydrated SPA Bucket-1 violations");
+    assert.ok(renderRes.findings.some((f) => f.rule === "TRUTH-01"), `Expected TRUTH-01 in auditRender: ${JSON.stringify(renderRes.findings)}`);
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+
+  // 5. Every canonical HTML starter pattern in patterns/ passes auditStatic with fail=0, warn=0
+  const patternChecks = [
+    ["../patterns/daylight-envelope-page.html", "website"],
+    ["../patterns/ceo-chapter-brief.html", "brief_report"],
+    ["../patterns/keynote-deck.html", "keynote"],
+    ["../patterns/local-web-ui-dashboard.html", "product_ui"],
+    ["../patterns/pocket-booklet-print.html", "collateral_pocket"],
+    ["../patterns/a4-swiss-spec-sheet.html", "collateral_a4"],
+    ["../patterns/lamp-maker-sheet.html", "lamp_maker"],
+  ];
+  for (const [rel, surface] of patternChecks) {
+    const html = readFileSync(new URL(rel, import.meta.url), "utf8");
+    const r = auditStatic({ html, surface, external: true, fileLabel: rel });
+    assert.equal(r.ok, true, `${rel} failed: ${JSON.stringify(r.findings)}`);
+    assert.equal(r.counts.warn, 0, `${rel} warned: ${JSON.stringify(r.findings)}`);
+  }
+});

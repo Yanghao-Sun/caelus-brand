@@ -1,7 +1,7 @@
 # 03 — Surface A: Brand Website & Campaign Landing Pages
 
 **Anchor:** Evolved from `caelus-ai-hub` (`https://caelus-ai-base.base44.app/`).
-**Job:** Act as the **Tranquil Website Receiver** after Tribe B visitors arrive from creator videos or search — delivering immediate domestic warmth plus crisp 3-part trust clarity (*works with existing smart-home ecosystems + `2–3s` local native response → 3 Core Products ONLY: `Caelus App`, 3-tier `Agent Hub` [Entry / Upgrade RK / Offline], and dockless Fingerprint PTT `Badge` → fail-closed biometric privacy & isolated per-person memory*).
+**Job:** Act as the **Tranquil Website Receiver** after Tribe B visitors arrive from creator videos or search — delivering immediate domestic warmth plus crisp 3-part trust clarity (*works with existing smart-home ecosystems + `2–3s` local native response → 3 Core Products ONLY: `Caelus App` [on-phone Personal Brain], 3-tier neutral `Agent Hub` [Entry / Upgrade RK / Offline, zero personal data], and dockless `Personal BLE Badge` [BLE-only to paired phone] → fail-closed Match-on-Chip biometric privacy & per-person memory kept strictly on each family member's own Phone*).
 
 ## 1. Two Page Atmospheres
 1. **Flagship Homepage (Full Circadian Journey):**
