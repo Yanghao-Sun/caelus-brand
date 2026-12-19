@@ -572,7 +572,7 @@ test("SOT v1.1 caelus-brand gates: $99/¥680 PRICE-01, zero-DTC DTC-01, Hub mic/
   assert.equal(logoMetadataClean.ok, true, JSON.stringify(logoMetadataClean.findings));
 });
 
-test("SOT v1.2 caelus-brand Two-Horizon gates: rejects Bucket-1 retirements (static + auditRender) while passing Bucket-2 Phase-3 marketing and all patterns/", async () => {
+test("SOT v1.3 caelus-brand Two-Horizon gates: allows Hub-local personal memory w/ Crypto-Erase, rejects cloud memory & pre-installed 3rd-party plugins & uncertified Matter logos & Bucket-1 retirements (static + auditRender)", async () => {
   const baseCss = `
     :root { --caelus-ivory: #F9F7F4; --caelus-ink: #1F3056; --caelus-focus: #315288; --caelus-font-sans: "Plus Jakarta Sans", sans-serif; }
     html, body { overflow-x: clip; }
@@ -583,30 +583,40 @@ test("SOT v1.2 caelus-brand Two-Horizon gates: rejects Bucket-1 retirements (sta
   const wrap = (body) =>
     `<!doctype html><html lang="en"><head><style>${baseCss}</style></head><body>${CANONICAL_B01_7}${body}</body></html>`;
 
-  // 1. Verify updated cloud scene backup message reflects SOT v1.2 phone-owned personal memory & neutral Hub
-  const cloudBackupRes = auditStatic({
-    html: wrap("<p>Automatic cloud scene backup included.</p>"),
-    surface: "website",
-    external: true,
-  });
-  const cloudFinding = cloudBackupRes.findings.find((f) => f.rule === "TRUTH-01");
-  assert.ok(cloudFinding, "Expected TRUTH-01 on cloud scene backup");
-  assert.ok(
-    cloudFinding.message.includes("personal memory & preferences live on each user's Phone; Hub stays neutral with zero personal data"),
-    `Stale L45 HUB-P5 message: ${cloudFinding.message}`
-  );
+  // 1. Verify cloud scene backup / cloud-stored personal memory fails TRUTH-01 with SOT v1.3 Home Agent Hub message
+  for (const cloudBad of [
+    "Automatic cloud scene backup included.",
+    "Cloud-stored personal memory follows you everywhere.",
+    "Caelus stores your personal preferences in the cloud.",
+    "支持云端存储个人记忆与场景偏好。",
+  ]) {
+    const cloudRes = auditStatic({
+      html: wrap(`<p>${cloudBad}</p>`),
+      surface: "website",
+      external: true,
+    });
+    const cloudFinding = cloudRes.findings.find((f) => f.rule === "TRUTH-01");
+    assert.ok(cloudFinding, `Expected TRUTH-01 on cloud memory/scene claim: "${cloudBad}"`);
+    assert.ok(
+      cloudFinding.message.includes("live strictly locally on the user's Home Agent Hub") &&
+        cloudFinding.message.includes("Crypto-Erase"),
+      `Unexpected HUB-P5 cloud message: ${cloudFinding.message}`
+    );
+  }
 
-  // 2. Bucket-1 permanent retirements MUST fail TRUTH-01 on external surfaces
+  // 2. Bucket-1 permanent retirements + pre-installed unofficial 3rd-party plugins MUST fail TRUTH-01 on external surfaces
   const bucket1Violations = [
     "Press PTT for 多人一机 isolated family routing.",
     "Parents and kids can share one Badge in the kitchen.",
     "One multi-member Badge recognizes everyone in the house.",
     "Built with shared-device multi-user memory routing.",
     "Simultaneous scan enables dynamic biometric routing across users.",
-    "Agent Hub stores personal preferences locally.",
-    "The Hub matches user preferences automatically.",
-    "Your personal preferences stay strictly local on Hub.",
     "The Household Admin can revoke family members.",
+    "Scan family_invite_qr to add household sub-accounts.",
+    "Ships with pre-installed Tuya, Xiaomi, Aqara, and Shelly plugins.",
+    "Pre-installed Xiaomi and Midea plugins work right away.",
+    "Unofficial third-party plugins come pre-installed on the gateway.",
+    "网关出厂预装涂鸦与小米非官方第三方插件。",
     "Matches the physical Gen-1 Wall Voice Module OLED seamlessly.",
     "Snap the Wall Voice Module onto the magnetic plate.",
     "Badge connects directly to Hub over home Wi-Fi.",
@@ -624,19 +634,42 @@ test("SOT v1.2 caelus-brand Two-Horizon gates: rejects Bucket-1 retirements (sta
     );
   }
 
-  // 3. Bucket-2 progressive Phase-3 marketing under SOT v1.2 physics MUST pass cleanly (fail=0, warn=0)
-  const bucket2CleanCopy = `
-    <h1>Whole-family personal memory, kept on each person's own phone.</h1>
-    <p>Each family member brings their own Phone and optional Personal BLE Badge to the same neutral Agent Hub. Personal memory and preferences stay strictly on each person's own Phone — zero Household Admin, zero personal data stored on the Hub.</p>
-    <p>Your dockless Personal BLE Badge acts as a Bluetooth mic and speaker extension of your paired phone: discreet near-field volume, Match-on-Chip fail-closed fingerprint lock, recessed pinhole pairing and reset that wipes templates and bond, and completely inert out of Bluetooth range.</p>
-    <p>Offline Edition preserves neutral, zero-preference local outage continuity when internet service drops (lightweight local ASR / offline voice on the R&amp;D roadmap), while upstream Personal Agent integrations (Planned) stay protected behind a reserved authorization safety valve.</p>
-  `;
-  const cleanRes = auditStatic({ html: wrap(bucket2CleanCopy), surface: "website", external: true });
-  assert.equal(cleanRes.ok, true, `Bucket-2 v1.2 copy failed: ${JSON.stringify(cleanRes.findings)}`);
-  assert.equal(cleanRes.counts.warn, 0, `Bucket-2 v1.2 copy warned: ${JSON.stringify(cleanRes.findings)}`);
+  // 2b. Uncertified Matter / Shelly logos and Matter box logo claims MUST fail LOGO-01 or TRUTH-06
+  const matterImgRes = auditStatic({
+    html: wrap(`<img src="/icons/matter.svg" alt="Matter logo" width="32" height="32">`),
+    surface: "website",
+    external: true,
+  });
+  assert.ok(matterImgRes.findings.some((f) => f.rule === "LOGO-01"), "Uncertified Matter <img alt> must fail LOGO-01");
 
-  // 4. Hydrated SPA auditRender catches Bucket-1 violations injected dynamically via JS
-  const dir = mkdtempSync(join(tmpdir(), "caelus-audit-v12-"));
+  const shellySvgRes = auditStatic({
+    html: wrap(`<svg viewBox="0 0 24 24" stroke-width="1.5" aria-label="Shelly logo"><circle cx="12" cy="12" r="9"/></svg>`),
+    surface: "website",
+    external: true,
+  });
+  assert.ok(shellySvgRes.findings.some((f) => f.rule === "LOGO-01"), "Shelly <svg aria-label> must fail LOGO-01");
+
+  const matterBoxProseRes = auditStatic({
+    html: wrap(`<p>Every retail carton displays the Matter box logo.</p>`),
+    surface: "website",
+    external: true,
+  });
+  assert.ok(matterBoxProseRes.findings.some((f) => f.rule === "TRUTH-06"), "Uncertified Matter box logo prose must fail TRUTH-06");
+
+  // 3. SOT v1.3 Hub-local Agent System + local personal memory w/ Crypto-Erase + lean Native/Zigbee pre-install + JIT on-demand Hub plugins MUST pass cleanly (fail=0, warn=0)
+  const bucket2V13CleanCopy = `
+    <h1>24/7 home intelligence and personal memory, kept locally on your Home Agent Hub.</h1>
+    <p>Agent Hub runs the Caelus Agent System 24/7 at home and stores personal memory and learned preferences strictly locally on your Home Agent Hub — zero third-party cloud storage, zero cloud-stored personal memory, and full cryptographic erase on factory reset.</p>
+    <p>Each family member connects their own Phone and optional Personal BLE Badge as peers to the same Home Agent Hub, keeping memories isolated per member locally on the Hub with zero Household Admin.</p>
+    <p>Agent Hub pre-installs only Caelus Native Protocol and Standard Local Zigbee; Shelly, Aqara, Tuya, Xiaomi, Midea, and Matter plugins install on-demand onto the Hub only after explicit user consent in Caelus App, with zero executable plugin code downloaded onto your phone and zero uncertified Matter box logos.</p>
+    <p>Your dockless Personal BLE Badge pairs over Bluetooth exclusively to your phone: discreet near-field volume, Match-on-Chip fail-closed fingerprint lock, recessed pinhole pairing and reset, and completely inert out of Bluetooth range. Offline Edition preserves local outage continuity (lightweight local ASR / offline voice on the R&amp;D roadmap), while upstream Personal Agent integrations (Planned) stay gated behind a reserved safety valve.</p>
+  `;
+  const cleanRes = auditStatic({ html: wrap(bucket2V13CleanCopy), surface: "website", external: true });
+  assert.equal(cleanRes.ok, true, `SOT v1.3 copy failed: ${JSON.stringify(cleanRes.findings)}`);
+  assert.equal(cleanRes.counts.warn, 0, `SOT v1.3 copy warned: ${JSON.stringify(cleanRes.findings)}`);
+
+  // 4. Hydrated SPA auditRender catches SOT v1.3 Bucket-1 violations injected dynamically via JS
+  const dir = mkdtempSync(join(tmpdir(), "caelus-audit-v13-"));
   try {
     const fonts = readFileSync(new URL("../fonts/fonts-embedded.css", import.meta.url), "utf8");
     const tokens = readFileSync(new URL("../tokens/tokens.css", import.meta.url), "utf8");
@@ -648,7 +681,7 @@ test("SOT v1.2 caelus-brand Two-Horizon gates: rejects Bucket-1 retirements (sta
         <header style="padding:20px"><span class="caelus-wordmark" style="display:inline-block;height:18px">${b01}</span></header>
         <div id="root"></div>
         <script>
-          document.getElementById("root").innerHTML = "<h1>Smart Home</h1><p>Share one Badge across the family while Agent Hub stores personal preferences and runs offline voice.</p>";
+          document.getElementById("root").innerHTML = "<h1>Smart Home</h1><p>Share one Badge across the family with cloud-stored personal memory, pre-installed Tuya plugins, and offline voice.</p>";
         </script>
       </body></html>`,
       "utf8"

@@ -35,7 +35,7 @@ const CHROME_CANDIDATES = [
 const FORBIDDEN_FONTS = /\b(Inter|Roboto|Arial|Comic Sans|Space Grotesk|Poppins)\b/i;
 
 const NEGATION_PREFIX =
-  /(?:(?:\b(?:no|zero|never|not|neither|nor|without|don't|doesn't|unsupported|exclude|excluding|free\s+of|retired|deprecated)\b|无|零|没有|不含|不设|严禁|绝不|禁止|不做|已退役|已淘汰|已废止)(?:\s+|(?=[\u4e00-\u9fff])))(?:(?!\b(?:but|however|yet)\b)[\w/-]+[,]?\s+){0,8}$/i;
+  /(?:(?:\b(?:no|zero|never|not|neither|nor|without|don't|doesn't|unsupported|exclude|excluding|free\s+of|retired|deprecated)\b|无|零|没有|不含|不设|严禁|绝不|禁止|不做|已退役|已淘汰|已废止)(?:\s+|(?=[\u4e00-\u9fff])))(?:(?!\b(?:but|however|yet)\b)(?:[\w/-]+[,]?\s+|[\u4e00-\u9fff、]{1,12})){0,8}$/i;
 
 const HUB_P5_PATTERNS = [
   {
@@ -43,8 +43,8 @@ const HUB_P5_PATTERNS = [
     msg: "SOT v1.0 deprecation: Local Web UI / $0/mo browser dashboards are 100% retired; Caelus App is the sole user-facing software surface.",
   },
   {
-    re: /\bcloud\s+scene\s+backup\b|\bbacked[- ]up\s+scenes\s+carry\s+over\b/gi,
-    msg: "HUB-P5 / SOT v1.2 forbidden claim: personal memory & preferences live on each user's Phone; Hub stays neutral with zero personal data (no cloud scene backup).",
+    re: /\bcloud\s+(?:scene|memory|preference)s?\s+backup\b|\bbacked[- ]up\s+scenes\s+carry\s+over\b|\bcloud[- ]stored\s+(?:personal\s+|user\s+|family\s+|member\s+)?(?:memory|memories|preferences?)\b|\b(?:stores?|keeps?|saves?|syncs?|backs?\s+up|hosts?)\s+(?:your\s+|user\s+|family\s+|member\s+)?(?:personal\s+)?(?:memory|memories|preferences?)\s+(?:in|to|on)\s+(?:the\s+|our\s+|third[- ]party\s+)?cloud\b|\b(?:personal\s+|user\s+|member\s+)?(?:memory|memories|preferences?)\s+(?:(?:is|are)\s+)?(?:stored|saved|kept|hosted|backed\s+up)\s+(?:in|on)\s+(?:the\s+|our\s+|third[- ]party\s+)?cloud\b|云端(?:存储|保存|留存|备份)(?:个人|家庭|用户)?(?:记忆|偏好|场景)|(?:个人|用户)(?:记忆|偏好)(?:存|保存在?|留存在?|上传至?|备份至?)云端/gi,
+    msg: "HUB-P5 / SOT v1.3 forbidden claim: personal memory, preferences, and scenes live strictly locally on the user's Home Agent Hub (zero third-party cloud storage, no cloud scene/memory backup, Crypto-Erase on factory reset).",
   },
   { re: /\bcross[- ]hub\s+preference\s+sync\b/gi, msg: "HUB-P5 forbidden claim: no cross-Hub preference sync." },
   {
@@ -61,23 +61,27 @@ const HUB_P5_PATTERNS = [
   },
   {
     re: /多人一机|多人共享(?:同一枚|一枚|一个)?(?:指纹)?(?:对讲)?徽章|指纹动态(?:记忆)?路由|多人独立记忆路由|\bshare\s+one\s+badge\b|\bshared\s+(?:household\s+|family\s+)?badge\b|\bone\s+badge\s+for\s+(?:the\s+)?(?:whole\s+|entire\s+)?(?:family|household)\b|\bmulti[- ](?:member|user|person)\s+(?:fingerprint\s+|ptt\s+|voice\s+)?badge\b|\bshared[- ]device\s+multi[- ]user(?:\s+memory)?\b|\bdynamic\s+biometric\s+(?:memory\s+|voice\s+)?routing\b/gi,
-    msg: "SOT v1.2 Bucket-1 retirement: shared-Badge multi-user routing (`多人一机` / share one Badge / multi-member Badge / shared-device multi-user) is retired; each family member brings their own Phone + optional Personal BLE Badge to the neutral Hub.",
+    msg: "SOT v1.3 Bucket-1 retirement: shared-Badge multi-user routing (`多人一机` / share one Badge / multi-member Badge / shared-device multi-user) is retired; each family member connects their own Phone + optional Personal BLE Badge to the Home Agent Hub.",
   },
   {
-    re: /\b(?:Agent\s+)?Hub\s+(?:(?!(?:never|not|no|zero|neither|nor|doesn't|does\s+not|cannot|can't)\b)[\w-]+\s+){0,3}(?:stores?|holds?|learns?|matches?|keeps?|saves?|persists?)\s+(?:(?!(?:zero|no|none|neither|without)\b)[\w'-]+\s+){0,4}(?:personal\s+|per[- ]person\s+|user\s+|member\s+|individual\s+)?(?:memory|memories|preferences?)\b|\b(?:personal\s+|per[- ]person\s+|user\s+)?(?:memory|memories|preferences?)\s+(?:(?!(?:never|not|no|zero|don't|do\s+not|aren't|are\s+not|isn't|is\s+not)\b)[\w-]+\s+){0,6}(?:on|in|inside)\s+(?:the\s+|your\s+)?(?:Agent\s+)?Hub\b|(?:(?:本地|智能)?网关(?:盒子)?|(?:Agent\s*)?Hub)(?![^。；，,.;\n]{0,18}(?:不存|绝不|从不|零个人|无个人|不含个人|不设个人|不匹配|不保存|不记录))[^。；，,.;\n]{0,18}(?:(?:存储|保存|留存|记录|学习|匹配|路由)[^。；，,.;\n]{0,10}(?:个人偏好|个人记忆|用户偏好|成员记忆)|(?:个人偏好|个人记忆|用户偏好)(?:本地)?(?:存储|保存|留存|学习|匹配))|\bHousehold\s+Admin(?:istrator)?s?\b|家庭管理员/gi,
-    msg: "SOT v1.2 Bucket-1 retirement: personal memory & preferences live on each user's Phone; Hub stays neutral with zero personal data and zero Household Admin.",
+    re: /\bHousehold\s+Admin(?:istrator)?s?\b|家庭管理员|\bfamily_invite_qr\b/gi,
+    msg: "SOT v1.3 Bucket-1 retirement: Household Admin (`家庭管理员` / `family_invite_qr`) is permanently retired; family phones connect as peers with per-member local memory isolation on the Home Agent Hub.",
+  },
+  {
+    re: /\bpre[- ]?installed\s+(?:(?!\b(?:on[- ]demand|user[- ]consented|optional|jit|no|zero|never|not|without)\b)[\w/&-]+,?\s+){0,5}\b(?:Tuya|Xiaomi|Aqara|Shelly|Midea|Alexa|Matter|unofficial|third[- ]party|3rd[- ]party)\b(?:\s+(?:[\w/-]+\s+){0,3}plugins?)?|\b(?:Tuya|Xiaomi|Aqara|Shelly|Midea|Alexa|Matter|unofficial(?:\s+(?:third[- ]party|3rd[- ]party))?|third[- ]party|3rd[- ]party)\s+(?:(?!\b(?:never|not|no|zero|aren't|are\s+not|isn't|is\s+not)\b)[\w/,&+-]+\s+){0,4}plugins?\s+(?:are\s+|come\s+)?(?:pre[- ]?installed|built[- ]in|bundled\s+out\s+of\s+the\s+box)\b|(?:出厂)?预装(?:了)?[^。；，,.;\n]{0,16}(?:涂鸦|Tuya|小米|Xiaomi|Aqara|绿米|Shelly|美的|Midea|Matter|Alexa|非官方|第三方)(?:生态|品牌|兼容|逆向)?(?:插件|驱动)?|(?:涂鸦|Tuya|小米|Xiaomi|Aqara|绿米|Shelly|美的|Midea|非官方|第三方)(?:生态|品牌|兼容|逆向)?插件(?:出厂)?预装/gi,
+    msg: "SOT v1.3 Bucket-1 compliance violation: Agent Hub pre-installs ONLY Caelus Native Protocol + Standard Local Zigbee (lean EU CRA SBOM); third-party ecosystem plugins (Shelly, Aqara, Tuya, Xiaomi, Midea, Matter) install on-demand onto the Hub only after explicit user consent in Caelus App.",
   },
   {
     re: /\bWall\s+Voice\s+Module\b|\bwall[- ]mounted\s+(?:Gen-1\s+)?(?:Voice\s+Module|Badge)\b|\bGen-1\s+(?:Screened\s+)?(?:Wall\s+)?Voice\s+Module\b|墙面语音模块/gi,
-    msg: "SOT v1.2 Bucket-1 retirement: Wall Voice Module (`墙面语音模块`) is permanently retired; Badge is a dockless Personal BLE peripheral paired strictly to the user's Phone.",
+    msg: "SOT v1.3 Bucket-1 retirement: Wall Voice Module (`墙面语音模块`) is permanently retired; Badge is a dockless Personal BLE peripheral paired strictly to the user's Phone.",
   },
   {
     re: /\bBadge\s+(?:connects?|pairs?|links?|streams?|talks?)\s+(?:directly\s+(?:to|with|over)\s+(?:the\s+)?(?:(?:Agent\s+)?Hub|home\s+(?:LAN|Wi-?Fi)|LAN|Wi-?Fi)|(?:to|with|over)\s+(?:the\s+)?(?:(?:Agent\s+)?Hub\s+)?(?:LAN|Wi-?Fi))\b|\b(?:LAN|Wi-?Fi)[- ]connected\s+Badge\b|徽章(?:通过\s*(?:Wi-?Fi|局域网|LAN)\s*)?直连\s*(?:Agent\s*)?(?:Hub|网关|局域网|Wi-?Fi)|徽章连入家庭局域网/gi,
-    msg: "SOT v1.2 Bucket-1 retirement: Personal BLE Badge connects exclusively via BLE to its paired Phone (never directly to Agent Hub / LAN / Wi-Fi) and stays inert out of BLE range.",
+    msg: "SOT v1.3 Bucket-1 retirement: Personal BLE Badge connects exclusively via BLE to its paired Phone (never directly to Agent Hub / LAN / Wi-Fi) and stays inert out of BLE range.",
   },
   {
     re: /\bwithout\s+another\s+app\b/gi,
-    msg: "SOT v1.2 Bucket-1 retirement: 'without another app' Web-UI era phrasing is retired; Caelus App is the sole user-facing software surface.",
+    msg: "SOT v1.3 Bucket-1 retirement: 'without another app' Web-UI era phrasing is retired; Caelus App is the sole user-facing software surface.",
   },
   { re: /\bzero\s+bytes\s+ever\s+leave\b/gi, msg: "PRD §4.4 overclaim: avoid absolute 'zero bytes ever leave' claims." },
   { re: /\bproactive\s+(?:health|eldercare|weather)\s+alert/gi, msg: "HUB-P5 forbidden claim: proactive health/eldercare/weather alerts." },
@@ -116,15 +120,15 @@ const B2B_GOOSE_CSLH_LEAK_RE =
   /\bGoose\s+Agent\s+Kernel\b|鹅\s*(?:\(\s*Goose\s*\)|（\s*Goose\s*）)?\s*Agent\s*内核|\bCSLH\b|承时利和|付费去(?:内核)?标|\bdeep[- ]custom(?:ization)?\b/i;
 const CERT_ENDORSEMENT_PATTERNS = [
   {
-    re: /\bWorks\s+with\s+(?:Amazon\s+)?Alexa\b|\bWorks\s+with\s+Matter\b|\bMatter\s+Certified\b|\bAlexa\s+Certified\b/gi,
-    msg: "SOT v1.1 certification-mark violation: never display uncertified 'Works with Alexa' or 'Works with Matter' claims; use plain-text referential compatibility wording.",
+    re: /\bWorks\s+with\s+(?:Amazon\s+)?Alexa\b|\bWorks\s+with\s+Matter\b|\bMatter\s+Certified\b|\bAlexa\s+Certified\b|\b(?:CSA\s+)?Matter\s+(?:certification\s+|certified\s+|box\s+|packaging\s+)?(?:logo|badge|seal)s?\b/gi,
+    msg: "SOT v1.1–v1.3 certification-mark violation: never display uncertified 'Works with Alexa' / 'Works with Matter' claims or uncertified Matter box/page logos; use plain-text referential compatibility wording.",
   },
   {
-    re: /\bofficial\s+(?:[\w-]+\s+){0,3}partner\b[^.!?\n]{0,65}\b(?:OpenAI|Meta\s+Muse|Claude|Xiaomi|Midea|Tuya|Aqara|Alexa)\b|\b(?:OpenAI|Meta\s+Muse|Claude|Xiaomi|Midea|Tuya|Aqara|Alexa)\b(?![^.!?\n]{0,65}\b(?:not|never|no|neither|nor)\b)[^.!?\n]{0,65}\bofficial\s+(?:[\w-]+\s+){0,3}partner\b/gi,
-    msg: "SOT v1.1 endorsement violation: never claim 'official partner' status with third-party ecosystems (OpenAI, Meta Muse, Claude, Xiaomi, Midea, Tuya, Aqara, Alexa).",
+    re: /\bofficial\s+(?:[\w-]+\s+){0,3}partner\b[^.!?\n]{0,65}\b(?:OpenAI|Meta\s+Muse|Claude|Xiaomi|Midea|Tuya|Aqara|Shelly|Alexa|Matter)\b|\b(?:OpenAI|Meta\s+Muse|Claude|Xiaomi|Midea|Tuya|Aqara|Shelly|Alexa|Matter)\b(?![^.!?\n]{0,65}\b(?:not|never|no|neither|nor)\b)[^.!?\n]{0,65}\bofficial\s+(?:[\w-]+\s+){0,3}partner\b/gi,
+    msg: "SOT v1.1–v1.3 endorsement violation: never claim 'official partner' status with third-party ecosystems (OpenAI, Meta Muse, Claude, Xiaomi, Midea, Tuya, Aqara, Shelly, Alexa, Matter).",
   },
 ];
-const THIRD_PARTY_LOGO_BRAND_RE = /\b(?:openai|meta|claude|xiaomi|midea|alexa|aqara|tuya)\b|小米|美的|涂鸦/i;
+const THIRD_PARTY_LOGO_BRAND_RE = /\b(?:openai|meta|claude|xiaomi|midea|alexa|aqara|tuya|shelly|matter)\b|小米|美的|涂鸦|绿米/i;
 const FIXTURE_LABEL_RE = /(?:illustrative|preview|示意|占位)/i;
 const FIXTURE_PRICE_RE = /[$¥￥€£]/;
 
@@ -375,7 +379,7 @@ export function auditVisibleCopy({
       add(
         "FAIL",
         "TRUTH-01",
-        "SOT v1.2 Bucket-1 retirement: unqualified 'offline voice' / 'multimodal edge LLM' claim detected — Offline Edition provides neutral, zero-preference local outage continuity (text-only in Phase 1; lightweight local ASR / multimodal edge are R&D roadmap).",
+        "SOT v1.3 Bucket-1 retirement: unqualified 'offline voice' / 'multimodal edge LLM' claim detected — Offline Edition provides local outage continuity via built-in local compute & edge model (text-only local inference in Phase 1; lightweight local ASR / multimodal edge are R&D roadmap).",
         `Matched: "${offlineHit}"`
       );
     }
